@@ -1,6 +1,6 @@
 @if(tabs(); as tabsCollection)
 {
-<div class="custom-navbar-container" role="tablist" (keydown)="onKeydown($event)">
+<div *transloco="let t" class="custom-navbar-container" role="tablist" (keydown)="onKeydown($event)">
     @for(tab of tabsCollection; track tab.id; let i = $index)
     {
     <button #tabButton type="button" role="tab" [id]="tab.selectorId" class="tab-item" [class.active]="index() === i"
@@ -9,7 +9,7 @@
         [tuiHint]="tab.enabled ? null : tab.hint" tuiHintDirection="bottom" (click)="setActive(i)">
         <tui-icon [icon]="tab.icon" />
         <span class="tab-wrapper"></span>
-        <span class="tab-text">{{tab.label}}</span>
+        <span class="tab-text">{{t(tab.label)}}</span>
     </button>
     }
 </div>

@@ -50,7 +50,12 @@ describe('ExportDownloadModalComponent', () => {
         { provide: NotificationService, useValue: { Message: message } },
         {
           provide: LoadingService,
-          useValue: { loadingOn: vi.fn(), longLoadingOn: vi.fn() },
+          useValue: {
+            loadingOn: vi.fn(),
+            longLoadingOn: vi.fn(),
+            loadingOff: vi.fn(),
+            longLoadingOff: vi.fn(),
+          },
         },
       ],
     }).compileComponents();

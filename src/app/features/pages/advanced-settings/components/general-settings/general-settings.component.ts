@@ -19,6 +19,7 @@ import { PolymorpheusComponent } from '@taiga-ui/polymorpheus';
 import { ForceUpdateModalComponent } from 'app/core/components/force-update-modal/force-update-modal.component';
 import { ModuleUpdateRequest } from 'app/shared/models/module-update-request';
 import { TimedAutoRefreshModalComponent } from 'app/core/components/timed-auto-refresh-modal/timed-auto-refresh-modal.component';
+import { LoadingService } from 'app/core/services/loading.service';
 import { ExportDownloadModalComponent } from 'app/core/components/export-download-modal/export-download-modal.component';
 import { ImportUploadModalComponent } from 'app/core/components/import-upload-modal/import-upload-modal.component';
 
@@ -47,6 +48,7 @@ export class GeneralSettingsComponent {
   private readonly dialog = inject(TuiResponsiveDialogService);
   private readonly advancedSettingsService = inject(AdvancedSettingsService);
   private readonly notificationService = inject(TuiNotificationService);
+  private readonly loadingService = inject(LoadingService);
 
   showUpdateColumn = computed(() => {
     return this.versionList()?.some((v) => v.remoteVersion > v.localVersion) ?? false;
@@ -170,16 +172,22 @@ export class GeneralSettingsComponent {
       .subscribe();
   }
 
-  protected openExportDialog() {
+  protected exportDatabse() {
     this.dialog
-      .open(new PolymorpheusComponent(ExportDownloadModalComponent), {
-        label: 'Export Backup',
+      .open<string>(new PolymorpheusComponent(ExportDownloadModalComponent), {
+        label: 'Export Database',
         closable: true,
         dismissible: true,
         size: 'm',
-        data: this.data().lastBackupDate,
       })
-      .subscribe();
+      .subscribe({
+        next: (result) => {
+          if (result === 'generate') {
+            this.loadingService.loadingOn();
+            this.loadingService.longLoadingOn();
+          }
+        },
+      });
   }
 
   protected openImportDialog() {

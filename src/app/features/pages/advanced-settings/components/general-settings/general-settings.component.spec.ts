@@ -39,7 +39,6 @@ describe('GeneralSettingsComponent', () => {
       automaticUpdatesEnabled: false,
       maxBatteryValue: 100,
       minBatteryValue: 0,
-      lastBackupDate: '2026-10-30T10:00:00',
     });
     fixture.detectChanges();
     await fixture.whenStable();
@@ -49,14 +48,14 @@ describe('GeneralSettingsComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should open the export dialog with the last backup date', () => {
+  it('should open the export dialog', () => {
     clickButton('Export');
 
     const [content, options] = open.mock.calls[0];
     expect((content as PolymorpheusComponent<unknown>).component).toBe(
       ExportDownloadModalComponent,
     );
-    expect(options).toMatchObject({ label: 'Export Backup', data: '2026-10-30T10:00:00' });
+    expect(options).toMatchObject({ label: 'Export Database' });
   });
 
   it('should open the import dialog', () => {

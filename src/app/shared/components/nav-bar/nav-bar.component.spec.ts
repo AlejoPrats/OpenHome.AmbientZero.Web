@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { NavBarComponent } from './nav-bar.component';
 import { NabVarItem } from './nab-var-item';
+import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
 
 describe('NavBarComponent', () => {
   let component: NavBarComponent;
@@ -24,7 +25,8 @@ describe('NavBarComponent', () => {
   const tabElements = () =>
     Array.from<HTMLButtonElement>(fixture.nativeElement.querySelectorAll('[role="tab"]'));
 
-  const tabNamed = (name: string) => tabElements().find((tab) => tab.textContent?.trim() === name)!;
+  const tabNamed = (name: string) =>
+    tabElements().find((tab) => tab.textContent?.trim() === `en.${name}`)!;
 
   const pressKey = async (tab: HTMLButtonElement, key: string) => {
     tab.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
@@ -34,7 +36,7 @@ describe('NavBarComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NavBarComponent],
+      imports: [NavBarComponent, getTranslationModuleMock()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(NavBarComponent);
@@ -53,9 +55,9 @@ describe('NavBarComponent', () => {
   it('should expose the tabs inside a tablist', () => {
     expect(fixture.nativeElement.querySelector('[role="tablist"]')).not.toBeNull();
     expect(tabElements().map((tab) => tab.textContent?.trim())).toEqual([
-      'General',
-      'Network',
-      'Users',
+      'en.General',
+      'en.Network',
+      'en.Users',
     ]);
   });
 
