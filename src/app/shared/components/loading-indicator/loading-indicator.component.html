@@ -5,6 +5,13 @@
       <img style="width: 150px; height: auto; stroke-opacity: 0.4; mix-blend-mode: screen;" src="/assets/svg/loader.svg"
         type="image/svg+xml" />
     </div>
+    @if (failed()) {
+    <div *transloco="let t" class="progress-failed" role="alert">
+      <p>{{ t('loading-indicator.progressFailed', { time: elapsedTime() | duration }) }}</p>
+      <button tuiButton size="s" (click)="closeFailedLongLoading()">{{ t('loading-indicator.close') }}</button>
+    </div>
+    }
+    @else {
     <div class="progress-container">
       <label tuiProgressLabel class="label-wrapper">
         {{ progress()?.Percentage || 0 }}%
@@ -27,6 +34,7 @@
     <div>
       <button tuiButton size="s" (click)="closeLongLoading()" >Close</button>
     </div>
+    }
     }
   </div>
 </div>

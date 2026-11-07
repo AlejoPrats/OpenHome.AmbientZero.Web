@@ -7,6 +7,10 @@ import { POLYMORPHEUS_CONTEXT } from '@taiga-ui/polymorpheus';
 import { BackupService } from 'app/shared/services/backup.service';
 import { NotificationService } from 'app/core/services/notification-service.service';
 import { LoadingService } from 'app/core/services/loading.service';
+import {
+  BROADCAST_CHANNEL,
+  LONG_LOADING_MESSAGE,
+} from 'app/core/constants/broadcast-channel.constants';
 
 describe('ExportDownloadModalComponent', () => {
   let component: ExportDownloadModalComponent;
@@ -83,6 +87,18 @@ describe('ExportDownloadModalComponent', () => {
     fixture.detectChanges();
 
     expect(message).toHaveBeenCalledWith('Failed To Generate The Backup', 'Error');
+    expect(generateButton().disabled).toBe(false);
+  });
+
+  it('should enable Generate again when the progress overlay reports a failure', async () => {
+    clickGenerate();
+
+    const sender = new BroadcastChannel(BROADCAST_CHANNEL.LONG_LOADING_CHANNEL);
+    sender.postMessage(LONG_LOADING_MESSAGE.FAILED);
+    sender.close();
+    await new Promise((resolve) => setTimeout(resolve));
+    fixture.detectChanges();
+
     expect(generateButton().disabled).toBe(false);
   });
 });

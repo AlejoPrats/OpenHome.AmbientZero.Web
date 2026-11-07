@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject, computed } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, computed, DestroyRef } from '@angular/core';
 import { LoadingService } from '../../../core/services/loading.service';
 import { TuiProgress } from '@taiga-ui/kit';
 import { TuiButton } from '@taiga-ui/core';
@@ -7,7 +7,10 @@ import { CounterService } from 'app/core/services/counter.service';
 import { LoadingProgressManager } from 'app/core/managers/loading-progress.manager';
 import { provideTranslocoScope, TranslocoModule } from '@jsverse/transloco';
 import { LocalStorageService } from 'app/core/services/local-storage.service';
-import { BROADCAST_CHANNEL } from 'app/core/constants/broadcast-channel.constants';
+import {
+  BROADCAST_CHANNEL,
+  LONG_LOADING_MESSAGE,
+} from 'app/core/constants/broadcast-channel.constants';
 
 @Component({
   selector: 'app-loading-indicator',
@@ -31,11 +34,21 @@ export class LoadingIndicatorComponent {
   protected progress = computed(() => this.progressManager.progress());
   protected progressMessages = computed(() => this.progressManager.progressMessages());
   protected elapsedTime = computed(() => this.counterService.count());
+  protected failed = this.progressManager.failed;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.channel.close());
+  }
 
   closeLongLoading() {
     this.localStorageService.setBackupExists(true);
-    this.channel.postMessage('success');
-    this.channel.close();
+    this.channel.postMessage(LONG_LOADING_MESSAGE.SUCCESS);
+    this.loadingService.loadingOff();
+    this.loadingService.longLoadingOff();
+  }
+
+  closeFailedLongLoading() {
+    this.channel.postMessage(LONG_LOADING_MESSAGE.FAILED);
     this.loadingService.loadingOff();
     this.loadingService.longLoadingOff();
   }
