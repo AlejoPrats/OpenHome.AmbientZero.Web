@@ -1,5 +1,6 @@
 import {
   Component,
+  DestroyRef,
   ElementRef,
   inject,
   input,
@@ -8,7 +9,6 @@ import {
   signal,
   ViewChild,
 } from '@angular/core';
-import { ThemeService } from 'app/core/services/theme.service';
 import { TimeZone } from 'app/shared/interfaces/time-zone';
 import { TuiDropdown, TuiFilterByInputPipe } from '@taiga-ui/core';
 import { FormsModule } from '@angular/forms';
@@ -50,12 +50,17 @@ import { TuiDropdownMobile } from '@taiga-ui/addon-mobile';
 export class TimeZoneSelectorComponent implements OnInit {
   @ViewChild('tzInput', { static: false }) tzInput!: ElementRef<HTMLInputElement>;
   systemService = inject(SystemService);
-  theme = inject(ThemeService);
   protected readonly timeZones = signal<TimeZone[]>([]);
   protected readonly value = signal<TimeZone | null>(null);
   valueChanged = output<string | undefined>();
   selectedTimezone = input<string | undefined>();
   stringifyTimezone = (item: TimeZone) => item.name;
+
+  private focusTimeout?: ReturnType<typeof setTimeout>;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.focusTimeout));
+  }
 
   ngOnInit() {
     this.systemService.getTimeZones().subscribe({
@@ -71,7 +76,8 @@ export class TimeZoneSelectorComponent implements OnInit {
   timezoneChanged(timeZone: TimeZone | null) {
     this.value.set(timeZone);
     this.valueChanged.emit(timeZone?.id);
-    setTimeout(() => {
+    clearTimeout(this.focusTimeout);
+    this.focusTimeout = setTimeout(() => {
       const el = this.tzInput.nativeElement;
       el.focus();
       el.setSelectionRange(0, 0); // move cursor to the beginning
