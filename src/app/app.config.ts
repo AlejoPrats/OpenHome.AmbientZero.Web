@@ -28,6 +28,8 @@ export const appConfig: ApplicationConfig = {
       config: {
         availableLangs: ['en', 'es'],
         defaultLang: 'en',
+        fallbackLang: 'en',
+        missingHandler: { useFallbackTranslation: true },
         reRenderOnLangChange: true,
         prodMode: !isDevMode(),
       },
