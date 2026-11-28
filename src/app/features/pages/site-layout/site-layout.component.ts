@@ -14,6 +14,7 @@ import { ThemeService } from 'app/core/services/theme.service';
 import { LanguageSelectorComponent } from 'app/shared/components/language-selector/language-selector.component';
 import { AuthService } from 'app/shared/services/auth.service';
 import { LocalStorageService } from 'app/core/services/local-storage.service';
+import { LanguageService } from 'app/core/services/language.service';
 import { LoginService } from 'app/core/services/login.service';
 import { NotificationService } from 'app/core/services/notification-service.service';
 
@@ -57,6 +58,7 @@ export class SiteLayoutComponent {
   private readonly loginService = inject(LoginService);
   private readonly notificationService = inject(NotificationService);
   private readonly additionalPageInformationService = inject(AdditionalPageInformationService);
+  protected readonly languageService = inject(LanguageService);
   private readonly navigationEnd = this.router.events.pipe(
     filter((event) => event instanceof NavigationEnd),
   );
@@ -129,5 +131,9 @@ export class SiteLayoutComponent {
     } else {
       this.loginService.openLoginModal();
     }
+  }
+
+  protected changeLanguage(language: string | undefined) {
+    if (language) this.languageService.use(language);
   }
 }

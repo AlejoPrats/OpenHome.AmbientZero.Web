@@ -3,6 +3,7 @@ import { provideRouter } from '@angular/router';
 import { provideTaiga } from '@taiga-ui/core';
 import { vi } from 'vitest';
 import { App } from './app';
+import { getTranslationModuleMock } from './shared/mocks/translation-module.mock';
 
 describe('App', () => {
   let matchMediaMock: ReturnType<typeof vi.fn>;
@@ -26,7 +27,7 @@ describe('App', () => {
     });
 
     await TestBed.configureTestingModule({
-      imports: [App],
+      imports: [App, getTranslationModuleMock()],
       providers: [provideRouter([]), provideTaiga()],
     }).compileComponents();
   });

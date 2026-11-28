@@ -79,7 +79,7 @@
       <div class="separator">
         Language
       </div>
-      <app-language-selector />
+      <app-language-selector [selectedLanguage]="languageService.active()" (valueChanged)="changeLanguage($event)" />
 
       <div class="separator">
         Theme
