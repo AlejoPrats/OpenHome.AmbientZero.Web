@@ -1,7 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { OnboardingService } from '../../services/driver.service';
 import { LanguageSelectorComponent } from 'app/shared/components/language-selector/language-selector.component';
-import { ThemeService } from 'app/core/services/theme.service';
 import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
 import { LanguageService } from 'app/core/services/language.service';
@@ -21,7 +20,6 @@ export class OnboardingLanguageSelectorComponent {
   private onboardService = inject(OnboardingService);
   private onboardingSetupService = inject(OnboardingSetupService);
   private languageService = inject(LanguageService);
-  protected theme = inject(ThemeService);
   private readonly notificationService = inject(TuiNotificationService);
   protected buttonDisabled = signal(true);
   private selectedLanguage: string | undefined = undefined;

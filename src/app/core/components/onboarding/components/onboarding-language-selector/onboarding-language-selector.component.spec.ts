@@ -8,7 +8,6 @@ import { of } from 'rxjs';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
 import { OnboardingLanguageSelectorComponent } from './onboarding-language-selector.component';
 import { OnboardingService } from '../../services/driver.service';
-import { ThemeService } from 'app/core/services/theme.service';
 
 @Component({
   imports: [TuiRoot, OnboardingLanguageSelectorComponent],
@@ -49,7 +48,6 @@ describe('OnboardingLanguageSelectorComponent', () => {
       ],
       providers: [
         provideTaiga(),
-        { provide: ThemeService, useValue: { attr: () => null } },
         { provide: OnboardingService, useValue: { nextStep: vi.fn(), previousStep: vi.fn() } },
         { provide: OnboardingSetupService, useValue: { setLanguage: vi.fn(() => of()) } },
         { provide: TuiNotificationService, useValue: { open: vi.fn(() => of(undefined)) } },
