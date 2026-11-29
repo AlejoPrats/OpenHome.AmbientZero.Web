@@ -53,17 +53,17 @@ describe('authGuard', () => {
   });
 
   it.each`
-    page             | protects        | required                   | app                        | opens    | logins
-    ${'settings'}    | ${'no pages'}   | ${ProtectionMode.Settings} | ${ProtectionMode.None}     | ${true}  | ${0}
-    ${'settings'}    | ${'settings'}   | ${ProtectionMode.Settings} | ${ProtectionMode.Settings} | ${false} | ${1}
-    ${'settings'}    | ${'every page'} | ${ProtectionMode.Settings} | ${ProtectionMode.All}      | ${false} | ${1}
-    ${'sensor list'} | ${'settings'}   | ${ProtectionMode.All}      | ${ProtectionMode.Settings} | ${true}  | ${0}
-    ${'sensor list'} | ${'every page'} | ${ProtectionMode.All}      | ${ProtectionMode.All}      | ${false} | ${1}
+    page             | required                   | app           | opens    | logins
+    ${'settings'}    | ${ProtectionMode.Settings} | ${'None'}     | ${true}  | ${0}
+    ${'settings'}    | ${ProtectionMode.Settings} | ${'Settings'} | ${false} | ${1}
+    ${'settings'}    | ${ProtectionMode.Settings} | ${'All'}      | ${false} | ${1}
+    ${'sensor list'} | ${ProtectionMode.All}      | ${'Settings'} | ${true}  | ${0}
+    ${'sensor list'} | ${ProtectionMode.All}      | ${'All'}      | ${false} | ${1}
   `(
-    'should decide on a direct link to $page when the app protects $protects',
+    'should decide on a direct link to $page when the app protection is $app',
     async ({ required, app, opens, logins }) => {
       const canOpen = openPage(required);
-      httpTesting.expectOne(url).flush(app);
+      httpTesting.expectOne(url).flush(ProtectionMode[app as keyof typeof ProtectionMode]);
 
       expect(await canOpen).toBe(opens);
       expect(openLoginModal).toHaveBeenCalledTimes(logins);
