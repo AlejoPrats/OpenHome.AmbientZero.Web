@@ -1,7 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { OnboardingService } from '../../services/driver.service';
 import { UnitSelectorComponent } from 'app/shared/components/unit-selector/unit-selector.component';
-import { ThemeService } from 'app/core/services/theme.service';
 import { TuiNotificationService } from '@taiga-ui/core';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
 import { translate } from '@jsverse/transloco';
@@ -14,7 +13,6 @@ import { take } from 'rxjs';
   styleUrl: './onboarding-unit-selector.component.less',
 })
 export class OnboardingUnitSelectorComponent {
-  protected theme = inject(ThemeService);
   onboardingSetupService = inject(OnboardingSetupService);
   private onboardService = inject(OnboardingService);
   private readonly notificationService = inject(TuiNotificationService);
