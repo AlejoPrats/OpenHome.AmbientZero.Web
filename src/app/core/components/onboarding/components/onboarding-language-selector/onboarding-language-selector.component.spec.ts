@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 import { provideTaiga, TuiNotificationService, TuiRoot } from '@taiga-ui/core';
 import { of } from 'rxjs';
@@ -17,11 +18,14 @@ class HostComponent {}
 
 describe('OnboardingLanguageSelectorComponent', () => {
   let fixture: ComponentFixture<HostComponent>;
+  let component: OnboardingLanguageSelectorComponent;
   let element: HTMLElement;
   let transloco: TranslocoService;
 
   const nextButton = () =>
-    Array.from(element.querySelectorAll<HTMLButtonElement>('footer button')).at(-1)!;
+    Array.from(element.querySelectorAll<HTMLButtonElement>('footer button')).find((button) =>
+      button.textContent?.trim().endsWith('next'),
+    )!;
   const option = (name: string) =>
     Array.from(document.querySelectorAll<HTMLElement>('[tuiOption]')).find((item) =>
       item.textContent?.trim().endsWith(name),
@@ -54,6 +58,9 @@ describe('OnboardingLanguageSelectorComponent', () => {
 
     fixture = TestBed.createComponent(HostComponent);
     element = fixture.nativeElement;
+    component = fixture.debugElement.query(
+      By.directive(OnboardingLanguageSelectorComponent),
+    ).componentInstance;
     transloco = TestBed.inject(TranslocoService);
     await fixture.whenStable();
   });
@@ -63,7 +70,7 @@ describe('OnboardingLanguageSelectorComponent', () => {
   });
 
   it('should create', () => {
-    expect(element.querySelector('app-onboarding-language-selector')).toBeTruthy();
+    expect(component).toBeTruthy();
   });
 
   it('should keep Next disabled until a language is picked', () => {
