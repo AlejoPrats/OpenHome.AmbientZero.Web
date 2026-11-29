@@ -73,21 +73,23 @@
 <ng-template #userMenu>
   <div class="main-dropdown" [attr.tuiTheme]="theme.attr()">
     <div class="user-menu">
-      <div class="name">Jane Doe</div>
-      <div class="email">jane@example.com</div>
-
-      <div class="separator">
-        Language
-      </div>
-      <app-language-selector [selectedLanguage]="languageService.activeLanguage()" (valueChanged)="changeLanguage($event)" />
-
-      <div class="separator">
-        Theme
+      <div class="user">
+        <div class="name">Jane Doe</div>
+        <div class="email">jane@example.com</div>
       </div>
 
-      <app-theme-switcher />
+      <div class="section">
+        <div class="label">Language</div>
+        <app-language-selector [selectedLanguage]="languageService.activeLanguage()" (valueChanged)="changeLanguage($event)" />
+      </div>
+
+      <div class="section">
+        <div class="label">Theme</div>
+        <app-theme-switcher />
+      </div>
+
       <div class="footer">
-        <button appearance="primary" [iconStart]="authService.isLoggedIn() ? '@tui.log-out' : '@tui.log-in'" tuiButton
+        <button appearance="primary" size="s" [iconStart]="authService.isLoggedIn() ? '@tui.log-out' : '@tui.log-in'" tuiButton
           (click)="manageCredentials()">
           {{authService.isLoggedIn() ? 'Logout' : 'LogIn'}}
         </button>
