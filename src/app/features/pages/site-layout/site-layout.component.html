@@ -72,19 +72,19 @@
 
 <ng-template #userMenu>
   <div class="main-dropdown" [attr.tuiTheme]="theme.attr()">
-    <div class="user-menu">
+    <div *transloco="let t" class="user-menu">
       <div class="user">
         <div class="name">Jane Doe</div>
         <div class="email">jane@example.com</div>
       </div>
 
       <div class="section">
-        <div class="label">Language</div>
+        <div class="label">{{ t('siteLayout.language') }}</div>
         <app-language-selector [selectedLanguage]="languageService.activeLanguage()" (valueChanged)="changeLanguage($event)" />
       </div>
 
       <div class="section">
-        <div class="label">Theme</div>
+        <div class="label">{{ t('siteLayout.theme') }}</div>
         <app-theme-switcher />
       </div>
 
