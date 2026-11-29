@@ -6,26 +6,34 @@ import { vi } from 'vitest';
 
 import { authGuard } from './auth.guard';
 import { LoginService } from '../services/login.service';
+import { LocalStorageService } from '../services/local-storage.service';
 import { ProtectionMode } from '../enums/protection-mode';
 
 describe('authGuard', () => {
   const url = '/api/Auth/GetProtectionMode';
   let httpTesting: HttpTestingController;
   let openLoginModal: ReturnType<typeof vi.fn>;
-  let sensorListRoute: ActivatedRouteSnapshot;
 
   const executeGuard: CanActivateFn = (...guardParameters) =>
     TestBed.runInInjectionContext(() => authGuard(...guardParameters));
 
-  const openSensorList = () => executeGuard(sensorListRoute, {} as RouterStateSnapshot);
+  const openPage = (protectionLevel: ProtectionMode) =>
+    executeGuard(
+      {
+        data: { protectionLevel: ProtectionMode.Open },
+        firstChild: { data: { protectionLevel }, firstChild: null },
+      } as unknown as ActivatedRouteSnapshot,
+      {} as RouterStateSnapshot,
+    );
+
+  const logIn = () => {
+    const payload = btoa(JSON.stringify({ exp: Date.now() / 1000 + 3600 }));
+    TestBed.inject(LocalStorageService).setAuthenticationToken(`header.${payload}.signature`);
+  };
 
   beforeEach(() => {
     localStorage.clear();
     openLoginModal = vi.fn(() => Promise.resolve(false));
-    sensorListRoute = {
-      data: { protectionLevel: ProtectionMode.Open },
-      firstChild: { data: { protectionLevel: ProtectionMode.All }, firstChild: null },
-    } as unknown as ActivatedRouteSnapshot;
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
@@ -44,24 +52,44 @@ describe('authGuard', () => {
     expect(executeGuard).toBeTruthy();
   });
 
-  it('should open a page from a direct link when the app does not protect it', async () => {
-    const canOpen = openSensorList();
-    httpTesting.expectOne(url).flush(ProtectionMode.Settings);
+  it.each`
+    page             | protects        | required                   | app                        | opens
+    ${'settings'}    | ${'no pages'}   | ${ProtectionMode.Settings} | ${ProtectionMode.None}     | ${true}
+    ${'settings'}    | ${'settings'}   | ${ProtectionMode.Settings} | ${ProtectionMode.Settings} | ${false}
+    ${'settings'}    | ${'every page'} | ${ProtectionMode.Settings} | ${ProtectionMode.All}      | ${false}
+    ${'sensor list'} | ${'settings'}   | ${ProtectionMode.All}      | ${ProtectionMode.Settings} | ${true}
+    ${'sensor list'} | ${'every page'} | ${ProtectionMode.All}      | ${ProtectionMode.All}      | ${false}
+  `(
+    'should decide on a direct link to $page when the app protects $protects',
+    async ({ required, app, opens }) => {
+      const canOpen = openPage(required);
+      httpTesting.expectOne(url).flush(app);
 
-    expect(await canOpen).toBe(true);
-    expect(openLoginModal).not.toHaveBeenCalled();
-  });
+      expect(await canOpen).toBe(opens);
+      expect(openLoginModal).toHaveBeenCalledTimes(opens ? 0 : 1);
+    },
+  );
 
-  it('should ask for login on a direct link when the app protects every page', async () => {
-    const canOpen = openSensorList();
-    httpTesting.expectOne(url).flush(ProtectionMode.All);
+  it.each`
+    page                                         | required                  | loggedIn | opens
+    ${'an always protected page'}                | ${ProtectionMode.Allways} | ${false} | ${false}
+    ${'an open page'}                            | ${ProtectionMode.Open}    | ${false} | ${true}
+    ${'an always protected page when logged in'} | ${ProtectionMode.Allways} | ${true}  | ${true}
+  `(
+    'should decide on $page without loading the app mode',
+    async ({ required, loggedIn, opens }) => {
+      if (loggedIn) logIn();
 
-    expect(await canOpen).toBe(false);
-    expect(openLoginModal).toHaveBeenCalled();
-  });
+      const canOpen = await openPage(required);
+
+      httpTesting.expectNone(url);
+      expect(canOpen).toBe(opens);
+      expect(openLoginModal).toHaveBeenCalledTimes(opens ? 0 : 1);
+    },
+  );
 
   it('should ask for login when the protection mode cannot be loaded', async () => {
-    const canOpen = openSensorList();
+    const canOpen = openPage(ProtectionMode.All);
     httpTesting.expectOne(url).flush(null, { status: 500, statusText: 'Server Error' });
 
     expect(await canOpen).toBe(false);
