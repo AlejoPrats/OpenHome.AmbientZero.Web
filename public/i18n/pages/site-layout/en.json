@@ -13,5 +13,12 @@
     "close-menu":"Close menu",
     "skip-to-content":"Skip to content",
     "language":"Language",
-    "theme":"Theme"
+    "theme":"Theme",
+    "notifications":"Notifications",
+    "no-notifications":"No notifications to show",
+    "coming-soon":"Coming soon",
+    "log-in":"Log in",
+    "log-out":"Log out",
+    "logged-out":"Logged out successfully",
+    "success":"Success"
 }
