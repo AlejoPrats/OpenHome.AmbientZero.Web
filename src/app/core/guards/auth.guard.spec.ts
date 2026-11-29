@@ -71,9 +71,9 @@ describe('authGuard', () => {
   );
 
   it.each`
-    page                          | required                  | opens    | logins
-    ${'an always protected page'} | ${ProtectionMode.Allways} | ${false} | ${1}
-    ${'an open page'}             | ${ProtectionMode.Open}    | ${true}  | ${0}
+    page                          | required                 | opens    | logins
+    ${'an always protected page'} | ${ProtectionMode.Always} | ${false} | ${1}
+    ${'an open page'}             | ${ProtectionMode.Open}   | ${true}  | ${0}
   `('should decide on $page without loading the app mode', async ({ required, opens, logins }) => {
     const canOpen = await openPage(required);
 
@@ -85,7 +85,7 @@ describe('authGuard', () => {
   it('should open an always protected page when logged in', async () => {
     logIn();
 
-    const canOpen = await openPage(ProtectionMode.Allways);
+    const canOpen = await openPage(ProtectionMode.Always);
 
     httpTesting.expectNone(url);
     expect(canOpen).toBe(true);

@@ -66,7 +66,7 @@ export const routes: Routes = [
           advancedSettings: advancedSettingsResolver,
           systemStatus: systemStatusResolver,
         },
-        data: { protectionLevel: ProtectionMode.Allways },
+        data: { protectionLevel: ProtectionMode.Always },
       },
       {
         path: 'help',

@@ -29,7 +29,7 @@ export const authGuard: CanActivateFn = async (route) => {
     return true;
   }
 
-  if (requiredMode! == ProtectionMode.Allways) {
+  if (requiredMode! == ProtectionMode.Always) {
     return modal.openLoginModal();
   }
 
