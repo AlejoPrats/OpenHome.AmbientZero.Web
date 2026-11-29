@@ -10,7 +10,7 @@ export class LanguageService {
   private readonly transloco = inject(TranslocoService);
   private readonly localStorageService = inject(LocalStorageService);
 
-  readonly active = toSignal(this.transloco.langChanges$, {
+  readonly activeLanguage = toSignal(this.transloco.langChanges$, {
     initialValue: this.transloco.getActiveLang(),
   });
 
