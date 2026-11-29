@@ -6,8 +6,9 @@ import { of } from 'rxjs';
 import { VersionResponse } from 'app/shared/interfaces/version-response';
 import { VersionService } from 'app/shared/services/version.service';
 import { ExportDownloadModalComponent } from 'app/core/components/export-download-modal/export-download-modal.component';
-import { ImportUploadModalComponent } from 'app/core/components/import-upload-modal/import-upload-modal.component';
+import { ImportModalComponent } from 'app/core/components/import-modal/import-modal.component';
 import { GeneralSettingsComponent } from './general-settings.component';
+import { provideTaiga } from '@taiga-ui/core';
 
 describe('GeneralSettingsComponent', () => {
   let component: GeneralSettingsComponent;
@@ -54,6 +55,7 @@ describe('GeneralSettingsComponent', () => {
     await TestBed.configureTestingModule({
       imports: [GeneralSettingsComponent],
       providers: [
+        provideTaiga(),
         { provide: VersionService, useValue: { getVersions: vi.fn(() => of([])) } },
         { provide: TuiResponsiveDialogService, useValue: { open } },
       ],
@@ -82,8 +84,8 @@ describe('GeneralSettingsComponent', () => {
     clickButton('Import');
 
     const [content, options] = open.mock.calls[0];
-    expect((content as PolymorpheusComponent<unknown>).component).toBe(ImportUploadModalComponent);
-    expect(options).toMatchObject({ label: 'Import Backup' });
+    expect((content as PolymorpheusComponent<unknown>).component).toBe(ImportModalComponent);
+    expect(options).toMatchObject({ label: 'Import Database' });
   });
 
   describe('update column', () => {

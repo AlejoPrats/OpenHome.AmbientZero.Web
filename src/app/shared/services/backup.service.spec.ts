@@ -29,17 +29,15 @@ describe('BackupService', () => {
   it('should upload the import file as "file"', () => {
     service.uploadImportFile(file).subscribe();
 
-    const request = httpTesting.expectOne({ method: 'POST', url: '/api/Backup' });
+    const request = httpTesting.expectOne({ method: 'POST', url: '/api/Backup/UploadBackupFile' });
     expect((request.request.body as FormData).get('file')).toBe(file);
     request.flush(null);
   });
 
-  it('should import the backup sending the file as "backup"', () => {
-    service.importBackup(file).subscribe();
+  it('should start importing the uploaded backup', () => {
+    service.importBackup().subscribe();
 
-    const request = httpTesting.expectOne({ method: 'POST', url: '/api/Backup/ImportBackup' });
-    expect((request.request.body as FormData).get('backup')).toBe(file);
-    request.flush(null);
+    httpTesting.expectOne({ method: 'GET', url: '/api/Backup/ImportBackup' }).flush(null);
   });
 
   it('should start generating a backup', () => {

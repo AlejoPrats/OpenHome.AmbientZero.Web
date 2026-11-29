@@ -96,9 +96,10 @@ describe('ExportDownloadModalComponent', () => {
     const sender = new BroadcastChannel(BROADCAST_CHANNEL.LONG_LOADING_CHANNEL);
     sender.postMessage(LONG_LOADING_MESSAGE.FAILED);
     sender.close();
-    await new Promise((resolve) => setTimeout(resolve));
-    fixture.detectChanges();
 
-    expect(generateButton().disabled).toBe(false);
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(generateButton().disabled).toBe(false);
+    });
   });
 });

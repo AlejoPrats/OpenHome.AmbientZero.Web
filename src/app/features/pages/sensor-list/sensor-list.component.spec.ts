@@ -58,6 +58,7 @@ describe('SensorList', () => {
       lastReadingValue: 20,
       temperatureTendency: 'Rising',
       version: '1.0.0',
+      isMigrated: false,
       sensorSetting: {
         isLightEnabled: false,
         isScheduled: false,
@@ -128,6 +129,19 @@ describe('SensorList', () => {
       vi.advanceTimersByTime(40 * MINUTE);
 
       expect(getAllSensors).toHaveBeenCalledTimes(2);
+    });
+  });
+
+  describe('tendency', () => {
+    it('should label a sensor whose temperature held steady as stable', () => {
+      getAllSensors.mockReturnValue(of([{ ...sensor, temperatureTendency: null }]));
+
+      vi.advanceTimersByTime(20 * MINUTE);
+      fixture.detectChanges();
+
+      expect(getPage().querySelector('#sensor-info-row .tendency')!.textContent).toContain(
+        'sensor-list.Stable',
+      );
     });
   });
 
