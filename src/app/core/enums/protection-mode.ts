@@ -3,5 +3,5 @@ export enum ProtectionMode {
   Settings,
   All,
   Open,
-  Allways,
+  Always,
 }
