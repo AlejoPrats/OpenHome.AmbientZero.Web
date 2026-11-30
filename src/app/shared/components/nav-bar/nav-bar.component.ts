@@ -21,10 +21,4 @@ export class NavBarComponent {
     this.index.set(i);
     this.activeItemIndexChange.emit(i);
   }
-
-  protected blockDisabledTab(event: Event, tab: NabVarItem) {
-    if (!tab.enabled) {
-      event.stopPropagation();
-    }
-  }
 }

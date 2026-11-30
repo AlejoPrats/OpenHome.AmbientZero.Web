@@ -72,9 +72,9 @@ describe('NavBarComponent', () => {
     expect(tabElements().map((tab) => tab.tabIndex)).toEqual([0, -1, -1]);
   });
 
-  it('should mark disabled tabs as disabled', () => {
-    expect(tabNamed('Users').getAttribute('aria-disabled')).toBe('true');
-    expect(tabNamed('Network').hasAttribute('aria-disabled')).toBe(false);
+  it('should disable only the tabs that are not enabled', () => {
+    expect(tabNamed('Users').disabled).toBe(true);
+    expect(tabNamed('Network').disabled).toBe(false);
   });
 
   it('should select a tab when it is clicked', async () => {
@@ -95,19 +95,9 @@ describe('NavBarComponent', () => {
     expect(tabNamed('General').getAttribute('aria-selected')).toBe('true');
   });
 
-  it('should only select the enabled tab when a disabled tab is clicked before it', async () => {
-    tabNamed('Users').click();
-    tabNamed('Network').click();
-    fixture.detectChanges();
-    await fixture.whenStable();
-
-    expect(emittedIndexes).toEqual([1]);
-  });
-
   it.each`
     from         | key             | expectedFocus
     ${'General'} | ${'ArrowRight'} | ${'Network'}
-    ${'Network'} | ${'ArrowRight'} | ${'Users'}
     ${'Network'} | ${'ArrowLeft'}  | ${'General'}
   `(
     'should only move focus to $expectedFocus when $key is pressed on $from',

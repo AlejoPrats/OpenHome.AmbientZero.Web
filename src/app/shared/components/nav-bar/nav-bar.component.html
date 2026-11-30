@@ -4,14 +4,14 @@
     [activeItemIndex]="index()" (activeItemIndexChange)="setActive($event)">
     @for(tab of tabsCollection; track tab.id; let i = $index)
     {
-    <button tuiTab role="tab" [id]="tab.selectorId" class="tab-item" [class.active]="index() === i"
-        [class.disabled]="!tab.enabled" [attr.aria-selected]="index() === i"
-        [attr.aria-disabled]="tab.enabled ? null : true" [tuiHint]="tab.enabled ? null : tab.hint"
-        tuiHintDirection="bottom" (tui-tab-activate)="blockDisabledTab($event, tab)">
-        <tui-icon [icon]="tab.icon" />
-        <span class="tab-wrapper"></span>
-        <span class="tab-text">{{t(tab.label)}}</span>
-    </button>
+    <span class="tab-slot" role="presentation" [tuiHint]="tab.enabled ? null : tab.hint" tuiHintDirection="bottom">
+        <button tuiTab role="tab" [id]="tab.selectorId" class="tab-item" [class.active]="index() === i"
+            [disabled]="!tab.enabled" [attr.aria-selected]="index() === i">
+            <tui-icon [icon]="tab.icon" />
+            <span class="tab-wrapper"></span>
+            <span class="tab-text">{{t(tab.label)}}</span>
+        </button>
+    </span>
     }
 </tui-tabs>
 }

@@ -23,6 +23,13 @@
   opacity: .8
 }
 
+.tab-slot {
+  position: relative;
+  display: flex;
+  flex: 1 0;
+  overflow: hidden;
+}
+
 .tab-item {
   flex: 1 0;
   flex-direction: column;
@@ -35,49 +42,12 @@
   color: #6788ff !important;
 }
 
-.tab-item.disabled {
+.tab-item:disabled {
   opacity: 0.45;
-  cursor: default;
 }
 
-.tab-item:nth-child(1) {
-  color: var(--tui-tab-1, inherit)
-}
-
-.tab-item:nth-child(2) {
-  color: var(--tui-tab-2, inherit)
-}
-
-.tab-item:nth-child(3) {
-  color: var(--tui-tab-3, inherit)
-}
-
-.tab-item:nth-child(4) {
-  color: var(--tui-tab-4, inherit)
-}
-
-.tab-item:nth-child(5) {
-  color: var(--tui-tab-5, inherit)
-}
-
-.tab-item:nth-child(6) {
-  color: var(--tui-tab-6, inherit)
-}
-
-.tab-item:nth-child(7) {
-  color: var(--tui-tab-7, inherit)
-}
-
-.tab-item:nth-child(8) {
-  color: var(--tui-tab-8, inherit)
-}
-
-.tab-item:nth-child(9) {
-  color: var(--tui-tab-9, inherit)
-}
-
-.tab-item:nth-child(10) {
-  color: var(--tui-tab-10, inherit)
+.tab-item:not(.active) {
+  color: inherit;
 }
 
 .tab-item tui-icon {
