@@ -1,10 +1,7 @@
 import { Component, inject, signal, OnDestroy } from '@angular/core';
 import { TuiButton, TuiDialogContext } from '@taiga-ui/core';
 import { injectContext } from '@taiga-ui/polymorpheus';
-import {
-  BROADCAST_CHANNEL,
-  LONG_LOADING_MESSAGE,
-} from 'app/core/constants/broadcast-channel.constants';
+import { BROADCAST_CHANNEL } from 'app/core/constants/broadcast-channel.constants';
 import { DownloadService } from 'app/core/services/download.service';
 import { LoadingService } from 'app/core/services/loading.service';
 import { LocalStorageService } from 'app/core/services/local-storage.service';
@@ -31,11 +28,8 @@ export class ExportDownloadModalComponent implements OnDestroy {
 
   constructor() {
     this.channel.onmessage = (event) => {
-      if (event.data === LONG_LOADING_MESSAGE.SUCCESS) {
+      if (event.data === 'success') {
         this.backupExists = this.localStorageService.getBackupExists();
-      }
-      if (event.data === LONG_LOADING_MESSAGE.FAILED) {
-        this.isProcessRunning.set(false);
       }
     };
   }

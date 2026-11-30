@@ -1,5 +1,3 @@
 {
-    "loading": "Loading...",
-    "progressFailed": "Could not get the progress from the server after {{ time }}.",
-    "close": "Close"
+    "loading": "Loading..."
 }
