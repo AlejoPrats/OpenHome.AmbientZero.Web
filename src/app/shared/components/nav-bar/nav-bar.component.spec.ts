@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideTaiga } from '@taiga-ui/core';
 
 import { NavBarComponent } from './nav-bar.component';
 import { NabVarItem } from './nab-var-item';
@@ -37,6 +38,7 @@ describe('NavBarComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [NavBarComponent, getTranslationModuleMock()],
+      providers: [provideTaiga()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(NavBarComponent);
@@ -93,24 +95,29 @@ describe('NavBarComponent', () => {
     expect(tabNamed('General').getAttribute('aria-selected')).toBe('true');
   });
 
+  it('should only select the enabled tab when a disabled tab is clicked before it', async () => {
+    tabNamed('Users').click();
+    tabNamed('Network').click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(emittedIndexes).toEqual([1]);
+  });
+
   it.each`
-    key             | expectedFocus | expectedEmits
-    ${'ArrowRight'} | ${'Network'}  | ${[1]}
-    ${'End'}        | ${'Users'}    | ${[]}
-    ${'ArrowLeft'}  | ${'Users'}    | ${[]}
+    from         | key             | expectedFocus
+    ${'General'} | ${'ArrowRight'} | ${'Network'}
+    ${'Network'} | ${'ArrowRight'} | ${'Users'}
+    ${'Network'} | ${'ArrowLeft'}  | ${'General'}
   `(
-    'should move focus to $expectedFocus when $key is pressed on the first tab',
-    async ({ key, expectedFocus, expectedEmits }) => {
-      await pressKey(tabNamed('General'), key);
+    'should only move focus to $expectedFocus when $key is pressed on $from',
+    async ({ from, key, expectedFocus }) => {
+      tabNamed(from).focus();
+
+      await pressKey(tabNamed(from), key);
 
       expect(document.activeElement).toBe(tabNamed(expectedFocus));
-      expect(emittedIndexes).toEqual(expectedEmits);
+      expect(emittedIndexes).toEqual([]);
     },
   );
-
-  it('should move focus to the first tab when Home is pressed', async () => {
-    await pressKey(tabNamed('Network'), 'Home');
-
-    expect(document.activeElement).toBe(tabNamed('General'));
-  });
 });

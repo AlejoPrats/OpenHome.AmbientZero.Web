@@ -5,6 +5,8 @@
   font: .625rem/.75rem system-ui, sans-serif;
   block-size: var(--tui-height-l);
   color: var(--tui-text-secondary);
+  box-shadow: none;
+  overflow: visible;
   -webkit-backdrop-filter: blur(.3125rem);
   backdrop-filter: blur(.3125rem);
 }
@@ -22,32 +24,11 @@
 }
 
 .tab-item {
-  -webkit-appearance: none;
-  appearance: none;
-  padding: 0;
-  border: 0;
-  background: none;
-  line-height: inherit;
-  text-decoration: none;
-  transition-property: color;
-  transition-duration: var(--tui-duration, .3s);
-  transition-timing-function: ease-in-out;
-  position: relative;
-  display: flex;
   flex: 1 0;
-  font: inherit;
   flex-direction: column;
-  align-items: center;
+  justify-content: flex-start;
+  margin: 0;
   overflow: hidden;
-}
-
-.tab-item:not(.disabled) {
-  cursor: pointer;
-}
-
-.tab-item:focus-visible {
-  outline: 2px solid var(--tui-border-focus);
-  outline-offset: -2px;
 }
 
 .tab-item.active {
