@@ -32,8 +32,13 @@ describe('NetworkSettingsComponent', () => {
     await fixture.whenStable();
   };
 
+  const saveButton = (): HTMLButtonElement => fixture.nativeElement.querySelector('footer button');
+
+  const channelError = () =>
+    fixture.nativeElement.querySelector('#channel-error').textContent.trim();
+
   const save = async () => {
-    fixture.nativeElement.querySelector('footer button').click();
+    saveButton().click();
     await fixture.whenStable();
   };
 
@@ -83,12 +88,32 @@ describe('NetworkSettingsComponent', () => {
     expect(field('Country Code').value).toBe('ES');
   });
 
-  it('should limit the channel to 11, the highest the API accepts', async () => {
-    await typeInto(field('Wi-Fi Channel'), '12');
-
+  it.each`
+    channel
+    ${''}
+    ${'0'}
+    ${'12'}
+    ${'1.5'}
+  `('should show an error and block saving when the channel is "$channel"', async ({ channel }) => {
+    await typeInto(field('Wi-Fi Channel'), channel);
     await save();
 
-    expect(updateNetowrkSettings).toHaveBeenCalledWith(expect.objectContaining({ channel: 11 }));
+    expect(channelError()).toBe('Enter a channel between 1 and 11');
+    expect(field('Wi-Fi Channel').getAttribute('aria-invalid')).toBe('true');
+    expect(saveButton().disabled).toBe(true);
+    expect(updateNetowrkSettings).not.toHaveBeenCalled();
+  });
+
+  it.each`
+    channel
+    ${'1'}
+    ${'11'}
+  `('should allow saving channel $channel', async ({ channel }) => {
+    await typeInto(field('Wi-Fi Channel'), channel);
+
+    expect(channelError()).toBe('');
+    expect(field('Wi-Fi Channel').value).toBe(channel);
+    expect(saveButton().disabled).toBe(false);
   });
 
   it('should save the channel and country the user entered', async () => {

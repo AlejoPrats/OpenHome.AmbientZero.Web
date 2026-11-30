@@ -50,8 +50,11 @@
         <div class="cell-field">
             <tui-textfield>
                 <label tuiLabel>Wi-Fi Channel</label>
-                <input tuiInputNumber [min]="1" [max]="11" [(ngModel)]="accessPointSettings.channel" />
+                <input tuiInputNumber aria-describedby="channel-error" [attr.aria-invalid]="!isChannelValid()"
+                    [(ngModel)]="accessPointSettings.channel" />
             </tui-textfield>
+            <tui-error id="channel-error" class="field-error"
+                [error]="isChannelValid() ? null : 'Enter a channel between ' + minChannel + ' and ' + maxChannel" />
         </div>
     </div>
     <div class="table-row-form">
@@ -69,7 +72,7 @@
 </div>
 }
 <footer class="advancedSettings">
-    <button iconStart="@tui.save" size="m" tuiButton (click)="saveNetworkSettings()">
+    <button iconStart="@tui.save" size="m" tuiButton [disabled]="!isChannelValid()" (click)="saveNetworkSettings()">
         Save
     </button>
 </footer>
