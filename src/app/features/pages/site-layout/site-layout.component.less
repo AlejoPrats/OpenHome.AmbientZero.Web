@@ -126,23 +126,51 @@
 
 .main-dropdown {
   background: var(--tui-background-base-alt);
-  padding: 5px 10px;
+  padding: 5px var(--spacing-sm);
   border: 1px solid var(--tui-border-normal);
   border-radius: var(--tui-radius-m);
   color: var(--tui-text-primary);
 
   .user-menu {
-    .separator {
-      border-bottom: 1px solid var(--tui-border-normal);
-      margin-bottom: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+
+    .user {
+      display: flex;
+      flex-direction: column;
+      padding-block-end: var(--spacing-sm);
+      border-block-end: 1px solid var(--tui-border-normal);
+    }
+
+    .name {
+      font: var(--tui-typography-ui-m);
+      font-weight: 600;
+    }
+
+    .email {
+      font: var(--tui-typography-ui-s);
+      color: var(--tui-text-secondary);
+    }
+
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+
+    .label {
+      font: var(--tui-typography-ui-xs);
+      font-weight: 600;
+      color: var(--tui-text-secondary);
     }
 
     .footer {
-      margin: 25px 0 0 0;
       display: flex;
       flex-direction: column;
-      border-top: 1px solid var(--tui-border-normal);
-      padding-top: 5px;
+      margin-block-start: var(--spacing-xs);
+      padding-block-start: var(--spacing-sm);
+      border-block-start: 1px solid var(--tui-border-normal);
     }
   }
 

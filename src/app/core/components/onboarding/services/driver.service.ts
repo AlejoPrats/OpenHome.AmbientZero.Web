@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { driver } from 'driver.js';
 import { TranslocoService } from '@jsverse/transloco';
-import { take } from 'rxjs';
+import { Subscription, take } from 'rxjs';
 import { OnboardingStep } from '../models/onboarding-step';
 import { Router } from '@angular/router';
 import { LocalStorageService } from 'app/core/services/local-storage.service';
@@ -29,6 +29,7 @@ export class OnboardingService {
   private dialogs = inject(TuiResponsiveDialogService);
   private onboardingSetupService = inject(OnboardingSetupService);
   private appRef = inject(ApplicationRef);
+  private titleTranslation?: Subscription;
 
   t(key: string) {
     return this.transloco.translate(key, {}, 'onboarding');
@@ -83,11 +84,17 @@ export class OnboardingService {
         doneBtnText: this.t('finish'),
         nextBtnText: this.t('next'),
         prevBtnText: this.t('back'),
+        onDestroyed: () => this.titleTranslation?.unsubscribe(),
         steps: this.Steps.map((s) => ({
           element: s.element ?? 'placeholder',
           disableActiveInteraction: !s.canInteract,
           popover: {
             onPopoverRender: (popoverElement, step) => {
+              this.titleTranslation?.unsubscribe();
+              this.titleTranslation = this.transloco
+                .selectTranslate(s.title, {}, 'onboarding')
+                .subscribe((title) => (popoverElement.title.textContent = title));
+
               if (s.navigateTo) {
                 if (s.data) {
                   this.localStorageService.setOnboardingTourDataMode(true);

@@ -1,15 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { OnboardingService } from '../../services/driver.service';
 import { LanguageSelectorComponent } from 'app/shared/components/language-selector/language-selector.component';
-import { ThemeService } from 'app/core/services/theme.service';
-import {
-  provideTranslocoScope,
-  translate,
-  TranslocoModule,
-  TranslocoService,
-} from '@jsverse/transloco';
+import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
-import { LocalStorageService } from 'app/core/services/local-storage.service';
+import { LanguageService } from 'app/core/services/language.service';
 import { TuiNotificationService } from '@taiga-ui/core';
 import { take } from 'rxjs';
 
@@ -25,9 +19,7 @@ import { take } from 'rxjs';
 export class OnboardingLanguageSelectorComponent {
   private onboardService = inject(OnboardingService);
   private onboardingSetupService = inject(OnboardingSetupService);
-  private localStorageService = inject(LocalStorageService);
-  protected translocoService = inject(TranslocoService);
-  protected theme = inject(ThemeService);
+  private languageService = inject(LanguageService);
   private readonly notificationService = inject(TuiNotificationService);
   protected buttonDisabled = signal(true);
   private selectedLanguage: string | undefined = undefined;
@@ -70,8 +62,7 @@ export class OnboardingLanguageSelectorComponent {
   languageSelectorChanged(value: string | undefined) {
     if (value) {
       this.selectedLanguage = value;
-      this.localStorageService.setLanguage(value);
-      this.translocoService.setActiveLang(value);
+      this.languageService.use(value);
       this.buttonDisabled.set(false);
     } else {
       this.buttonDisabled.set(true);
