@@ -1,10 +1,14 @@
 import { isPlatformServer, NgClass } from '@angular/common';
 import { Component, computed, inject, input, PLATFORM_ID } from '@angular/core';
 import { TuiProgress } from '@taiga-ui/kit';
+import { provideTranslocoScope, TranslocoModule } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-password-strength',
-  imports: [TuiProgress, NgClass],
+  imports: [TuiProgress, NgClass, TranslocoModule],
+  providers: [
+    provideTranslocoScope({ scope: 'components/password-strength', alias: 'passwordStrength' }),
+  ],
   templateUrl: './password-strength.component.html',
   styleUrl: './password-strength.component.less',
 })
@@ -26,10 +30,10 @@ export class PasswordStrengthComponent {
     this.passwordInput() ? this.evaluate(this.passwordInput()!) : -1,
   );
 
-  getStrengthLabel(score: number): 'Weak 😟' | 'Normal 🙂' | 'Strong 😎' {
-    if (score < 40) return 'Weak 😟';
-    if (score < 80) return 'Normal 🙂';
-    return 'Strong 😎';
+  getStrengthLabel(score: number): 'weak' | 'normal' | 'strong' {
+    if (score < 40) return 'weak';
+    if (score < 80) return 'normal';
+    return 'strong';
   }
 
   evaluate(pwd: string): number {

@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PasswordChangeComponent } from './password-change.component';
+import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
 
 describe('PasswordChangeComponent', () => {
   let component: PasswordChangeComponent;
@@ -8,7 +9,7 @@ describe('PasswordChangeComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PasswordChangeComponent],
+      imports: [PasswordChangeComponent, getTranslationModuleMock()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PasswordChangeComponent);

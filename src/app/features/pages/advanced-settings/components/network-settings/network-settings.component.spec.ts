@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { NetworkSettingsComponent } from './network-settings.component';
+import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
 
 describe('NetworkSettingsComponent', () => {
   let component: NetworkSettingsComponent;
@@ -8,7 +9,7 @@ describe('NetworkSettingsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NetworkSettingsComponent],
+      imports: [NetworkSettingsComponent, getTranslationModuleMock()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(NetworkSettingsComponent);
@@ -24,5 +25,13 @@ describe('NetworkSettingsComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should show the saved authentication method', () => {
+    expect(
+      fixture.nativeElement.querySelector(
+        'input[placeholder="pagesNetworkSettings.access-point-security"]',
+      ).value,
+    ).toBe('pagesNetworkSettings.password-protected');
   });
 });

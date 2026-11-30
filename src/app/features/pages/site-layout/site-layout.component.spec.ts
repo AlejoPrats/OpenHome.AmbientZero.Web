@@ -6,6 +6,8 @@ import { vi } from 'vitest';
 
 import { SiteLayoutComponent } from './site-layout.component';
 import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
+import { AdditionalPageInformationService } from 'app/core/services/additional-page-information.service';
+import { BreadcrumbService } from 'app/core/services/breadcrumb.service';
 
 @Component({ template: '' })
 class EmptyPageComponent {}
@@ -168,5 +170,20 @@ describe('SiteLayout', () => {
     const current = element.querySelector('[aria-current="page"]');
 
     expect(current?.id).toBe('nav-sensors');
+  });
+
+  it('should show the breadcrumbs and the page information', async () => {
+    TestBed.inject(BreadcrumbService).addBreadcrumb('siteLayout.edit-sensor');
+    TestBed.inject(BreadcrumbService).addTextBreadcrumb('Test Sensor 1');
+    TestBed.inject(AdditionalPageInformationService).setAdditionalInformation(
+      'siteLayout.last-updated',
+    );
+    await fixture.whenStable();
+
+    expect(element.querySelector('tui-breadcrumbs')!.textContent).toContain(
+      'siteLayout.edit-sensor',
+    );
+    expect(element.querySelector('[aria-current="page"]')!.textContent).toBe('Test Sensor 1');
+    expect(element.querySelector('.page-info')!.textContent).toBe('siteLayout.last-updated');
   });
 });

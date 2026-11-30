@@ -1,0 +1,16 @@
+{
+    "description": "This procedure will merge the sensor \"{{name}}\" into the selected one",
+    "force-merge": "Force Merge",
+    "select-a-sensor": "Select A Sensor",
+    "cancel": "Cancel",
+    "merge": "Merge",
+    "yes": "Yes",
+    "no": "No",
+    "success": "Success",
+    "error": "Error",
+    "confirm-title": "Merge {{source}} into {{target}}?",
+    "confirm-description": "This process will make all the information from the sensor {{source}} be inside the sensor {{target}} and the sensor {{source}} will disappear from the list",
+    "confirm-question": "Are you sure you want to proceed?",
+    "merged": "{{source}} merged into {{target}}",
+    "not-merged": "{{source}} did not merge into {{target}}"
+}

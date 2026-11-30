@@ -113,15 +113,14 @@ export class OnboardingService {
                 !this.localStorageService.getOnboaringSetupStatus()
               ) {
                 const button = document.createElement('button');
-                button.textContent = 'Skip Tour';
+                button.textContent = this.t('skip-tour');
                 button.className = 'onboarding-popover-footer-button';
 
                 button.onclick = () => {
                   const confirmDialog: TuiConfirmData = {
-                    content:
-                      'You can skip the tour and re-take it at any time from the basic settings section',
-                    yes: 'Yes',
-                    no: 'No',
+                    content: this.t('skip-tour-description'),
+                    yes: this.t('yes'),
+                    no: this.t('no'),
                   };
 
                   this.localStorageService.setOnboardingStep(step.driver.getActiveIndex()!);
@@ -129,7 +128,7 @@ export class OnboardingService {
 
                   this.dialogs
                     .open<boolean>(TUI_CONFIRM, {
-                      label: 'Skip Tour?',
+                      label: this.t('skip-tour-title'),
                       size: 's',
                       data: confirmDialog,
                     })

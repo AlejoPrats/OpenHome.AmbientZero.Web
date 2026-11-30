@@ -19,6 +19,7 @@ import { LoginRequest } from '../../../shared/models/login-request';
 import { LocalStorageService } from '../../services/local-storage.service';
 import { TimerService } from '../../services/timer.service';
 import { DecimalPipe } from '@angular/common';
+import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-login-modal',
@@ -32,7 +33,9 @@ import { DecimalPipe } from '@angular/common';
     TuiLabel,
     DecimalPipe,
     TuiInputDirective,
+    TranslocoModule,
   ],
+  providers: [provideTranslocoScope({ scope: 'components/login-modal', alias: 'loginModal' })],
   templateUrl: './login-modal.component.html',
   styleUrl: './login-modal.component.less',
 })
@@ -63,8 +66,8 @@ export class LoginModalComponent implements OnInit {
         this.timerService.clearTimer('login');
         this.localStorageService.clearLoginAttempts();
         this.notificationService
-          .open('Login Successful', {
-            label: 'Access Granted',
+          .open(translate('loginModal.login-successful'), {
+            label: translate('loginModal.access-granted'),
             appearance: 'positive',
             block: 'end',
             inline: 'end',
@@ -77,8 +80,8 @@ export class LoginModalComponent implements OnInit {
         const attempts = this.localStorageService.getLoginAttempts() + 1;
         this.localStorageService.setLoginAttempts(attempts);
         this.notificationService
-          .open('Username Or Password Incorrect', {
-            label: 'Login failed',
+          .open(translate('loginModal.wrong-credentials'), {
+            label: translate('loginModal.login-failed'),
             appearance: 'negative',
             block: 'end',
             inline: 'end',

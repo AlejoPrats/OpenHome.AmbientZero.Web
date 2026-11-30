@@ -4,6 +4,7 @@ import { of } from 'rxjs';
 import { VersionResponse } from 'app/shared/interfaces/version-response';
 import { VersionService } from 'app/shared/services/version.service';
 import { GeneralSettingsComponent } from './general-settings.component';
+import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
 import { provideTaiga } from '@taiga-ui/core';
 
 describe('GeneralSettingsComponent', () => {
@@ -41,7 +42,7 @@ describe('GeneralSettingsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [GeneralSettingsComponent],
+      imports: [GeneralSettingsComponent, getTranslationModuleMock()],
       providers: [
         provideTaiga(),
         { provide: VersionService, useValue: { getVersions: vi.fn(() => of([])) } },
@@ -67,7 +68,7 @@ describe('GeneralSettingsComponent', () => {
       async ({ localVersion, remoteVersion, action }) => {
         await renderComponent([version(localVersion, remoteVersion)]);
 
-        expect(getVersionHeaders().includes('Update')).toBe(action === 'show');
+        expect(getVersionHeaders().includes('generalSettings.update')).toBe(action === 'show');
       },
     );
   });

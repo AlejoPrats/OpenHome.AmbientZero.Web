@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TimedAutoRefreshModalComponent } from './timed-auto-refresh-modal.component';
+import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
 
 describe('TimedAutoRefreshModalComponent', () => {
   let component: TimedAutoRefreshModalComponent;
@@ -11,7 +12,7 @@ describe('TimedAutoRefreshModalComponent', () => {
     vi.setSystemTime(new Date('2026-01-01T00:00:00.000Z'));
 
     await TestBed.configureTestingModule({
-      imports: [TimedAutoRefreshModalComponent],
+      imports: [TimedAutoRefreshModalComponent, getTranslationModuleMock()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TimedAutoRefreshModalComponent);

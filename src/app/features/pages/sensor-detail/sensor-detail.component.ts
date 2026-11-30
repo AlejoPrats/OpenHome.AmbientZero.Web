@@ -28,7 +28,7 @@ import { NameUpdateRequest } from '../../../shared/models/name-update-request';
 import { SensorUpdateRequest } from '../../../shared/models/sensor-update-request';
 import { BreadcrumbService } from '../../../core/services/breadcrumb.service';
 import { AdditionalPageInformationService } from '../../../core/services/additional-page-information.service';
-import { provideTranslocoScope, TranslocoModule } from '@jsverse/transloco';
+import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-sensor-detail',
@@ -74,8 +74,8 @@ export class SensorDetailComponent implements OnInit {
   );
 
   ngOnInit(): void {
-    this.breadcrumbService.addBreadcrumb('Edit Sensor');
-    this.breadcrumbService.addBreadcrumb(
+    this.breadcrumbService.addBreadcrumb('siteLayout.edit-sensor');
+    this.breadcrumbService.addTextBreadcrumb(
       this.sensorInformation()?.deviceVirtualName ?? this.sensorInformation()!.deviceId,
     );
     this.additionalPageInformationService.clearAdditionalInformation();
@@ -106,8 +106,8 @@ export class SensorDetailComponent implements OnInit {
         next: () => {
           this.sensorInformation()!.deviceVirtualName = virtualName;
           this.notificationService
-            .open('Device Name Saved Successfully', {
-              label: 'Notification',
+            .open(translate('sensor.name-saved'), {
+              label: translate('sensor.notification'),
               appearance: 'positive',
               block: 'end',
               inline: 'end',
@@ -134,8 +134,8 @@ export class SensorDetailComponent implements OnInit {
       .subscribe({
         next: () => {
           this.notificationService
-            .open('Sensor Settings Saved Successfully', {
-              label: 'Notification',
+            .open(translate('sensor.settings-saved'), {
+              label: translate('sensor.notification'),
               appearance: 'positive',
               block: 'end',
               inline: 'end',

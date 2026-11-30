@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MergeSensorsModalComponent } from './merge-sensors-modal.component';
 import { POLYMORPHEUS_CONTEXT } from '@taiga-ui/polymorpheus';
+import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
 
 describe('MergeSensorsModalComponent', () => {
   let component: MergeSensorsModalComponent;
@@ -43,7 +44,7 @@ describe('MergeSensorsModalComponent', () => {
           },
         },
       ],
-      imports: [MergeSensorsModalComponent],
+      imports: [MergeSensorsModalComponent, getTranslationModuleMock()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(MergeSensorsModalComponent);

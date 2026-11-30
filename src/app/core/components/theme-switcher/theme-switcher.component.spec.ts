@@ -3,6 +3,7 @@ import { By } from '@angular/platform-browser';
 import { TuiSegmented } from '@taiga-ui/kit';
 import { ThemeSwitcherComponent } from './theme-switcher.component';
 import { ThemeService } from 'app/core/services/theme.service';
+import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
 
 describe('ThemeSwitcherComponent', () => {
   let component: ThemeSwitcherComponent;
@@ -11,7 +12,7 @@ describe('ThemeSwitcherComponent', () => {
   let themeService: ThemeService;
 
   const option = (label: string) =>
-    element.querySelector<HTMLButtonElement>(`button[aria-label="${label} theme"]`)!;
+    element.querySelector<HTMLButtonElement>(`button[title="${label}"]`)!;
 
   const selectedIndex = () =>
     fixture.debugElement.query(By.directive(TuiSegmented)).componentInstance.activeItemIndex();
@@ -28,7 +29,7 @@ describe('ThemeSwitcherComponent', () => {
     localStorage.clear();
 
     await TestBed.configureTestingModule({
-      imports: [ThemeSwitcherComponent],
+      imports: [ThemeSwitcherComponent, getTranslationModuleMock()],
     }).compileComponents();
   });
 
@@ -43,10 +44,10 @@ describe('ThemeSwitcherComponent', () => {
   });
 
   it.each`
-    label       | mode
-    ${'Light'}  | ${'light'}
-    ${'System'} | ${'auto'}
-    ${'Dark'}   | ${'dark'}
+    label                    | mode
+    ${'themeSwitcher.light'} | ${'light'}
+    ${'themeSwitcher.auto'}  | ${'auto'}
+    ${'themeSwitcher.dark'}  | ${'dark'}
   `('should switch to the $mode theme when $label is pressed', async ({ label, mode }) => {
     await createComponent();
 

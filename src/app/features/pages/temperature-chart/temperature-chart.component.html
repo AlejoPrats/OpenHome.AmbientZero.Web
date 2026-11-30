@@ -5,8 +5,8 @@
     <span id="chart-controls" style="right: 0;">
         <button id="chart-previous-day" size="m" tuiButton iconStart="@tui.chevron-left"
             (click)="previousDay()">{{t('temperature-chart.previous-date')}}</button>
-        <tui-textfield id="chart-date-picker" tuiDropdownSheet="Pick a date">
-            <label tuiLabel>Date</label>
+        <tui-textfield id="chart-date-picker" [tuiDropdownSheet]="t('temperature-chart.pick-a-date')">
+            <label tuiLabel>{{ t('temperature-chart.date') }}</label>
             <input tuiInputDate [(ngModel)]="displayDate" (ngModelChange)="selectedDate()" />
             <ng-container *tuiDropdown="let close">
                 <tui-calendar />

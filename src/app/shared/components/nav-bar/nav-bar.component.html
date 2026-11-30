@@ -13,7 +13,7 @@
     }
     @else
     {
-    <span [id]="tab.selectorId" [tuiHint]="tab.hint" tuiHintDirection="bottom" class="tab-item disabled">
+    <span [id]="tab.selectorId" [tuiHint]="tab.hint ? t(tab.hint) : null" tuiHintDirection="bottom" class="tab-item disabled">
         <tui-icon [icon]="tab.icon" />
         <span class="tab-wrapper"></span>
         <span class="tab-text">{{t(tab.label)}}</span>

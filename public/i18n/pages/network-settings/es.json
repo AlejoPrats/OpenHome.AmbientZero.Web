@@ -1,0 +1,16 @@
+{
+    "title": "Configuración del punto de acceso",
+    "name": "Nombre",
+    "access-point-name": "Nombre del punto de acceso",
+    "password": "Contraseña",
+    "access-point-password": "Contraseña del punto de acceso",
+    "authentication-method": "Método de autenticación",
+    "save": "Guardar",
+    "access-point-security": "Seguridad del punto de acceso",
+    "open": "Abierta",
+    "password-protected": "Protegida con contraseña (WPA2-TKIP)",
+    "saved": "Configuración de red guardada correctamente",
+    "not-saved": "No se pudo guardar la configuración de red",
+    "success": "Éxito",
+    "error": "Error"
+}

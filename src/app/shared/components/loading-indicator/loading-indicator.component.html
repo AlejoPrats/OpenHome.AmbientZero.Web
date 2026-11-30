@@ -1,5 +1,5 @@
 @if (loadingService.loading() && loadingService.longLoading()) {
-<div class="background">
+<div *transloco="let t" class="background">
   <div class="container-longLoading">
     <div class="indicator">
       <img style="width: 150px; height: auto; stroke-opacity: 0.4; mix-blend-mode: screen;" src="/assets/svg/loader.svg"
@@ -13,19 +13,19 @@
       </label>
     </div>
     <div class="matrix-container">
-      <h3 class="matrix-text" [attr.data-text]="progress()?.Status || 'Starting'">{{progress()?.Status || 'Starting'}}
+      <h3 class="matrix-text" [attr.data-text]="progress()?.Status || t('loading-indicator.starting')">{{progress()?.Status || t('loading-indicator.starting')}}
       </h3>
     </div>
     <div class="long-loading-information-container">
       @for (item of progressMessages(); track $index) {
       <div>{{item[0]}}: {{item[1]}}</div>
       }
-      <div class="time-elapsed">Elapsed Time: {{ elapsedTime() | duration }}</div>
+      <div class="time-elapsed">{{ t('loading-indicator.elapsed-time') }}: {{ elapsedTime() | duration }}</div>
     </div>
     @if(progress()?.Percentage === 100)
     {
     <div>
-      <button tuiButton size="s" (click)="closeLongLoading()" >Close</button>
+      <button tuiButton size="s" (click)="closeLongLoading()" >{{ t('loading-indicator.close') }}</button>
     </div>
     }
   </div>
@@ -40,7 +40,7 @@
         type="image/svg+xml" />
     </div>
     <div class="matrix-container">
-      <h3 class="matrix-text" data-text="Loading...">{{t('loading-indicator.loading')}}</h3>
+      <h3 class="matrix-text" [attr.data-text]="t('loading-indicator.loading')">{{t('loading-indicator.loading')}}</h3>
     </div>
   </div>
 </div>

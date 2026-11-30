@@ -4,11 +4,14 @@ import { TimeZoneSelectorComponent } from 'app/shared/components/time-zone-selec
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
 import { take } from 'rxjs';
 import { TuiNotificationService } from '@taiga-ui/core';
-import { translate, TranslocoModule } from '@jsverse/transloco';
+import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-onboarding-timezone-selector',
   imports: [TimeZoneSelectorComponent, TranslocoModule],
+  providers: [
+    provideTranslocoScope({ scope: 'onboarding/onboarding-language-selector', alias: 'language' }),
+  ],
   templateUrl: './onboarding-timezone-selector.component.html',
   styleUrl: './onboarding-timezone-selector.component.less',
 })

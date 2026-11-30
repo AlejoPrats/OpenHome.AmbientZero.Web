@@ -1,4 +1,5 @@
 import { Component, inject, signal, OnDestroy } from '@angular/core';
+import { provideTranslocoScope, TranslocoModule } from '@jsverse/transloco';
 import { TuiButton, TuiDialogContext } from '@taiga-ui/core';
 import { injectContext } from '@taiga-ui/polymorpheus';
 import { BROADCAST_CHANNEL } from 'app/core/constants/broadcast-channel.constants';
@@ -9,7 +10,10 @@ import { BackupService } from 'app/shared/services/backup.service';
 
 @Component({
   selector: 'app-export-download-modal',
-  imports: [TuiButton],
+  imports: [TuiButton, TranslocoModule],
+  providers: [
+    provideTranslocoScope({ scope: 'components/export-download-modal', alias: 'exportModal' }),
+  ],
   templateUrl: './export-download-modal.component.html',
   styleUrl: './export-download-modal.component.less',
 })

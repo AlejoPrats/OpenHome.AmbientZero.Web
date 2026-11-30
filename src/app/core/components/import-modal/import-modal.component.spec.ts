@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ImportModalComponent } from './import-modal.component';
 import { POLYMORPHEUS_CONTEXT } from '@taiga-ui/polymorpheus';
+import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
 
 describe('ImportModalComponent', () => {
   let component: ImportModalComponent;
@@ -18,7 +19,7 @@ describe('ImportModalComponent', () => {
           },
         },
       ],
-      imports: [ImportModalComponent],
+      imports: [ImportModalComponent, getTranslationModuleMock()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ImportModalComponent);

@@ -54,7 +54,7 @@ export class TemperatureChartComponent implements OnInit {
   ngOnInit() {
     this.additionalPageInformationService.clearAdditionalInformation();
     this.breadcrumbService.clearBreadcrumbs();
-    this.breadcrumbService.addBreadcrumb('Temperature Chart');
+    this.breadcrumbService.addBreadcrumb('siteLayout.temperature-chart');
   }
 
   protected nextDay() {

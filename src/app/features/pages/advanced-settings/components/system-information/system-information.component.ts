@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
-import { provideTranslocoScope, translateSignal } from '@jsverse/transloco';
+import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
 import { TuiTable } from '@taiga-ui/addon-table';
 import { TuiButton, TuiExpand, TuiIcon, TuiLink, TuiTitle, TuiHintDirective } from '@taiga-ui/core';
 import { TuiChevron } from '@taiga-ui/kit';
@@ -31,8 +31,11 @@ const parseMebibytes = (value: string | undefined): number | null => {
     TuiTable,
     TuiTitle,
     TuiHintDirective,
+    TranslocoModule,
   ],
-  providers: [provideTranslocoScope('pages/system-information')],
+  providers: [
+    provideTranslocoScope({ scope: 'pages/system-information', alias: 'systemInformation' }),
+  ],
   templateUrl: './system-information.component.html',
   styleUrl: './system-information.component.less',
 })
@@ -44,63 +47,61 @@ export class SystemInformationComponent {
   public readonly ramCollapsed = signal(true);
   public readonly swapCollapsed = signal(true);
   public readonly cpuCollapsed = signal(true);
-  private readonly notAvailable = translateSignal('not-available');
-  private readonly unknownStatus = computed<StatusIndicator>(() => ({
+  private readonly unknownStatus: StatusIndicator = {
     className: 'status-unknown',
-    label: this.notAvailable(),
-  }));
+    label: 'systemInformation.not-available',
+  };
 
   protected readonly details = computed(() => {
     const systemStatus = this.systemStatus();
-    const notAvailable = this.notAvailable();
     return {
-      ramAvailable: systemStatus?.memory.available ?? notAvailable,
-      ramFree: systemStatus?.memory.free ?? notAvailable,
-      swapUsed: systemStatus?.swap.used ?? notAvailable,
-      cpuTemperature: systemStatus?.cpu.temperature ?? notAvailable,
+      ramAvailable: systemStatus?.memory.available,
+      ramFree: systemStatus?.memory.free,
+      swapUsed: systemStatus?.swap.used,
+      cpuTemperature: systemStatus?.cpu.temperature,
     };
   });
 
   protected readonly ramStatus = computed<StatusIndicator>(() => {
     const freeRam = parseMebibytes(this.systemStatus()?.memory.free);
     if (freeRam === null) {
-      return this.unknownStatus();
+      return this.unknownStatus;
     }
     if (freeRam >= 70) {
-      return { className: 'status-good', label: 'Nominal' };
+      return { className: 'status-good', label: 'systemInformation.nominal' };
     }
     if (freeRam > 30) {
-      return { className: 'status-warning', label: 'Low but safe' };
+      return { className: 'status-warning', label: 'systemInformation.low' };
     }
-    return { className: 'status-risk', label: 'Very low and at risk' };
+    return { className: 'status-risk', label: 'systemInformation.very-low' };
   });
 
   protected readonly swapStatus = computed<StatusIndicator>(() => {
     const usedSwap = parseMebibytes(this.systemStatus()?.swap.used);
     if (usedSwap === null) {
-      return this.unknownStatus();
+      return this.unknownStatus;
     }
     if (usedSwap === 0) {
-      return { className: 'status-good', label: 'Nominal' };
+      return { className: 'status-good', label: 'systemInformation.nominal' };
     }
     if (usedSwap <= 30) {
-      return { className: 'status-warning', label: 'Some swap used but safe' };
+      return { className: 'status-warning', label: 'systemInformation.some-swap' };
     }
-    return { className: 'status-risk', label: 'Warning! this can bottleneck your cpu' };
+    return { className: 'status-risk', label: 'systemInformation.swap-warning' };
   });
 
   protected readonly cpuStatus = computed<StatusIndicator>(() => {
     const cpuTemperature = this.systemStatus()?.cpu.temperature;
     if (cpuTemperature === undefined) {
-      return this.unknownStatus();
+      return this.unknownStatus;
     }
     if (cpuTemperature < 50) {
-      return { className: 'status-good', label: 'Nominal' };
+      return { className: 'status-good', label: 'systemInformation.nominal' };
     }
     if (cpuTemperature < 65) {
-      return { className: 'status-warning', label: 'Warm but Safe' };
+      return { className: 'status-warning', label: 'systemInformation.warm' };
     }
-    return { className: 'status-risk', label: 'Warning! Overheating' };
+    return { className: 'status-risk', label: 'systemInformation.overheating' };
   });
 
   private getSystemInformation() {
@@ -110,7 +111,10 @@ export class SystemInformationComponent {
       },
       error: () => {
         this.notificationService
-          .Message('There was a problem retrieving the system information', 'Error')
+          .Message(
+            translate('systemInformation.status-failed'),
+            translate('systemInformation.error'),
+          )
           .ErrorType()
           .BottomRight()
           .Show();
@@ -122,7 +126,10 @@ export class SystemInformationComponent {
     this.systemService.clearCache().subscribe({
       next: () => {
         this.notificationService
-          .Message('Cache cleared successfuly', 'Success')
+          .Message(
+            translate('systemInformation.cache-cleared'),
+            translate('systemInformation.success'),
+          )
           .SuccessType()
           .BottomRight()
           .Show();
@@ -130,7 +137,10 @@ export class SystemInformationComponent {
       },
       error: () => {
         this.notificationService
-          .Message('There was a problem clearing the cache', 'Error')
+          .Message(
+            translate('systemInformation.cache-failed'),
+            translate('systemInformation.error'),
+          )
           .ErrorType()
           .BottomRight()
           .Show();

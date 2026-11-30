@@ -3,12 +3,15 @@ import { OnboardingService } from '../../services/driver.service';
 import { UnitSelectorComponent } from 'app/shared/components/unit-selector/unit-selector.component';
 import { TuiNotificationService } from '@taiga-ui/core';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
-import { translate } from '@jsverse/transloco';
+import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
 import { take } from 'rxjs';
 
 @Component({
   selector: 'app-onboarding-unit-selector',
-  imports: [UnitSelectorComponent],
+  imports: [UnitSelectorComponent, TranslocoModule],
+  providers: [
+    provideTranslocoScope({ scope: 'onboarding/onboarding-language-selector', alias: 'language' }),
+  ],
   templateUrl: './onboarding-unit-selector.component.html',
   styleUrl: './onboarding-unit-selector.component.less',
 })

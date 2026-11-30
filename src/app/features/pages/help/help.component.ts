@@ -141,7 +141,7 @@ export class HelpComponent implements OnInit {
   ngOnInit() {
     this.additionalPageInformationService.clearAdditionalInformation();
     this.breadcrumbService.clearBreadcrumbs();
-    this.breadcrumbService.addBreadcrumb('Help');
+    this.breadcrumbService.addBreadcrumb('siteLayout.help');
   }
 
   setHelpConent(index: string) {

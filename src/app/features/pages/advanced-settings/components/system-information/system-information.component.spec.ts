@@ -4,7 +4,7 @@ import { DeviceStatusResult } from 'app/shared/interfaces/device-status-result';
 import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
 import { SystemInformationComponent } from './system-information.component';
 
-const NOT_AVAILABLE = 'not-available';
+const NOT_AVAILABLE = 'systemInformation.not-available';
 const RAM_CARD_POSITION = 0;
 const SWAP_CARD_POSITION = 1;
 const CPU_CARD_POSITION = 2;
@@ -79,7 +79,7 @@ describe('SystemInformationComponent', () => {
       ${'swap'} | ${SWAP_CARD_POSITION}
       ${'cpu'}  | ${CPU_CARD_POSITION}
     `('should show the $resource status as nominal', ({ cardPosition }) => {
-      expect(getStatusLabel(cardPosition)).toBe('Nominal');
+      expect(getStatusLabel(cardPosition)).toBe('systemInformation.nominal');
     });
   });
 
@@ -107,48 +107,48 @@ describe('SystemInformationComponent', () => {
 
   describe('ram status', () => {
     it.each`
-      free          | label                     | className
-      ${'100 MiB'}  | ${'Nominal'}              | ${'status-good'}
-      ${'70 MiB'}   | ${'Nominal'}              | ${'status-good'}
-      ${'69 MiB'}   | ${'Low but safe'}         | ${'status-warning'}
-      ${'31 MiB'}   | ${'Low but safe'}         | ${'status-warning'}
-      ${'30 MiB'}   | ${'Very low and at risk'} | ${'status-risk'}
-      ${'1.00 GiB'} | ${NOT_AVAILABLE}          | ${'status-unknown'}
+      free          | label                           | className
+      ${'100 MiB'}  | ${'systemInformation.nominal'}  | ${'status-good'}
+      ${'70 MiB'}   | ${'systemInformation.nominal'}  | ${'status-good'}
+      ${'69 MiB'}   | ${'systemInformation.low'}      | ${'status-warning'}
+      ${'31 MiB'}   | ${'systemInformation.low'}      | ${'status-warning'}
+      ${'30 MiB'}   | ${'systemInformation.very-low'} | ${'status-risk'}
+      ${'1.00 GiB'} | ${NOT_AVAILABLE}                | ${'status-unknown'}
     `('should show "$label" when $free is free', async ({ free, label, className }) => {
       await renderComponent({ ...systemStatus, memory: { ...systemStatus.memory, free } });
 
-      expect(getStatusLabel(RAM_CARD_POSITION)).toContain(label);
+      expect(getStatusLabel(RAM_CARD_POSITION)).toBe(label);
       expect(getStatusIcon(RAM_CARD_POSITION).classList).toContain(className);
     });
   });
 
   describe('swap status', () => {
     it.each`
-      used          | label                                      | className
-      ${'0 MiB'}    | ${'Nominal'}                               | ${'status-good'}
-      ${'1 MiB'}    | ${'Some swap used but safe'}               | ${'status-warning'}
-      ${'30 MiB'}   | ${'Some swap used but safe'}               | ${'status-warning'}
-      ${'31 MiB'}   | ${'Warning! this can bottleneck your cpu'} | ${'status-risk'}
-      ${'1.00 GiB'} | ${NOT_AVAILABLE}                           | ${'status-unknown'}
+      used          | label                               | className
+      ${'0 MiB'}    | ${'systemInformation.nominal'}      | ${'status-good'}
+      ${'1 MiB'}    | ${'systemInformation.some-swap'}    | ${'status-warning'}
+      ${'30 MiB'}   | ${'systemInformation.some-swap'}    | ${'status-warning'}
+      ${'31 MiB'}   | ${'systemInformation.swap-warning'} | ${'status-risk'}
+      ${'1.00 GiB'} | ${NOT_AVAILABLE}                    | ${'status-unknown'}
     `('should show "$label" when $used is used', async ({ used, label, className }) => {
       await renderComponent({ ...systemStatus, swap: { used } });
 
-      expect(getStatusLabel(SWAP_CARD_POSITION)).toContain(label);
+      expect(getStatusLabel(SWAP_CARD_POSITION)).toBe(label);
       expect(getStatusIcon(SWAP_CARD_POSITION).classList).toContain(className);
     });
   });
 
   describe('cpu status', () => {
     it.each`
-      temperature | label                     | className
-      ${49}       | ${'Nominal'}              | ${'status-good'}
-      ${50}       | ${'Warm but Safe'}        | ${'status-warning'}
-      ${64}       | ${'Warm but Safe'}        | ${'status-warning'}
-      ${65}       | ${'Warning! Overheating'} | ${'status-risk'}
+      temperature | label                              | className
+      ${49}       | ${'systemInformation.nominal'}     | ${'status-good'}
+      ${50}       | ${'systemInformation.warm'}        | ${'status-warning'}
+      ${64}       | ${'systemInformation.warm'}        | ${'status-warning'}
+      ${65}       | ${'systemInformation.overheating'} | ${'status-risk'}
     `('should show "$label" at $temperature degrees', async ({ temperature, label, className }) => {
       await renderComponent({ ...systemStatus, cpu: { temperature } });
 
-      expect(getStatusLabel(CPU_CARD_POSITION)).toContain(label);
+      expect(getStatusLabel(CPU_CARD_POSITION)).toBe(label);
       expect(getStatusIcon(CPU_CARD_POSITION).classList).toContain(className);
     });
   });

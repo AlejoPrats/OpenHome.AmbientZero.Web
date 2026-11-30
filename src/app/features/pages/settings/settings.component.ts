@@ -14,7 +14,7 @@ import { ApplicationBasicSettings } from 'app/shared/interfaces/application-basi
 import { SettingsService } from 'app/shared/services/settings.service';
 import { NotificationService } from 'app/core/services/notification-service.service';
 import { BasicApplicationSettingsRequest } from 'app/shared/models/basic-application-settings-request';
-import { provideTranslocoScope, TranslocoModule } from '@jsverse/transloco';
+import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-settings',
@@ -57,7 +57,7 @@ export class SettingsComponent implements OnInit {
   ngOnInit() {
     this.additionalPageInformationService.clearAdditionalInformation();
     this.breadcrumbService.clearBreadcrumbs();
-    this.breadcrumbService.addBreadcrumb('Basic Settings');
+    this.breadcrumbService.addBreadcrumb('siteLayout.basic-settings');
   }
 
   protected readonly items = this.timeZones()!.map((x) => x.name);
@@ -78,14 +78,14 @@ export class SettingsComponent implements OnInit {
       .subscribe({
         next: () => {
           this.notificationService
-            .Message('Settings Saved Successfully', 'Success')
+            .Message(translate('settings.saved'), translate('settings.success'))
             .SuccessType()
             .BottomRight()
             .Show();
         },
         error: () => {
           this.notificationService
-            .Message('Failed To Save Settings', 'Error')
+            .Message(translate('settings.not-saved'), translate('settings.error'))
             .ErrorType()
             .BottomRight()
             .Show();

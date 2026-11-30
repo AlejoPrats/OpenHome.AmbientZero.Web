@@ -1,6 +1,5 @@
-<div class="message-container">
+<div *transloco="let t" class="message-container">
     <div>⚠️</div>
-    <div class="reboot-message">The Application is Restarting this page will reload in {{
-        timerService.getRemaining('reboot') / 1000 | number:'1.0-0' }}</div>
+    <div class="reboot-message">{{ t('autoRefresh.restarting', { seconds: timerService.getRemaining('reboot') / 1000 | number:'1.0-0' }) }}</div>
     <div>⚠️</div>
 </div>

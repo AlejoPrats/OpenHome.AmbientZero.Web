@@ -4,10 +4,21 @@ import { TuiIcon, TuiInput } from '@taiga-ui/core';
 import { TuiPassword } from '@taiga-ui/kit';
 import { PasswordStrengthComponent } from '../password-strength/password-strength.component';
 import { PasswordChangeResult } from './password-change-result';
+import { provideTranslocoScope, TranslocoModule } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-password-change',
-  imports: [FormsModule, TuiIcon, TuiInput, TuiPassword, PasswordStrengthComponent],
+  imports: [
+    FormsModule,
+    TuiIcon,
+    TuiInput,
+    TuiPassword,
+    PasswordStrengthComponent,
+    TranslocoModule,
+  ],
+  providers: [
+    provideTranslocoScope({ scope: 'components/password-change', alias: 'passwordChange' }),
+  ],
   templateUrl: './password-change.component.html',
   styleUrl: './password-change.component.less',
 })

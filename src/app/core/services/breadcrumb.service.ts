@@ -1,12 +1,17 @@
 import { Injectable, signal } from '@angular/core';
 
+export interface Breadcrumb {
+  label: string;
+  isTranslated: boolean;
+}
+
 @Injectable({
   providedIn: 'root',
 })
 export class BreadcrumbService {
-  private breadcrumbs = signal<string[]>([]);
+  private breadcrumbs = signal<Breadcrumb[]>([]);
 
-  getBreadcrumbs(): string[] {
+  getBreadcrumbs(): Breadcrumb[] {
     return this.breadcrumbs();
   }
 
@@ -14,8 +19,12 @@ export class BreadcrumbService {
     this.breadcrumbs.set([]);
   }
 
-  addBreadcrumb(pageName: string) {
-    this.breadcrumbs.update((list) => [...list, pageName]);
+  addBreadcrumb(labelKey: string) {
+    this.breadcrumbs.update((list) => [...list, { label: labelKey, isTranslated: true }]);
+  }
+
+  addTextBreadcrumb(label: string) {
+    this.breadcrumbs.update((list) => [...list, { label, isTranslated: false }]);
   }
 
   removeLastBreadcrumb() {
