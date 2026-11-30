@@ -5,7 +5,6 @@ import { systemStatusResolver, systemTimeZonesResolver } from './shared/resolver
 import { applicationSettingsResolver } from './shared/resolvers/settings-resolver';
 import { ProtectionMode } from './core/enums/protection-mode';
 import { authGuard } from './core/guards/auth.guard';
-import { authResolver } from './core/resolvers/auth.resolver';
 import { advancedSettingsResolver } from './shared/resolvers/advanced-settings.resolver';
 import { onboardingGuard } from './core/components/onboarding/guard/onboarding.guard';
 
@@ -18,7 +17,6 @@ export const routes: Routes = [
       ),
     canActivate: [authGuard, onboardingGuard],
     runGuardsAndResolvers: 'always',
-    resolve: { authMode: authResolver },
     data: { protectionLevel: ProtectionMode.Open },
     children: [
       {
@@ -68,7 +66,7 @@ export const routes: Routes = [
           advancedSettings: advancedSettingsResolver,
           systemStatus: systemStatusResolver,
         },
-        data: { protectionLevel: ProtectionMode.Allways },
+        data: { protectionLevel: ProtectionMode.Always },
       },
       {
         path: 'help',

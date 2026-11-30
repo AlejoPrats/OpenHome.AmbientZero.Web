@@ -5,7 +5,7 @@ import { TuiItem } from '@taiga-ui/cdk';
 import { TuiButton, TuiDropdown, TuiLink } from '@taiga-ui/core';
 import { TuiAvatar, TuiBadgeNotification, TuiBreadcrumbs, TuiFade } from '@taiga-ui/kit';
 import { TuiNavigation } from '@taiga-ui/layout';
-import { provideTranslocoScope, TranslocoModule } from '@jsverse/transloco';
+import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
 import { filter, map } from 'rxjs';
 import { BreadcrumbService } from '../../../core/services/breadcrumb.service';
 import { AdditionalPageInformationService } from '../../../core/services/additional-page-information.service';
@@ -14,6 +14,7 @@ import { ThemeService } from 'app/core/services/theme.service';
 import { LanguageSelectorComponent } from 'app/shared/components/language-selector/language-selector.component';
 import { AuthService } from 'app/shared/services/auth.service';
 import { LocalStorageService } from 'app/core/services/local-storage.service';
+import { LanguageService } from 'app/core/services/language.service';
 import { LoginService } from 'app/core/services/login.service';
 import { NotificationService } from 'app/core/services/notification-service.service';
 
@@ -57,6 +58,7 @@ export class SiteLayoutComponent {
   private readonly loginService = inject(LoginService);
   private readonly notificationService = inject(NotificationService);
   private readonly additionalPageInformationService = inject(AdditionalPageInformationService);
+  protected readonly languageService = inject(LanguageService);
   private readonly navigationEnd = this.router.events.pipe(
     filter((event) => event instanceof NavigationEnd),
   );
@@ -122,12 +124,16 @@ export class SiteLayoutComponent {
     if (this.authService.isLoggedIn()) {
       this.localStorageService.removeAuthenticationToken();
       this.notificationService
-        .Message('Logged out sucessfuly', 'Success')
+        .Message(translate('siteLayout.logged-out'), translate('siteLayout.success'))
         .SuccessType()
         .BottomRight()
         .Show();
     } else {
       this.loginService.openLoginModal();
     }
+  }
+
+  protected changeLanguage(language: string | undefined) {
+    if (language) this.languageService.use(language);
   }
 }

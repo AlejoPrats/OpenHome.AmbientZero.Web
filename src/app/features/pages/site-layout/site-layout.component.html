@@ -14,7 +14,7 @@
     <div class="user-aside">
       <button [tuiDropdown]="notifications" [(tuiDropdownOpen)]="isNotitificationsOpen" iconStart="@tui.bell"
         tuiIconButton type="button">
-        Notifications
+        {{ t('siteLayout.notifications') }}
         <tui-badge-notification />
       </button>
       <div type="button" [tuiDropdown]="userMenu" [(tuiDropdownOpen)]="isUserMenuOpen">
@@ -72,24 +72,26 @@
 
 <ng-template #userMenu>
   <div class="main-dropdown" [attr.tuiTheme]="theme.attr()">
-    <div class="user-menu">
-      <div class="name">Jane Doe</div>
-      <div class="email">jane@example.com</div>
-
-      <div class="separator">
-        Language
-      </div>
-      <app-language-selector />
-
-      <div class="separator">
-        Theme
+    <div *transloco="let t" class="user-menu">
+      <div class="user">
+        <div class="name">Jane Doe</div>
+        <div class="email">jane@example.com</div>
       </div>
 
-      <app-theme-switcher />
+      <div class="section">
+        <div class="label">{{ t('siteLayout.language') }}</div>
+        <app-language-selector [selectedLanguage]="languageService.activeLanguage()" (valueChanged)="changeLanguage($event)" />
+      </div>
+
+      <div class="section">
+        <div class="label">{{ t('siteLayout.theme') }}</div>
+        <app-theme-switcher />
+      </div>
+
       <div class="footer">
-        <button appearance="primary" [iconStart]="authService.isLoggedIn() ? '@tui.log-out' : '@tui.log-in'" tuiButton
+        <button appearance="primary" size="s" [iconStart]="authService.isLoggedIn() ? '@tui.log-out' : '@tui.log-in'" tuiButton
           (click)="manageCredentials()">
-          {{authService.isLoggedIn() ? 'Logout' : 'LogIn'}}
+          {{ authService.isLoggedIn() ? t('siteLayout.log-out') : t('siteLayout.log-in') }}
         </button>
       </div>
     </div>
@@ -98,11 +100,11 @@
 
 <ng-template class="main-dropdown" #notifications>
   <div class="main-dropdown" [attr.tuiTheme]="theme.attr()">
-    <div class="notification-dropdown">
-      <div class="title">Notifications</div>
+    <div *transloco="let t" class="notification-dropdown">
+      <div class="title">{{ t('siteLayout.notifications') }}</div>
       <div class="no-notifications">
-        No Notifications to show<br />
-        **Coming Soon**
+        {{ t('siteLayout.no-notifications') }}<br />
+        **{{ t('siteLayout.coming-soon') }}**
       </div>
     </div>
   </div>

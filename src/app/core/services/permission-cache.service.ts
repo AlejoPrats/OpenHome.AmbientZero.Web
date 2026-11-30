@@ -1,16 +1,27 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 import { ProtectionMode } from '../enums/protection-mode';
 import { CachedPermissions } from '../../shared/interfaces/cached-permissions';
+import { AuthService } from '../../shared/services/auth.service';
+
+const TTL = 20 * 60 * 1000;
 
 @Injectable({ providedIn: 'root' })
 export class PermissionCacheService {
   private readonly KEY = 'permission_mode';
+  private readonly authService = inject(AuthService);
   private inMemory: CachedPermissions | null = null;
 
-  getPermissionCache(): CachedPermissions {
+  async getProtectionMode(): Promise<ProtectionMode> {
     const cached = this.load();
 
-    return cached;
+    if (cached && Date.now() < cached.expiresAt) {
+      return cached.protectionMode;
+    }
+
+    const protectionMode = await firstValueFrom(this.authService.getProtectionMode());
+    this.setPermissionCache(protectionMode, Date.now() + TTL);
+    return protectionMode;
   }
 
   setPermissionCache(protectionMode: ProtectionMode, date: number) {
@@ -23,25 +34,15 @@ export class PermissionCacheService {
     localStorage.setItem(this.KEY, JSON.stringify(data));
   }
 
-  ensureMode(): CachedPermissions | null {
-    const cached = this.getPermissionCache();
-
-    if (cached) {
-      return cached;
-    } else {
-      return null;
-    }
-  }
-
-  private load(): CachedPermissions {
+  private load(): CachedPermissions | null {
     if (this.inMemory) {
       return this.inMemory;
     }
 
     const raw = localStorage.getItem(this.KEY);
+    if (!raw) return null;
 
-    const parsed = JSON.parse(raw!) as CachedPermissions;
-    this.inMemory = parsed;
-    return parsed;
+    this.inMemory = JSON.parse(raw) as CachedPermissions;
+    return this.inMemory;
   }
 }

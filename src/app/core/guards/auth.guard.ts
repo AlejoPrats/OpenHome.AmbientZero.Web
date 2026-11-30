@@ -29,7 +29,7 @@ export const authGuard: CanActivateFn = async (route) => {
     return true;
   }
 
-  if (requiredMode! == ProtectionMode.Allways) {
+  if (requiredMode! == ProtectionMode.Always) {
     return modal.openLoginModal();
   }
 
@@ -37,10 +37,11 @@ export const authGuard: CanActivateFn = async (route) => {
     return true;
   }
 
-  const userMode = permissionsCache.getPermissionCache();
   routeProtection.setRequiredMode(requiredMode ?? null);
 
-  if (userMode.protectionMode < requiredMode) {
+  const protectionMode = await permissionsCache.getProtectionMode().catch(() => null);
+
+  if (protectionMode !== null && protectionMode < requiredMode) {
     return true;
   }
 
