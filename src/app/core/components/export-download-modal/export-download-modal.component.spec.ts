@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 import { Subject } from 'rxjs';
 import { Mock, vi } from 'vitest';
 
@@ -34,7 +35,24 @@ describe('ExportDownloadModalComponent', () => {
     message = vi.fn(() => notificationStep);
 
     await TestBed.configureTestingModule({
-      imports: [ExportDownloadModalComponent],
+      imports: [
+        ExportDownloadModalComponent,
+        TranslocoTestingModule.forRoot({
+          langs: {
+            en: {},
+            es: {},
+            'components/export-download-modal/en': {
+              error: 'Error',
+              'generate-failed': 'Failed To Generate The Backup',
+            },
+            'components/export-download-modal/es': {
+              error: 'Error',
+              'generate-failed': 'No se pudo generar la copia de seguridad',
+            },
+          },
+          translocoConfig: { availableLangs: ['en', 'es'], defaultLang: 'en' },
+        }),
+      ],
       providers: [
         {
           provide: POLYMORPHEUS_CONTEXT,
@@ -84,5 +102,15 @@ describe('ExportDownloadModalComponent', () => {
 
     expect(message).toHaveBeenCalledWith('Failed To Generate The Backup', 'Error');
     expect(generateButton().disabled).toBe(false);
+  });
+
+  it('should show the error in Spanish when generating fails', async () => {
+    TestBed.inject(TranslocoService).setActiveLang('es');
+    await fixture.whenStable();
+    clickGenerate();
+
+    generateResponse.error(new Error('Generate failed'));
+
+    expect(message).toHaveBeenCalledWith('No se pudo generar la copia de seguridad', 'Error');
   });
 });
