@@ -27,8 +27,8 @@ describe('ExportDownloadModalComponent', () => {
   beforeEach(async () => {
     generateResponse = new Subject<void>();
     const notificationStep = {
-      ErrorType: () => notificationStep,
-      BottomRight: () => notificationStep,
+      ErrorType: vi.fn().mockReturnThis(),
+      BottomRight: vi.fn().mockReturnThis(),
       Show: vi.fn(),
     };
     message = vi.fn(() => notificationStep);

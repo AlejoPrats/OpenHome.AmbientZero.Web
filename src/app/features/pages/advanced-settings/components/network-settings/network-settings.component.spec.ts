@@ -45,9 +45,9 @@ describe('NetworkSettingsComponent', () => {
   beforeEach(async () => {
     updateNetowrkSettings = vi.fn(() => of(undefined));
     const notificationStep = {
-      SuccessType: () => notificationStep,
-      ErrorType: () => notificationStep,
-      BottomRight: () => notificationStep,
+      SuccessType: vi.fn().mockReturnThis(),
+      ErrorType: vi.fn().mockReturnThis(),
+      BottomRight: vi.fn().mockReturnThis(),
       Show: vi.fn(),
     };
 
