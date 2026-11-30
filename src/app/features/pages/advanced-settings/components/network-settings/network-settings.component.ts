@@ -1,5 +1,6 @@
 import { Component, effect, inject, input, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { provideTranslocoScope, TranslocoModule } from '@jsverse/transloco';
 import { TuiDropdownMobile } from '@taiga-ui/addon-mobile';
 import { TuiButton, TuiDropdown, TuiError, TuiInput, TuiTextfieldComponent } from '@taiga-ui/core';
 import { TuiComboBox, TuiDataListWrapper, TuiInputNumber } from '@taiga-ui/kit';
@@ -28,7 +29,9 @@ const MAX_CHANNEL = 11;
     TuiComboBox,
     TuiInputNumber,
     PasswordStrengthComponent,
+    TranslocoModule,
   ],
+  providers: [provideTranslocoScope({ scope: 'pages/network-settings', alias: 'networkSettings' })],
   templateUrl: './network-settings.component.html',
   styleUrl: './network-settings.component.less',
 })

@@ -1,0 +1,7 @@
+{
+    "channel": "Channel",
+    "wifi-channel": "Wi-Fi Channel",
+    "channel-error": "Enter a channel between {{min}} and {{max}}",
+    "country": "Country",
+    "country-code": "Country Code"
+}

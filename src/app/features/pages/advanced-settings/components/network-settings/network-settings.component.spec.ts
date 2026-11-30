@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 import { of } from 'rxjs';
 
 import { NetworkSettingsComponent } from './network-settings.component';
@@ -10,6 +11,22 @@ describe('NetworkSettingsComponent', () => {
   let component: NetworkSettingsComponent;
   let fixture: ComponentFixture<NetworkSettingsComponent>;
   let updateNetowrkSettings: ReturnType<typeof vi.fn>;
+
+  const english = {
+    channel: 'Channel',
+    'wifi-channel': 'Wi-Fi Channel',
+    'channel-error': 'Enter a channel between {{min}} and {{max}}',
+    country: 'Country',
+    'country-code': 'Country Code',
+  };
+
+  const spanish = {
+    channel: 'Canal',
+    'wifi-channel': 'Canal Wi-Fi',
+    'channel-error': 'Introduzca un canal entre {{min}} y {{max}}',
+    country: 'País',
+    'country-code': 'Código de país',
+  };
 
   const createComponent = async (data: AccessPointSettingsResponse) => {
     fixture = TestBed.createComponent(NetworkSettingsComponent);
@@ -52,7 +69,18 @@ describe('NetworkSettingsComponent', () => {
     };
 
     await TestBed.configureTestingModule({
-      imports: [NetworkSettingsComponent],
+      imports: [
+        NetworkSettingsComponent,
+        TranslocoTestingModule.forRoot({
+          langs: {
+            en: {},
+            es: {},
+            'pages/network-settings/en': english,
+            'pages/network-settings/es': spanish,
+          },
+          translocoConfig: { availableLangs: ['en', 'es'], defaultLang: 'en' },
+        }),
+      ],
       providers: [
         { provide: AdvancedSettingsService, useValue: { updateNetowrkSettings } },
         { provide: NotificationService, useValue: { Message: () => notificationStep } },
@@ -125,5 +153,19 @@ describe('NetworkSettingsComponent', () => {
     expect(updateNetowrkSettings).toHaveBeenCalledWith(
       expect.objectContaining({ ssid: 'Test access point', channel: 1, country: 'ES' }),
     );
+  });
+
+  it('should show the channel and country texts in Spanish', async () => {
+    TestBed.inject(TranslocoService).setActiveLang('es');
+    await createComponent({
+      accessPointName: 'Test access point',
+      accessPointPassword: 'test-password',
+      accessPointSecurity: 1,
+    });
+
+    await typeInto(field('Canal Wi-Fi'), '12');
+
+    expect(field('Código de país').value).toBe('GB');
+    expect(channelError()).toBe('Introduzca un canal entre 1 y 11');
   });
 });

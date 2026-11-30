@@ -1,6 +1,6 @@
 @if(data(); as accessPointSettings)
 {
-<div class="flex-table-form">
+<div *transloco="let t" class="flex-table-form">
     <div class="table-row-form header-form">
         <div>
             Access Point Settings
@@ -45,25 +45,25 @@
     </div>
     <div class="table-row-form">
         <div class="cell-title">
-            Channel:
+            {{ t('networkSettings.channel') }}:
         </div>
         <div class="cell-field">
             <tui-textfield>
-                <label tuiLabel>Wi-Fi Channel</label>
+                <label tuiLabel>{{ t('networkSettings.wifi-channel') }}</label>
                 <input tuiInputNumber aria-describedby="channel-error" [attr.aria-invalid]="!isChannelValid()"
                     [(ngModel)]="accessPointSettings.channel" />
             </tui-textfield>
             <tui-error id="channel-error" class="field-error"
-                [error]="isChannelValid() ? null : 'Enter a channel between ' + minChannel + ' and ' + maxChannel" />
+                [error]="isChannelValid() ? null : t('networkSettings.channel-error', { min: minChannel, max: maxChannel })" />
         </div>
     </div>
     <div class="table-row-form">
         <div class="cell-title">
-            Country:
+            {{ t('networkSettings.country') }}:
         </div>
         <div class="cell-field">
             <tui-textfield>
-                <label tuiLabel>Country Code</label>
+                <label tuiLabel>{{ t('networkSettings.country-code') }}</label>
                 <input tuiInput maxlength="2" [(ngModel)]="accessPointSettings.country" />
             </tui-textfield>
         </div>
