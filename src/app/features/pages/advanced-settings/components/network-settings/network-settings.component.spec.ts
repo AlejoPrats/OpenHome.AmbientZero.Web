@@ -83,6 +83,14 @@ describe('NetworkSettingsComponent', () => {
     expect(field('Country Code').value).toBe('ES');
   });
 
+  it('should limit the channel to 11, the highest the API accepts', async () => {
+    await typeInto(field('Wi-Fi Channel'), '12');
+
+    await save();
+
+    expect(updateNetowrkSettings).toHaveBeenCalledWith(expect.objectContaining({ channel: 11 }));
+  });
+
   it('should save the channel and country the user entered', async () => {
     await typeInto(field('Wi-Fi Channel'), '1');
     await typeInto(field('Country Code'), 'es');
