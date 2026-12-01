@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import {
   ApplicationRef,
   createComponent,
@@ -7,7 +6,6 @@ import {
   Injectable,
   Type,
 } from '@angular/core';
-import { driver } from 'driver.js';
 import { TranslocoService } from '@jsverse/transloco';
 import { Subscription, take } from 'rxjs';
 import { OnboardingStep } from '../models/onboarding-step';
@@ -16,14 +14,16 @@ import { LocalStorageService } from 'app/core/services/local-storage.service';
 import { TuiResponsiveDialogService } from '@taiga-ui/addon-mobile';
 import { TUI_CONFIRM, TuiConfirmData } from '@taiga-ui/kit';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
+import { TourDriverService, TourDriverStep } from '../adapters/tour-driver.service';
+import { TourPopover } from '../adapters/tour-popover';
 
 @Injectable({ providedIn: 'root' })
 export class OnboardingService {
-  private driver: any;
   private route = inject(Router);
   private injector = inject(EnvironmentInjector);
   private transloco = inject(TranslocoService);
   private localStorageService = inject(LocalStorageService);
+  private tourDriver = inject(TourDriverService);
   private isTranslationLoaded = false;
   private Steps: OnboardingStep[] = [];
   private dialogs = inject(TuiResponsiveDialogService);
@@ -44,32 +44,12 @@ export class OnboardingService {
       });
   }
 
-  mountAngularComponent(component: Type<any>, data?: any) {
-    const host = document.getElementById('driver-angular-host');
-    if (!host) return;
-
-    const cmp = createComponent(component, {
-      environmentInjector: this.injector,
-    });
-
-    if (data) {
-      Object.assign(cmp.instance, data);
-    }
-
-    this.appRef.attachView(cmp.hostView);
-
-    host.innerHTML = '';
-    host.appendChild(cmp.location.nativeElement);
-
-    cmp.changeDetectorRef.detectChanges();
-  }
-
   nextStep() {
-    this.driver.moveNext();
+    this.tourDriver.next();
   }
 
   previousStep() {
-    this.driver.movePrevious();
+    this.tourDriver.previous();
   }
 
   async start() {
@@ -78,104 +58,16 @@ export class OnboardingService {
         await new Promise((resolve) => setTimeout(resolve, 50));
       }
 
-      this.driver = driver({
-        animate: true,
-        allowClose: false,
-        doneBtnText: this.t('finish'),
-        nextBtnText: this.t('next'),
-        prevBtnText: this.t('back'),
-        onDestroyed: () => this.titleTranslation?.unsubscribe(),
-        steps: this.Steps.map((s) => ({
-          element: s.element ?? 'placeholder',
-          disableActiveInteraction: !s.canInteract,
-          popover: {
-            onPopoverRender: (popoverElement, step) => {
-              this.titleTranslation?.unsubscribe();
-              this.titleTranslation = this.transloco
-                .selectTranslate(s.title, {}, 'onboarding')
-                .subscribe((title) => (popoverElement.title.textContent = title));
-
-              if (s.navigateTo) {
-                if (s.data) {
-                  this.localStorageService.setOnboardingTourDataMode(true);
-                  this.localStorageService.setOnboardingTourData(s.data);
-                }
-
-                this.route.navigate([s.navigateTo]);
-              }
-
-              if (s.shouldClick) {
-                (step.driver.getActiveElement() as HTMLElement).click();
-              }
-
-              if (
-                this.localStorageService.getOnboardingRunning() &&
-                !this.localStorageService.getOnboaringSetupStatus()
-              ) {
-                const button = document.createElement('button');
-                button.textContent = this.t('skip-tour');
-                button.className = 'onboarding-popover-footer-button';
-
-                button.onclick = () => {
-                  const confirmDialog: TuiConfirmData = {
-                    content: this.t('skip-tour-description'),
-                    yes: this.t('yes'),
-                    no: this.t('no'),
-                  };
-
-                  this.localStorageService.setOnboardingStep(step.driver.getActiveIndex()!);
-                  step.driver.destroy();
-
-                  this.dialogs
-                    .open<boolean>(TUI_CONFIRM, {
-                      label: this.t('skip-tour-title'),
-                      size: 's',
-                      data: confirmDialog,
-                    })
-                    .subscribe({
-                      next: (result) => {
-                        if (result) {
-                          this.onboardingSetupService.finishOnboardingTour().subscribe({
-                            next: () => {
-                              this.localStorageService.finishTourAndCleanStorage();
-                            },
-                          });
-                        } else {
-                          this.driver.drive(this.localStorageService.getOnboardingStep());
-                        }
-                      },
-                    });
-                };
-
-                const buttonFooter = document.getElementsByClassName(
-                  'driver-popover-navigation-btns',
-                )[0] as HTMLElement;
-                buttonFooter.append(button);
-              }
-
-              if (s.component) {
-                const desc = popoverElement.description; // already the DOM node
-                popoverElement.nextButton.style.display = 'none';
-                popoverElement.previousButton.style.display = 'none';
-                popoverElement.closeButton.style.display = 'none';
-                popoverElement.footer.style.display = 'none';
-                desc.innerHTML = '';
-
-                const host = document.createElement('div');
-                host.id = 'driver-angular-host';
-                desc.appendChild(host);
-                this.mountAngularComponent(s.component!, s.data);
-              }
-            },
-            title: this.t(s.title),
-            description: s.description ? this.t(s.description) : 'placeholder',
-            position: s.position ?? 'bottom',
-          },
-          padding: s.padding ?? 10,
-        })),
-      });
-
-      this.driver.drive(this.localStorageService.getOnboardingStep());
+      this.tourDriver.start(
+        {
+          steps: this.Steps.map((step) => this.toTourStep(step)),
+          nextLabel: this.t('next'),
+          previousLabel: this.t('back'),
+          doneLabel: this.t('finish'),
+          onDestroyed: () => this.titleTranslation?.unsubscribe(),
+        },
+        this.localStorageService.getOnboardingStep(),
+      );
     });
   }
 
@@ -188,4 +80,87 @@ export class OnboardingService {
   }
 
   finishTour() {}
+
+  private toTourStep(step: OnboardingStep): TourDriverStep {
+    return {
+      element: step.element,
+      title: this.t(step.title),
+      description: step.description ? this.t(step.description) : 'placeholder',
+      side: step.position ?? 'bottom',
+      canInteract: step.canInteract ?? false,
+      onRender: (popover) => this.renderStep(step, popover),
+    };
+  }
+
+  private renderStep(step: OnboardingStep, popover: TourPopover) {
+    this.titleTranslation?.unsubscribe();
+    this.titleTranslation = this.transloco
+      .selectTranslate(step.title, {}, 'onboarding')
+      .subscribe((title) => popover.setTitle(title));
+
+    if (step.navigateTo) {
+      if (step.data) {
+        this.localStorageService.setOnboardingTourDataMode(true);
+        this.localStorageService.setOnboardingTourData(step.data);
+      }
+
+      this.route.navigate([step.navigateTo]);
+    }
+
+    if (step.shouldClick) {
+      this.tourDriver.clickActiveElement();
+    }
+
+    if (
+      this.localStorageService.getOnboardingRunning() &&
+      !this.localStorageService.getOnboaringSetupStatus()
+    ) {
+      popover.addButton(this.t('skip-tour'), () => this.confirmSkip());
+    }
+
+    if (step.component) {
+      this.mountComponent(step.component, popover.replaceContent());
+    }
+  }
+
+  private confirmSkip() {
+    const confirmDialog: TuiConfirmData = {
+      content: this.t('skip-tour-description'),
+      yes: this.t('yes'),
+      no: this.t('no'),
+    };
+
+    this.localStorageService.setOnboardingStep(this.tourDriver.activeIndex());
+    this.tourDriver.stop();
+
+    this.dialogs
+      .open<boolean>(TUI_CONFIRM, {
+        label: this.t('skip-tour-title'),
+        size: 's',
+        data: confirmDialog,
+      })
+      .subscribe({
+        next: (result) => {
+          if (result) {
+            this.onboardingSetupService.finishOnboardingTour().subscribe({
+              next: () => {
+                this.localStorageService.finishTourAndCleanStorage();
+              },
+            });
+          } else {
+            this.tourDriver.resume(this.localStorageService.getOnboardingStep());
+          }
+        },
+      });
+  }
+
+  private mountComponent(component: Type<unknown>, host: HTMLElement) {
+    const cmp = createComponent(component, {
+      environmentInjector: this.injector,
+    });
+
+    this.appRef.attachView(cmp.hostView);
+    host.appendChild(cmp.location.nativeElement);
+    cmp.changeDetectorRef.detectChanges();
+  }
 }

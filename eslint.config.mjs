@@ -36,6 +36,20 @@ export default tseslint.config(
     },
   },
   {
+    files: ['**/*.ts'],
+    ignores: ['src/app/core/components/onboarding/adapters/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            { name: 'driver.js', message: 'Use TourDriverService instead of Driver.js directly.' },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ['**/*.html'],
     plugins: {
       '@angular-eslint/template': angularTemplateEslint,
