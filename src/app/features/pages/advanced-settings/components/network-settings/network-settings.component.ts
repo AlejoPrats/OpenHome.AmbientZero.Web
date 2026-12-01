@@ -1,11 +1,6 @@
-import { Component, computed, effect, inject, input, OnInit, signal } from '@angular/core';
+import { Component, effect, inject, input, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  provideTranslocoScope,
-  translate,
-  TranslocoModule,
-  translateSignal,
-} from '@jsverse/transloco';
+import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
 import { TuiDropdownMobile } from '@taiga-ui/addon-mobile';
 import { TuiButton, TuiDropdown, TuiInput, TuiTextfieldComponent } from '@taiga-ui/core';
 import { TuiComboBox, TuiDataListWrapper } from '@taiga-ui/kit';
@@ -34,34 +29,29 @@ import { NotificationService } from 'app/core/services/notification-service.serv
   styleUrl: './network-settings.component.less',
 })
 export class NetworkSettingsComponent implements OnInit {
-  protected readonly securityOptions = [0, 1];
-  protected readonly selectedSecurity = signal<number | null>(null);
-  private readonly openName = translateSignal('open');
-  private readonly passwordProtectedName = translateSignal('password-protected');
-  protected readonly securityName = computed(() => {
-    const names = [this.openName(), this.passwordProtectedName()];
-    return (security: number) => names[security];
-  });
+  protected selectedSecurity = signal<string>('');
+  protected ApSecurityList = ['open', 'password-protected'];
   protected data = input.required<AccessPointSettingsResponse>();
   private advancedSettingsService = inject(AdvancedSettingsService);
   private readonly notificationService = inject(NotificationService);
 
   constructor() {
     effect(() => {
-      const security = this.selectedSecurity();
+      const label = this.selectedSecurity();
+      const index = this.ApSecurityList.indexOf(label);
 
-      if (security !== null) {
-        if (security === 0) {
+      if (index !== -1) {
+        if (index == 0) {
           this.data().accessPointPassword = '';
         }
 
-        this.data().accessPointSecurity = security;
+        this.data().accessPointSecurity = index;
       }
     });
   }
 
   ngOnInit() {
-    this.selectedSecurity.set(this.data().accessPointSecurity);
+    this.selectedSecurity.set(this.ApSecurityList[this.data().accessPointSecurity]);
   }
 
   protected saveNetworkSettings() {

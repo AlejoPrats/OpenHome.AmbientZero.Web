@@ -37,9 +37,9 @@
                 {{ t('authentication-method') }}:
             </div>
             <div class="cell-field">
-                <tui-textfield tuiChevron tuiDropdownMobile [stringify]="securityName()">
+                <tui-textfield tuiChevron tuiDropdownMobile [stringify]="t">
                     <input [placeholder]="t('access-point-security')" tuiComboBox [(ngModel)]="selectedSecurity" />
-                    <tui-data-list-wrapper *tuiDropdown [items]="securityOptions" />
+                    <tui-data-list-wrapper *tuiDropdown [items]="ApSecurityList" />
                 </tui-textfield>
             </div>
         </div>

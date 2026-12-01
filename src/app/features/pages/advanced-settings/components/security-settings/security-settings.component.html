@@ -38,9 +38,9 @@
             <div class="table-row-form">
                 <div class="cell-title">{{ t('application-protection') }}:</div>
                 <div class="cell-field">
-                    <tui-textfield tuiChevron tuiDropdownMobile [stringify]="securityName()">
+                    <tui-textfield tuiChevron tuiDropdownMobile [stringify]="t">
                         <input [placeholder]="t('select-protection')" tuiComboBox [(ngModel)]="selectedSecurity" />
-                        <tui-data-list-wrapper *tuiDropdown [items]="securityOptions" />
+                        <tui-data-list-wrapper *tuiDropdown [items]="ApSecurityList" />
                     </tui-textfield>
                 </div>
             </div>
