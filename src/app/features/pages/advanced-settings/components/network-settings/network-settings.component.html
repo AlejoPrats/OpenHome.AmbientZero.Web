@@ -1,6 +1,6 @@
 @if(data(); as accessPointSettings)
 {
-<div *transloco="let t" class="flex-table-form">
+<div class="flex-table-form">
     <div class="table-row-form header-form">
         <div>
             Access Point Settings
@@ -43,36 +43,11 @@
             </tui-textfield>
         </div>
     </div>
-    <div class="table-row-form">
-        <div class="cell-title">
-            {{ t('networkSettings.channel') }}:
-        </div>
-        <div class="cell-field">
-            <tui-textfield>
-                <label tuiLabel>{{ t('networkSettings.wifi-channel') }}</label>
-                <input tuiInputNumber aria-describedby="channel-error" [attr.aria-invalid]="!isChannelValid()"
-                    [(ngModel)]="accessPointSettings.channel" />
-            </tui-textfield>
-            <tui-error id="channel-error" class="field-error"
-                [error]="isChannelValid() ? null : t('networkSettings.channel-error', { min: minChannel, max: maxChannel })" />
-        </div>
-    </div>
-    <div class="table-row-form">
-        <div class="cell-title">
-            {{ t('networkSettings.country') }}:
-        </div>
-        <div class="cell-field">
-            <tui-textfield>
-                <label tuiLabel>{{ t('networkSettings.country-code') }}</label>
-                <input tuiInput maxlength="2" [(ngModel)]="accessPointSettings.country" />
-            </tui-textfield>
-        </div>
-    </div>
 
 </div>
 }
 <footer class="advancedSettings">
-    <button iconStart="@tui.save" size="m" tuiButton [disabled]="!isChannelValid()" (click)="saveNetworkSettings()">
+    <button iconStart="@tui.save" size="m" tuiButton (click)="saveNetworkSettings()">
         Save
     </button>
 </footer>
