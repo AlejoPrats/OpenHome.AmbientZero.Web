@@ -24,6 +24,14 @@ export class AuthService {
     return Date.now() < expiry;
   }
 
+  getUsername(): string {
+    const token = this.localStorageService.getAuthenticationToken();
+    if (!token) return 'not-logged-in';
+
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    return payload.userName;
+  }
+
   getProtectionMode(): Observable<ProtectionMode> {
     const data = this.http.get<ProtectionMode>(`${this.sensorApiRoot}/GetProtectionMode`);
     return data;

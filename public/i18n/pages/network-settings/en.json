@@ -4,6 +4,8 @@
     "access-point-name": "Access Point Name",
     "password": "Password",
     "access-point-password": "Access Point Password",
+    "channel": "Channel",
+    "scan-noise": "Scan Wifi Noise",
     "authentication-method": "Authentication Method",
     "save": "Save",
     "access-point-security": "AccessPoint Security",
@@ -12,5 +14,7 @@
     "saved": "Network Settings Saved Successfully",
     "not-saved": "Failed To Save Network Settings",
     "success": "Success",
-    "error": "Error"
+    "error": "Error",
+    "wireless-noise": "Wireless Noise",
+    "scan-failed": "Failed To Scan Wi-fi Channels"
 }

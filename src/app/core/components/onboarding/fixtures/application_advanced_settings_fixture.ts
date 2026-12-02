@@ -11,6 +11,7 @@ export const APPLICATION_ADVANCED_SETTINGS_FIXTURE: AdvancedSettingsResponse = {
     accessPointName: 'AmbientZero',
     accessPointSecurity: 0,
     accessPointPassword: '',
+    accessPointChannel: 6,
   },
   applicationSecurity: {
     applicationSecurity: 1,

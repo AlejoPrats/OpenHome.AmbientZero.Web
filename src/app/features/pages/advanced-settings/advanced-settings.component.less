@@ -15,6 +15,7 @@
   gap: var(--spacing-xs);
   padding: 8px 12px;
   align-items: center;
+  flex-direction: row;
 }
 
 .header-form {
@@ -111,5 +112,20 @@ footer.advancedSettings {
     > .cell-field {
       flex: 0 1 22rem;
     }
+  }
+
+  .force-update-container {
+    padding-top: 15px;
+  }
+
+  .footer-buttons {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 20px;
+  }
+
+  app-network-scan-modal .table-scroll > .flex-table {
+     min-inline-size: 0;
   }
 });

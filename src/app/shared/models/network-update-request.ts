@@ -1,14 +1,14 @@
 export class NetworkUpdateRequest {
   ssid: string;
   password: string;
-  channel: number;
+  channel: number | null;
   country: string;
   apSecurity: number;
 
   constructor(
     ssid: string,
     password: string,
-    channel: number,
+    channel: number | null,
     country: string,
     aPSecurity: number,
   ) {

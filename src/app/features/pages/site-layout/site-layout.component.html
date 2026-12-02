@@ -18,7 +18,7 @@
         <tui-badge-notification />
       </button>
       <div type="button" [tuiDropdown]="userMenu" [(tuiDropdownOpen)]="isUserMenuOpen">
-        <div tuiAvatar="AI"></div>
+        <div [tuiAvatar]="authService.isLoggedIn() ? authService.getUsername().toUpperCase()[0] : '@tui.cog'"></div>
       </div>
     </div>
   </header>
@@ -74,8 +74,7 @@
   <div class="main-dropdown" [attr.tuiTheme]="theme.attr()">
     <div *transloco="let t" class="user-menu">
       <div class="user">
-        <div class="name">Jane Doe</div>
-        <div class="email">jane@example.com</div>
+        <div class="name">{{authService.getUsername()}}</div>
       </div>
 
       <div class="section">

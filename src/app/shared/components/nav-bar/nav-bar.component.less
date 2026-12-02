@@ -5,6 +5,8 @@
   font: .625rem/.75rem system-ui, sans-serif;
   block-size: var(--tui-height-l);
   color: var(--tui-text-secondary);
+  box-shadow: none;
+  overflow: visible;
   -webkit-backdrop-filter: blur(.3125rem);
   backdrop-filter: blur(.3125rem);
 }
@@ -21,23 +23,18 @@
   opacity: .8
 }
 
-.tab-item {
-  -webkit-appearance: none;
-  appearance: none;
-  padding: 0;
-  border: 0;
-  background: none;
-  line-height: inherit;
-  text-decoration: none;
-  transition-property: color;
-  transition-duration: var(--tui-duration, .3s);
-  transition-timing-function: ease-in-out;
+.tab-slot {
   position: relative;
   display: flex;
   flex: 1 0;
-  font: inherit;
+  overflow: hidden;
+}
+
+.tab-item {
+  flex: 1 0;
   flex-direction: column;
-  align-items: center;
+  justify-content: flex-start;
+  margin: 0;
   overflow: hidden;
 }
 
@@ -45,49 +42,12 @@
   color: #6788ff !important;
 }
 
-.tab-item.disabled {
+.tab-item:disabled {
   opacity: 0.45;
-  cursor: default;
 }
 
-.tab-item:nth-child(1) {
-  color: var(--tui-tab-1, inherit)
-}
-
-.tab-item:nth-child(2) {
-  color: var(--tui-tab-2, inherit)
-}
-
-.tab-item:nth-child(3) {
-  color: var(--tui-tab-3, inherit)
-}
-
-.tab-item:nth-child(4) {
-  color: var(--tui-tab-4, inherit)
-}
-
-.tab-item:nth-child(5) {
-  color: var(--tui-tab-5, inherit)
-}
-
-.tab-item:nth-child(6) {
-  color: var(--tui-tab-6, inherit)
-}
-
-.tab-item:nth-child(7) {
-  color: var(--tui-tab-7, inherit)
-}
-
-.tab-item:nth-child(8) {
-  color: var(--tui-tab-8, inherit)
-}
-
-.tab-item:nth-child(9) {
-  color: var(--tui-tab-9, inherit)
-}
-
-.tab-item:nth-child(10) {
-  color: var(--tui-tab-10, inherit)
+.tab-item:not(.active) {
+  color: inherit;
 }
 
 .tab-item tui-icon {

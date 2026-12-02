@@ -34,6 +34,18 @@
         </div>
         <div class="table-row-form">
             <div class="cell-title">
+                {{ t('channel') }}:
+            </div>
+            <div class="cell-field">
+                <tui-textfield tuiChevron>
+                    <input tuiComboBox [(ngModel)]="selectedChannel" />
+                    <tui-data-list-wrapper *tuiDropdown [items]="channels" />
+                    <tui-icon icon="@tui.radar" class="radar-button" [tuiHint]="t('scan-noise')" (click)="scanNetworkNoise()"></tui-icon>
+                </tui-textfield>
+            </div>
+        </div>
+        <div class="table-row-form">
+            <div class="cell-title">
                 {{ t('authentication-method') }}:
             </div>
             <div class="cell-field">
