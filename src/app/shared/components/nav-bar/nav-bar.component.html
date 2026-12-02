@@ -1,24 +1,17 @@
 @if(tabs(); as tabsCollection)
 {
-<div *transloco="let t" class="custom-navbar-container">
-    @for(tab of tabsCollection; track tab; let i = $index)
+<tui-tabs *transloco="let t" class="custom-navbar-container" role="tablist" [underline]="false"
+    [activeItemIndex]="index()" (activeItemIndexChange)="setActive($event)">
+    @for(tab of tabsCollection; track tab.id; let i = $index)
     {
-    @if(tab.enabled)
-    {
-    <span [id]="tab.selectorId" class="tab-item" [class.active]="index() === i" (click)="setActive(i)">
-        <tui-icon [icon]="tab.icon" />
-        <span class="tab-wrapper"></span>
-        <span class="tab-text">{{t(tab.label)}}</span>
+    <span class="tab-slot" role="presentation" [tuiHint]="tab.enabled ? null : tab.hint" tuiHintDirection="bottom">
+        <button tuiTab role="tab" [id]="tab.selectorId" class="tab-item" [class.active]="index() === i"
+            [disabled]="!tab.enabled" [attr.aria-selected]="index() === i">
+            <tui-icon [icon]="tab.icon" />
+            <span class="tab-wrapper"></span>
+            <span class="tab-text">{{t(tab.label)}}</span>
+        </button>
     </span>
     }
-    @else
-    {
-    <span [id]="tab.selectorId" [tuiHint]="tab.hint" tuiHintDirection="bottom" class="tab-item disabled">
-        <tui-icon [icon]="tab.icon" />
-        <span class="tab-wrapper"></span>
-        <span class="tab-text">{{t(tab.label)}}</span>
-    </span>
-    }
-    }
-</div>
+</tui-tabs>
 }
