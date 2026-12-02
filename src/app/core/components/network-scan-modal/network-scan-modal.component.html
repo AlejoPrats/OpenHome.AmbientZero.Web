@@ -1,11 +1,12 @@
+<ng-container *transloco="let t">
 <div class="table-scroll">
     <div class="flex-table">
         <div class="table-row header">
             <div id="sensor-name" class="cell">
-                Channel
+                {{ t('networkScanModal.channel') }}
             </div>
             <div class="cell">
-                Noise
+                {{ t('networkScanModal.noise') }}
             </div>
         </div>
         @for (channel of wirelessScanResult.channels; track channel)
@@ -35,14 +36,15 @@
         <button size="s" appearance="secondary" tuiButton type="button"
             (click)="submitSelectedChannel()"
             [disabled]="selectedChannelButton()">
-            Set Selected Channel
+            {{ t('networkScanModal.set-selected') }}
         </button>
         <button size="s" appearance="secondary" tuiButton type="button" (click)="submitRecomendedChannel()"
             [disabled]="recommendedChannelButton()">
-            Set Reccomended Channel
+            {{ t('networkScanModal.set-recommended') }}
         </button>
         <button size="s" tuiButton (click)="close()">
-            Close
+            {{ t('networkScanModal.close') }}
         </button>
     </div>
 </footer>
+</ng-container>

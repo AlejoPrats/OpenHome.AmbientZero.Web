@@ -1,11 +1,15 @@
 import { Component, computed, signal } from '@angular/core';
+import { provideTranslocoScope, TranslocoModule } from '@jsverse/transloco';
 import { TuiButton, TuiDialogContext } from '@taiga-ui/core';
 import { injectContext } from '@taiga-ui/polymorpheus';
 import { WirelessNoiseScanResult } from 'app/shared/interfaces/wireless-noise-scan-result';
 
 @Component({
   selector: 'app-network-scan-modal',
-  imports: [TuiButton],
+  imports: [TuiButton, TranslocoModule],
+  providers: [
+    provideTranslocoScope({ scope: 'components/network-scan-modal', alias: 'networkScanModal' }),
+  ],
   templateUrl: './network-scan-modal.component.html',
   styleUrl: './network-scan-modal.component.less',
 })

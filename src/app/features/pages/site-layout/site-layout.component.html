@@ -74,7 +74,7 @@
   <div class="main-dropdown" [attr.tuiTheme]="theme.attr()">
     <div *transloco="let t" class="user-menu">
       <div class="user">
-        <div class="name">{{authService.getUsername()}}</div>
+        <div class="name">{{ authService.isLoggedIn() ? authService.getUsername() : t('siteLayout.not-logged-in') }}</div>
       </div>
 
       <div class="section">
