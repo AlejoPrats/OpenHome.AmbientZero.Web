@@ -1,13 +1,23 @@
 import { Component, effect, inject, input, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TuiDropdownMobile } from '@taiga-ui/addon-mobile';
-import { TuiButton, TuiDropdown, TuiInput, TuiTextfieldComponent } from '@taiga-ui/core';
-import { TuiComboBox, TuiDataListWrapper } from '@taiga-ui/kit';
+import { TuiDropdownMobile, TuiResponsiveDialogService } from '@taiga-ui/addon-mobile';
+import {
+  TuiButton,
+  TuiDropdown,
+  TuiInput,
+  TuiTextfieldComponent,
+  TuiIcon,
+  TuiHintDirective,
+} from '@taiga-ui/core';
+import { TuiComboBox, TuiDataListWrapper, TuiChevron } from '@taiga-ui/kit';
 import { AccessPointSettingsResponse } from '../../../../../shared/interfaces/access-point-settings-response';
 import { PasswordStrengthComponent } from '../../../../../shared/components/password-strength/password-strength.component';
 import { AdvancedSettingsService } from 'app/shared/services/advanced-settings.service';
 import { NetworkUpdateRequest } from 'app/shared/models/network-update-request';
 import { NotificationService } from 'app/core/services/notification-service.service';
+import { SystemService } from 'app/shared/services/system.service';
+import { PolymorpheusComponent } from '@taiga-ui/polymorpheus';
+import { NetworkScanModalComponent } from 'app/core/components/network-scan-modal/network-scan-modal.component';
 
 @Component({
   selector: 'app-network-settings',
@@ -21,6 +31,9 @@ import { NotificationService } from 'app/core/services/notification-service.serv
     TuiDropdownMobile,
     TuiComboBox,
     PasswordStrengthComponent,
+    TuiChevron,
+    TuiIcon,
+    TuiHintDirective,
   ],
   templateUrl: './network-settings.component.html',
   styleUrl: './network-settings.component.less',
@@ -31,6 +44,11 @@ export class NetworkSettingsComponent implements OnInit {
   protected data = input.required<AccessPointSettingsResponse>();
   private advancedSettingsService = inject(AdvancedSettingsService);
   private readonly notificationService = inject(NotificationService);
+  private readonly systemService = inject(SystemService);
+  private readonly dialog = inject(TuiResponsiveDialogService);
+  protected selectedChannel = signal<number | null>(null);
+
+  protected channels: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
   constructor() {
     effect(() => {
@@ -49,13 +67,41 @@ export class NetworkSettingsComponent implements OnInit {
 
   ngOnInit() {
     this.selectedSecurity.set(this.ApSecurityList[this.data().accessPointSecurity]);
+    this.selectedChannel.set(this.data().accessPointChannel);
+  }
+
+  scanNetworkNoise() {
+    this.systemService.scanNetworkNoise().subscribe({
+      next: (result) => {
+        this.dialog
+          .open<number>(new PolymorpheusComponent(NetworkScanModalComponent), {
+            label: `Wireless Noise`,
+            closable: true,
+            dismissible: true,
+            size: 'm',
+            data: result,
+          })
+          .subscribe({
+            next: (result) => {
+              this.selectedChannel.set(result);
+            },
+          });
+      },
+      error: () => {
+        this.notificationService
+          .Message('Failed To Scan Wi-fi Channels', 'Error')
+          .ErrorType()
+          .BottomRight()
+          .Show();
+      },
+    });
   }
 
   protected saveNetworkSettings() {
     const networkSettingsRequest = new NetworkUpdateRequest(
       this.data().accessPointName,
       this.data().accessPointPassword,
-      6,
+      this.selectedChannel(),
       'GB',
       this.data().accessPointSecurity,
     );
