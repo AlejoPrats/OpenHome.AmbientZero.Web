@@ -1,6 +1,6 @@
 {
     "description": "Este procedimiento fusionará el sensor \"{{name}}\" con el seleccionado",
-    "force-merge": "Forzar Fusión",
+    "force-merge": "Forzar Fusión:",
     "select-a-sensor": "Elige un sensor",
     "cancel": "Cancelar",
     "merge": "Fusionar",

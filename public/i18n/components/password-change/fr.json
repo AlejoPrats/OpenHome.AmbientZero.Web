@@ -1,6 +1,6 @@
 {
     "type-password": "Saisissez votre mot de passe",
     "confirm-password": "Confirmez votre mot de passe",
-    "strength": "Robustesse du mot de passe",
+    "strength": "Robustesse du mot de passe :",
     "too-short": "Veuillez saisir un mot de passe de plus de {{min}} caractères"
 }

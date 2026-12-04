@@ -1,6 +1,6 @@
 {
     "description": "此操作会将传感器“{{name}}”合并到所选传感器中",
-    "force-merge": "强制合并",
+    "force-merge": "强制合并：",
     "select-a-sensor": "选择传感器",
     "cancel": "取消",
     "merge": "合并",

@@ -20,7 +20,7 @@
       @for (item of progressMessages(); track $index) {
       <div>{{item[0]}}: {{item[1]}}</div>
       }
-      <div class="time-elapsed">{{ t('loading-indicator.elapsed-time') }}: {{ elapsedTime() | duration }}</div>
+      <div class="time-elapsed">{{ t('loading-indicator.elapsed-time') }} {{ elapsedTime() | duration }}</div>
     </div>
     @if(progress()?.Percentage === 100)
     {

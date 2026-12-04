@@ -1,6 +1,6 @@
 {
-    "filename": "Nom du fichier",
-    "size": "Taille",
+    "filename": "Nom du fichier :",
+    "size": "Taille :",
     "remove": "Supprimer",
     "upload-successful": "Fichier envoyé avec succès",
     "upload-failed": "Échec de l'envoi du fichier",

@@ -1,6 +1,6 @@
 {
     "description": "Cette procédure fusionnera le capteur « {{name}} » avec celui sélectionné",
-    "force-merge": "Forcer la fusion",
+    "force-merge": "Forcer la fusion :",
     "select-a-sensor": "Choisissez un capteur",
     "cancel": "Annuler",
     "merge": "Fusionner",
