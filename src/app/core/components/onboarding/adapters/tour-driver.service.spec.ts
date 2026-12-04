@@ -72,6 +72,7 @@ describe('TourDriverService', () => {
       'should ignore the request to $action',
       ({ run }: { run: (tour: TourDriverService) => void }) => {
         expect(() => run(service)).not.toThrow();
+        expect(createDriver).not.toHaveBeenCalled();
       },
     );
 
