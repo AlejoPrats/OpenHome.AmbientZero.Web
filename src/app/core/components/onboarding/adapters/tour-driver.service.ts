@@ -1,0 +1,81 @@
+import { inject, Injectable } from '@angular/core';
+import type { Driver, DriveStep } from 'driver.js';
+import { DRIVER_FACTORY } from './driver-factory.token';
+import { TourPopover } from './tour-popover';
+
+export type TourSide = 'left' | 'right' | 'top' | 'bottom';
+
+export interface TourDriverStep {
+  element?: string;
+  title: string;
+  description: string;
+  side: TourSide;
+  canInteract: boolean;
+  onRender: (popover: TourPopover) => void;
+}
+
+export interface TourDriverOptions {
+  steps: TourDriverStep[];
+  nextLabel: string;
+  previousLabel: string;
+  doneLabel: string;
+  onDestroyed: () => void;
+}
+
+@Injectable({ providedIn: 'root' })
+export class TourDriverService {
+  private readonly createDriver = inject(DRIVER_FACTORY);
+  private driver?: Driver;
+
+  start(options: TourDriverOptions, stepIndex: number): void {
+    this.driver = this.createDriver({
+      animate: true,
+      allowClose: false,
+      nextBtnText: options.nextLabel,
+      prevBtnText: options.previousLabel,
+      doneBtnText: options.doneLabel,
+      onHighlighted: () => this.driver?.refresh(),
+      onDestroyed: options.onDestroyed,
+      steps: options.steps.map((step) => this.toDriveStep(step)),
+    });
+    this.driver.drive(stepIndex);
+  }
+
+  resume(stepIndex: number): void {
+    this.driver?.drive(stepIndex);
+  }
+
+  next(): void {
+    this.driver?.moveNext();
+  }
+
+  previous(): void {
+    this.driver?.movePrevious();
+  }
+
+  stop(): void {
+    this.driver?.destroy();
+  }
+
+  activeIndex(): number {
+    return this.driver?.getActiveIndex() ?? 0;
+  }
+
+  clickActiveElement(): void {
+    const element = this.driver?.getActiveElement();
+    if (element instanceof HTMLElement) element.click();
+  }
+
+  private toDriveStep(step: TourDriverStep): DriveStep {
+    return {
+      element: step.element,
+      disableActiveInteraction: !step.canInteract,
+      popover: {
+        title: step.title,
+        description: step.description,
+        side: step.side,
+        onPopoverRender: (popover) => step.onRender(new TourPopover(popover)),
+      },
+    };
+  }
+}

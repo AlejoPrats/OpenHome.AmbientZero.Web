@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { OnboardingService } from '../../services/driver.service';
+import { OnboardingService } from '../../services/onboarding.service';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
 import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
 import { take } from 'rxjs';

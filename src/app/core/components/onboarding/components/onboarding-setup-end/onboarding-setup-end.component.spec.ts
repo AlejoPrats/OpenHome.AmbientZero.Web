@@ -5,7 +5,7 @@ import { of } from 'rxjs';
 
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
 import { OnboardingSetupEndComponent } from './onboarding-setup-end.component';
-import { OnboardingService } from '../../services/driver.service';
+import { OnboardingService } from '../../services/onboarding.service';
 
 describe('OnboardingSetupEndComponent', () => {
   let component: OnboardingSetupEndComponent;

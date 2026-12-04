@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { OnboardingService } from '../../services/driver.service';
+import { OnboardingService } from '../../services/onboarding.service';
 import { TimeZoneSelectorComponent } from 'app/shared/components/time-zone-selector/time-zone-selector.component';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
 import { take } from 'rxjs';

@@ -1,0 +1,69 @@
+import { PopoverDOM } from 'driver.js';
+
+import { TourPopover } from './tour-popover';
+
+describe('TourPopover', () => {
+  let popover: PopoverDOM;
+  let tourPopover: TourPopover;
+
+  beforeEach(() => {
+    popover = {
+      wrapper: document.createElement('div'),
+      arrow: document.createElement('div'),
+      title: document.createElement('header'),
+      description: document.createElement('div'),
+      footer: document.createElement('footer'),
+      progress: document.createElement('span'),
+      previousButton: document.createElement('button'),
+      nextButton: document.createElement('button'),
+      closeButton: document.createElement('button'),
+      footerButtons: document.createElement('span'),
+    };
+    tourPopover = new TourPopover(popover);
+  });
+
+  it('should show the title as plain text', () => {
+    tourPopover.setTitle('<b>Title</b>');
+
+    expect(popover.title.textContent).toBe('<b>Title</b>');
+  });
+
+  it('should add a button to the footer', () => {
+    tourPopover.addButton('Extra', vi.fn());
+
+    expect(popover.footerButtons.querySelector('button')?.textContent).toBe('Extra');
+  });
+
+  it('should run the action of an added button when it is clicked', () => {
+    const onClick = vi.fn();
+    tourPopover.addButton('Extra', onClick);
+
+    popover.footerButtons.querySelector('button')!.click();
+
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('should replace the description with an empty host', () => {
+    popover.description.textContent = 'Description';
+
+    const host = tourPopover.replaceContent();
+
+    expect(Array.from(popover.description.childNodes)).toEqual([host]);
+    expect(host.childNodes).toHaveLength(0);
+  });
+
+  it.each`
+    control
+    ${'footer'}
+    ${'previousButton'}
+    ${'nextButton'}
+    ${'closeButton'}
+  `(
+    'should hide the $control when its content is replaced',
+    ({ control }: { control: keyof PopoverDOM }) => {
+      tourPopover.replaceContent();
+
+      expect(popover[control].style.display).toBe('none');
+    },
+  );
+});

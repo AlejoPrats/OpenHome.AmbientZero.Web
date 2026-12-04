@@ -1,0 +1,161 @@
+import {
+  ApplicationRef,
+  createComponent,
+  EnvironmentInjector,
+  inject,
+  Injectable,
+  Type,
+} from '@angular/core';
+import { TranslocoService } from '@jsverse/transloco';
+import { filter, Subscription, switchMap, take, tap } from 'rxjs';
+import { OnboardingStep } from '../models/onboarding-step';
+import { Router } from '@angular/router';
+import { LocalStorageService } from 'app/core/services/local-storage.service';
+import { TuiResponsiveDialogService } from '@taiga-ui/addon-mobile';
+import { TUI_CONFIRM, TuiConfirmData } from '@taiga-ui/kit';
+import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
+import { TourDriverService, TourDriverStep } from '../adapters/tour-driver.service';
+import { TourPopover } from '../adapters/tour-popover';
+
+@Injectable({ providedIn: 'root' })
+export class OnboardingService {
+  private route = inject(Router);
+  private injector = inject(EnvironmentInjector);
+  private transloco = inject(TranslocoService);
+  private localStorageService = inject(LocalStorageService);
+  private tourDriver = inject(TourDriverService);
+  private isTranslationLoaded = false;
+  private steps: OnboardingStep[] = [];
+  private dialogs = inject(TuiResponsiveDialogService);
+  private onboardingSetupService = inject(OnboardingSetupService);
+  private appRef = inject(ApplicationRef);
+  private titleTranslation?: Subscription;
+
+  constructor() {
+    this.transloco
+      .selectTranslation(`onboarding/${this.transloco.getActiveLang()}`)
+      .pipe(take(1))
+      .subscribe(() => {
+        this.isTranslationLoaded = true;
+      });
+  }
+
+  nextStep() {
+    this.tourDriver.next();
+  }
+
+  previousStep() {
+    this.tourDriver.previous();
+  }
+
+  async start() {
+    requestAnimationFrame(async () => {
+      while (!this.isTranslationLoaded || this.steps.length === 0) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+
+      this.tourDriver.start(
+        {
+          steps: this.steps.map((step) => this.toTourStep(step)),
+          nextLabel: this.t('next'),
+          previousLabel: this.t('back'),
+          doneLabel: this.t('finish'),
+          onDestroyed: () => this.titleTranslation?.unsubscribe(),
+        },
+        this.localStorageService.getOnboardingStep(),
+      );
+    });
+  }
+
+  addStepCollection(stepsToAdd: OnboardingStep[]) {
+    this.steps.push(...stepsToAdd);
+  }
+
+  clearSteps() {
+    this.steps = [];
+  }
+
+  private toTourStep(step: OnboardingStep): TourDriverStep {
+    return {
+      element: step.element,
+      title: this.t(step.title),
+      description: step.description ? this.t(step.description) : 'placeholder',
+      side: step.position ?? 'bottom',
+      canInteract: step.canInteract ?? false,
+      onRender: (popover) => this.renderStep(step, popover),
+    };
+  }
+
+  private t(key: string) {
+    return this.transloco.translate(key, {}, 'onboarding');
+  }
+
+  private renderStep(step: OnboardingStep, popover: TourPopover) {
+    this.titleTranslation?.unsubscribe();
+    this.titleTranslation = this.transloco
+      .selectTranslate(step.title, {}, 'onboarding')
+      .subscribe((title) => popover.setTitle(title));
+
+    if (step.navigateTo) {
+      if (step.data) {
+        this.localStorageService.setOnboardingTourDataMode(true);
+        this.localStorageService.setOnboardingTourData(step.data);
+      }
+
+      this.route.navigate([step.navigateTo]);
+    }
+
+    if (step.shouldClick) {
+      this.tourDriver.clickActiveElement();
+    }
+
+    if (
+      this.localStorageService.getOnboardingRunning() &&
+      !this.localStorageService.getOnboaringSetupStatus()
+    ) {
+      popover.addButton(this.t('skip-tour'), () => this.confirmSkip());
+    }
+
+    if (step.component) {
+      this.mountComponent(step.component, popover.replaceContent());
+    }
+  }
+
+  private confirmSkip() {
+    const confirmDialog: TuiConfirmData = {
+      content: this.t('skip-tour-description'),
+      yes: this.t('yes'),
+      no: this.t('no'),
+    };
+
+    this.localStorageService.setOnboardingStep(this.tourDriver.activeIndex());
+    this.tourDriver.stop();
+
+    this.dialogs
+      .open<boolean>(TUI_CONFIRM, {
+        label: this.t('skip-tour-title'),
+        size: 's',
+        data: confirmDialog,
+      })
+      .pipe(
+        tap((confirmed) => {
+          if (!confirmed) {
+            this.tourDriver.resume(this.localStorageService.getOnboardingStep());
+          }
+        }),
+        filter(Boolean),
+        switchMap(() => this.onboardingSetupService.finishOnboardingTour()),
+      )
+      .subscribe(() => this.localStorageService.finishTourAndCleanStorage());
+  }
+
+  private mountComponent(component: Type<unknown>, host: HTMLElement) {
+    const cmp = createComponent(component, {
+      environmentInjector: this.injector,
+    });
+
+    this.appRef.attachView(cmp.hostView);
+    host.appendChild(cmp.location.nativeElement);
+    cmp.changeDetectorRef.detectChanges();
+  }
+}
