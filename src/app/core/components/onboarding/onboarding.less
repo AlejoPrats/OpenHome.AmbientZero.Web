@@ -21,45 +21,27 @@
 }
 
 .driver-active .driver-popover-title {
-  color: var(--tui-text-primary);
   font: var(--tui-typography-heading-h6);
 }
 
 .driver-active .driver-popover-description {
-  color: var(--tui-text-primary);
   font: var(--tui-typography-body-s);
 }
 
-.driver-active .driver-popover-progress-text {
-  color: var(--tui-text-secondary);
-}
-
-.driver-active .driver-popover-arrow {
-  border-color: var(--tui-background-elevation-2);
-}
-
 .driver-active .driver-popover-arrow-side-left {
-  border-block-color: transparent;
-  border-right-color: transparent;
+  border-left-color: var(--tui-background-elevation-2);
 }
 
 .driver-active .driver-popover-arrow-side-right {
-  border-block-color: transparent;
-  border-left-color: transparent;
+  border-right-color: var(--tui-background-elevation-2);
 }
 
 .driver-active .driver-popover-arrow-side-top {
-  border-inline-color: transparent;
-  border-bottom-color: transparent;
+  border-top-color: var(--tui-background-elevation-2);
 }
 
 .driver-active .driver-popover-arrow-side-bottom {
-  border-inline-color: transparent;
-  border-top-color: transparent;
-}
-
-.driver-active .driver-popover-arrow-none {
-  display: none;
+  border-bottom-color: var(--tui-background-elevation-2);
 }
 
 .driver-active .driver-popover-footer {
@@ -68,22 +50,18 @@
 
 .driver-active .driver-popover-navigation-btns {
   flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.25rem;
-}
-
-.driver-active .onboarding-popover-navigation-buttons {
-  flex-grow: 1;
-  justify-content: flex-end;
-  display: flex;
   gap: 0.25rem;
 }
 
 .driver-active .onboarding-popover-footer {
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 1rem;
   display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.driver-active .onboarding-popover-navigation-buttons {
+  display: flex;
+  gap: 0.25rem;
 }
 
 .driver-active .driver-popover-footer-btn,
@@ -99,7 +77,6 @@
   font: var(--tui-typography-ui-s);
   text-align: center;
   white-space: nowrap;
-  text-shadow: none;
 }
 
 .driver-active .driver-popover-footer-btn:hover,
@@ -130,39 +107,16 @@
   opacity: var(--tui-disabled-opacity);
 }
 
-.driver-active .driver-overlay {
-  z-index: 7 !important;
-}
-
-.driver-active .driver-overlay-animated {
-  z-index: 9 !important;
-}
-
-.driver-active #driver-popover-content {
-  z-index: 10;
-}
-
-.driver-active tui-popups:has(.tui-textfield-override) {
-  z-index: 1000000001 !important;
-}
-
 .driver-active tui-popups {
-  z-index: 101 !important;
+  z-index: 1000000001;
 }
 
-.driver-active tui-popups .tui-textfield-override,
-.driver-active tui-popups .tui-textfield-override *,
-.driver-active tui-popups tui-scrollbar,
-.driver-active tui-popups tui-scrollbar div tui-data-list-wrapper tui-data-list button {
-  pointer-events: auto !important;
+.driver-active tui-popups * {
+  pointer-events: auto;
 }
 
-.driver-active:has(tui-popups .tui-textfield-override) .driver-overlay {
-  pointer-events: none !important;
-}
-
-.driver-active #driver-angular-host {
-  display: block !important;
+.driver-active tui-popups tui-scroll-controls {
+  pointer-events: none;
 }
 
 .driver-active .driver-popover:has(app-time-zone-selector, app-password-change) {
