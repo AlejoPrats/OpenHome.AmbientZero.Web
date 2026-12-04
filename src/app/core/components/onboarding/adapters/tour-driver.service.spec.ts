@@ -167,7 +167,7 @@ describe('TourDriverService', () => {
       expect(onClick).toHaveBeenCalledTimes(1);
     });
 
-    it('should not fail when no element is highlighted', () => {
+    it('should not fail when the step has no element to highlight', () => {
       expect(() => service.clickActiveElement()).not.toThrow();
     });
   });
