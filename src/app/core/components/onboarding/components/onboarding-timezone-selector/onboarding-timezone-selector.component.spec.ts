@@ -6,7 +6,7 @@ import { of } from 'rxjs';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
 import { SystemService } from 'app/shared/services/system.service';
 import { OnboardingTimezoneSelectorComponent } from './onboarding-timezone-selector.component';
-import { OnboardingService } from '../../services/driver.service';
+import { OnboardingService } from '../../services/onboarding.service';
 
 describe('OnboardingTimezoneSelectorComponent', () => {
   let component: OnboardingTimezoneSelectorComponent;

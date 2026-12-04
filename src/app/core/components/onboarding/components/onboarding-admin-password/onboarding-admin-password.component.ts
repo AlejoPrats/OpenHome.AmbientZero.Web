@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { OnboardingService } from '../../services/driver.service';
+import { OnboardingService } from '../../services/onboarding.service';
 import { PasswordChangeComponent } from 'app/shared/components/password-change/password-change.component';
 import { PasswordChangeResult } from 'app/shared/components/password-change/password-change-result';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';

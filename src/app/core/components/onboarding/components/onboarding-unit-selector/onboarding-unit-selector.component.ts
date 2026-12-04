@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { OnboardingService } from '../../services/driver.service';
+import { OnboardingService } from '../../services/onboarding.service';
 import { UnitSelectorComponent } from 'app/shared/components/unit-selector/unit-selector.component';
 import { TuiNotificationService } from '@taiga-ui/core';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';

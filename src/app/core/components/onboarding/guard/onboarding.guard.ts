@@ -1,6 +1,6 @@
 import { CanActivateFn } from '@angular/router';
 import { inject } from '@angular/core';
-import { OnboardingService } from '../services/driver.service';
+import { OnboardingService } from '../services/onboarding.service';
 import { LocalStorageService } from 'app/core/services/local-storage.service';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
 import { ONBOARDING_SETUP_STEPS } from '../steps/onboarding_setup_steps';

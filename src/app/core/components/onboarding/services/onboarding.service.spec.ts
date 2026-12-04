@@ -9,7 +9,7 @@ import { LocalStorageService } from 'app/core/services/local-storage.service';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
 import { TourDriverOptions, TourDriverService } from '../adapters/tour-driver.service';
 import { TourPopover } from '../adapters/tour-popover';
-import { OnboardingService } from './driver.service';
+import { OnboardingService } from './onboarding.service';
 
 @Component({ template: 'Step content' })
 class StepComponent {}
