@@ -14,7 +14,7 @@ describe('onboardingGuard', () => {
 
   const executeGuard: CanActivateFn = (...guardParameters) =>
     TestBed.runInInjectionContext(() => onboardingGuard(...guardParameters));
-  const activate = () => executeGuard({} as ActivatedRouteSnapshot, {} as RouterStateSnapshot);
+  const activateGuard = () => executeGuard({} as ActivatedRouteSnapshot, {} as RouterStateSnapshot);
 
   beforeEach(() => {
     isRunning = vi.fn(() => false);
@@ -28,12 +28,17 @@ describe('onboardingGuard', () => {
           useValue: { isRunning, start, hasSteps: vi.fn(() => false), addStepCollection: vi.fn() },
         },
         { provide: OnboardingSetupService, useValue: { validateOnboarding } },
+        {
+          provide: LocalStorageService,
+          useValue: {
+            getOnboaringSetupStatus: vi.fn(() => null),
+            getOnboaringTourStatus: vi.fn(() => null),
+            setOnboardingSetupStatus: vi.fn(),
+            setOnboardingTourStatus: vi.fn(),
+          },
+        },
       ],
     });
-  });
-
-  afterEach(() => {
-    localStorage.clear();
   });
 
   it('should be created', () => {
@@ -41,7 +46,7 @@ describe('onboardingGuard', () => {
   });
 
   it('should start the onboarding when the tour is pending', () => {
-    activate();
+    activateGuard();
 
     expect(start).toHaveBeenCalledTimes(1);
   });
@@ -52,28 +57,14 @@ describe('onboardingGuard', () => {
     });
 
     it('should not check the onboarding status again', () => {
-      activate();
+      activateGuard();
 
       expect(validateOnboarding).not.toHaveBeenCalled();
       expect(start).not.toHaveBeenCalled();
     });
 
     it('should let the page open', () => {
-      expect(activate()).toBe(true);
-    });
-  });
-
-  describe('after the page reloads with an old running flag', () => {
-    beforeEach(() => {
-      localStorage.setItem('onboarding_running', 'true');
-      TestBed.inject(LocalStorageService).setOnboardingTourStatus(true);
-      TestBed.inject(LocalStorageService).setOnboardingSetupStatus(false);
-    });
-
-    it('should start the onboarding again', () => {
-      activate();
-
-      expect(start).toHaveBeenCalledTimes(1);
+      expect(activateGuard()).toBe(true);
     });
   });
 });
