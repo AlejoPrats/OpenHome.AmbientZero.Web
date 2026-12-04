@@ -7,13 +7,13 @@ import { ONBOARDING_SETUP_STEPS } from '../steps/onboarding_setup_steps';
 import { ONBOARDING_COMPLETE_TOUR_STEPS } from '../steps/onboarding_complete_tour_steps';
 
 export const onboardingGuard: CanActivateFn = () => {
-  const localStorageService = inject(LocalStorageService);
+  const onboarding = inject(OnboardingService);
 
-  if (localStorageService.getOnboardingRunning()) {
+  if (onboarding.isRunning()) {
     return true;
   }
 
-  const onboarding = inject(OnboardingService);
+  const localStorageService = inject(LocalStorageService);
   const onboardingSetupService = inject(OnboardingSetupService);
   const handleOnboard = () => {
     if (isSetupPending) {
@@ -26,7 +26,6 @@ export const onboardingGuard: CanActivateFn = () => {
 
     if (isSetupPending || isTourPending) {
       onboarding.start();
-      localStorageService.setOnboardingRunning(true);
     }
   };
 

@@ -13,6 +13,7 @@ export interface TourDriverStep {
   description: string;
   side: TourSide;
   canInteract: boolean;
+  keyboardControl: boolean;
   onRender: (popover: TourPopover) => void;
 }
 
@@ -80,10 +81,15 @@ export class TourDriverService {
     if (element instanceof HTMLElement) element.click();
   }
 
+  private setKeyboardControl(allowKeyboardControl: boolean): void {
+    this.driver?.setConfig({ ...this.driver.getConfig(), allowKeyboardControl });
+  }
+
   private toDriveStep(step: TourDriverStep, previousLabel: string, nextLabel: string): DriveStep {
     return {
       element: step.element,
       disableActiveInteraction: !step.canInteract,
+      onHighlightStarted: () => this.setKeyboardControl(step.keyboardControl),
       popover: {
         title: step.title,
         description: step.description,
