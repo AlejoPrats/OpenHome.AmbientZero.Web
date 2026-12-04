@@ -5,6 +5,16 @@
   box-shadow: var(--tui-shadow-popup);
 }
 
+.driver-active .driver-popover:not(:has(#driver-angular-host)) {
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+}
+
+.driver-active .driver-popover:not(:has(#driver-angular-host)) :is(.driver-popover-title, .driver-popover-description) {
+  width: 0;
+  min-width: 100%;
+}
+
 .driver-active .driver-popover * {
   font-family: var(--tui-typography-family-text);
 }
