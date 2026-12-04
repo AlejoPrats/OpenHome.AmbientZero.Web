@@ -34,6 +34,16 @@ describe('TourPopover', () => {
     expect(popover.previousButton.getAttribute('aria-label')).toBe('Back');
   });
 
+  it('should focus the next button once the popover is shown', async () => {
+    document.body.append(popover.nextButton);
+
+    tourPopover.focusNextButton();
+    await Promise.resolve();
+
+    expect(document.activeElement).toBe(popover.nextButton);
+    popover.nextButton.remove();
+  });
+
   it('should show the title as plain text', () => {
     tourPopover.setTitle('<b>Title</b>');
 

@@ -78,6 +78,7 @@ export class TourDriverService {
           const tourPopover = new TourPopover(popover);
           tourPopover.setPreviousLabel(previousLabel);
           step.onRender(tourPopover);
+          tourPopover.focusNextButton();
         },
       },
     };

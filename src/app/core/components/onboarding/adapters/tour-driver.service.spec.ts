@@ -101,11 +101,14 @@ describe('TourDriverService', () => {
     it('should name the previous button with the given label', () => {
       const previousButton = document.createElement('button');
 
-      config().steps![0].popover!.onPopoverRender!({ previousButton } as PopoverDOM, {
-        config: config(),
-        state: {},
-        driver: driver as Driver,
-      });
+      config().steps![0].popover!.onPopoverRender!(
+        { previousButton, nextButton: document.createElement('button') } as PopoverDOM,
+        {
+          config: config(),
+          state: {},
+          driver: driver as Driver,
+        },
+      );
 
       expect(previousButton.getAttribute('aria-label')).toBe('Back');
     });
@@ -122,7 +125,10 @@ describe('TourDriverService', () => {
 
     it('should let each step render its popover', () => {
       config().steps![0].popover!.onPopoverRender!(
-        { previousButton: document.createElement('button') } as PopoverDOM,
+        {
+          previousButton: document.createElement('button'),
+          nextButton: document.createElement('button'),
+        } as PopoverDOM,
         {
           config: config(),
           state: {},
