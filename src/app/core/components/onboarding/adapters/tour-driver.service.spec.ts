@@ -93,9 +93,21 @@ describe('TourDriverService', () => {
     it('should use the given labels', () => {
       expect(config()).toMatchObject({
         nextBtnText: 'Next',
-        prevBtnText: 'Back',
+        prevBtnText: '←',
         doneBtnText: 'Finish',
       });
+    });
+
+    it('should name the previous button with the given label', () => {
+      const previousButton = document.createElement('button');
+
+      config().steps![0].popover!.onPopoverRender!({ previousButton } as PopoverDOM, {
+        config: config(),
+        state: {},
+        driver: driver as Driver,
+      });
+
+      expect(previousButton.getAttribute('aria-label')).toBe('Back');
     });
 
     it('should place each step next to its element', () => {
@@ -109,11 +121,14 @@ describe('TourDriverService', () => {
     });
 
     it('should let each step render its popover', () => {
-      config().steps![0].popover!.onPopoverRender!({} as PopoverDOM, {
-        config: config(),
-        state: {},
-        driver: driver as Driver,
-      });
+      config().steps![0].popover!.onPopoverRender!(
+        { previousButton: document.createElement('button') } as PopoverDOM,
+        {
+          config: config(),
+          state: {},
+          driver: driver as Driver,
+        },
+      );
 
       expect(options.steps[0].onRender).toHaveBeenCalledWith(expect.any(TourPopover));
     });

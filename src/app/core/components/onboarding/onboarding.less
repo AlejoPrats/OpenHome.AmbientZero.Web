@@ -62,6 +62,10 @@
   display: none;
 }
 
+.driver-active .driver-popover-footer {
+  gap: 0.5rem;
+}
+
 .driver-active .driver-popover-navigation-btns {
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -101,6 +105,17 @@
 .driver-active .driver-popover-footer-btn:hover,
 .driver-active .onboarding-popover-footer-button:hover {
   background-color: var(--tui-background-neutral-2-hover);
+}
+
+.driver-active .driver-popover-next-btn,
+.driver-active .onboarding-popover-primary-button {
+  background-color: var(--tui-background-accent-1);
+  color: var(--tui-text-primary-on-accent-1);
+}
+
+.driver-active .driver-popover-next-btn:hover,
+.driver-active .onboarding-popover-primary-button:hover {
+  background-color: var(--tui-background-accent-1-hover);
 }
 
 .driver-active .driver-popover-footer-btn:focus-visible,

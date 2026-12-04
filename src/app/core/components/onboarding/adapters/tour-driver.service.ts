@@ -32,11 +32,11 @@ export class TourDriverService {
       animate: true,
       allowClose: false,
       nextBtnText: options.nextLabel,
-      prevBtnText: options.previousLabel,
+      prevBtnText: '←',
       doneBtnText: options.doneLabel,
       onHighlighted: () => this.driver?.refresh(),
       onDestroyed: options.onDestroyed,
-      steps: options.steps.map((step) => this.toDriveStep(step)),
+      steps: options.steps.map((step) => this.toDriveStep(step, options.previousLabel)),
     });
     this.driver.drive(stepIndex);
   }
@@ -66,7 +66,7 @@ export class TourDriverService {
     if (element instanceof HTMLElement) element.click();
   }
 
-  private toDriveStep(step: TourDriverStep): DriveStep {
+  private toDriveStep(step: TourDriverStep, previousLabel: string): DriveStep {
     return {
       element: step.element,
       disableActiveInteraction: !step.canInteract,
@@ -74,7 +74,11 @@ export class TourDriverService {
         title: step.title,
         description: step.description,
         side: step.side,
-        onPopoverRender: (popover) => step.onRender(new TourPopover(popover)),
+        onPopoverRender: (popover) => {
+          const tourPopover = new TourPopover(popover);
+          tourPopover.setPreviousLabel(previousLabel);
+          step.onRender(tourPopover);
+        },
       },
     };
   }

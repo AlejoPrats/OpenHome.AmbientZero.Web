@@ -7,6 +7,10 @@ export class TourPopover {
     this.popover.wrapper.setAttribute('tuiTheme', theme);
   }
 
+  setPreviousLabel(label: string): void {
+    this.popover.previousButton.setAttribute('aria-label', label);
+  }
+
   setTitle(title: string): void {
     this.popover.title.textContent = title;
   }
@@ -16,7 +20,7 @@ export class TourPopover {
     button.textContent = label;
     button.className = 'onboarding-popover-footer-button';
     button.onclick = onClick;
-    this.popover.footerButtons.append(button);
+    this.popover.footer.prepend(button);
   }
 
   replaceContent(): HTMLElement {

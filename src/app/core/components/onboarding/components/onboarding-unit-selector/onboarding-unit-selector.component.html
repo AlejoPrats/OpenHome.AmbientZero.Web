@@ -8,10 +8,8 @@
         </div>
     <footer class="onboarding-popover-footer">
         <span class="onboarding-popover-navigation-buttons">
-            <button type="button" class="onboarding-popover-footer-button" (click)="previous()">
-                {{ t('language.back') }}
-            </button>
-            <button type="button" [disabled]="buttonDisabled()" class="onboarding-popover-footer-button" (click)="next()">
+            <button type="button" class="onboarding-popover-footer-button" [attr.aria-label]="t('language.back')" (click)="previous()">←</button>
+            <button type="button" [disabled]="buttonDisabled()" class="onboarding-popover-footer-button onboarding-popover-primary-button" (click)="next()">
                 {{ t('language.next') }}
             </button>
         </span>

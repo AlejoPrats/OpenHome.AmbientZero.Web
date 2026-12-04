@@ -28,23 +28,31 @@ describe('TourPopover', () => {
     expect(popover.wrapper.getAttribute('tuiTheme')).toBe('dark');
   });
 
+  it('should name the previous button', () => {
+    tourPopover.setPreviousLabel('Back');
+
+    expect(popover.previousButton.getAttribute('aria-label')).toBe('Back');
+  });
+
   it('should show the title as plain text', () => {
     tourPopover.setTitle('<b>Title</b>');
 
     expect(popover.title.textContent).toBe('<b>Title</b>');
   });
 
-  it('should add a button to the footer', () => {
+  it('should add a button at the start of the footer', () => {
+    popover.footer.append(popover.footerButtons);
+
     tourPopover.addButton('Extra', vi.fn());
 
-    expect(popover.footerButtons.querySelector('button')?.textContent).toBe('Extra');
+    expect(popover.footer.firstElementChild?.textContent).toBe('Extra');
   });
 
   it('should run the action of an added button when it is clicked', () => {
     const onClick = vi.fn();
     tourPopover.addButton('Extra', onClick);
 
-    popover.footerButtons.querySelector('button')!.click();
+    popover.footer.querySelector('button')!.click();
 
     expect(onClick).toHaveBeenCalledTimes(1);
   });
