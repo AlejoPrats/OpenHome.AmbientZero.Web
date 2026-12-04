@@ -25,15 +25,11 @@ export class OnboardingService {
   private localStorageService = inject(LocalStorageService);
   private tourDriver = inject(TourDriverService);
   private isTranslationLoaded = false;
-  private Steps: OnboardingStep[] = [];
+  private steps: OnboardingStep[] = [];
   private dialogs = inject(TuiResponsiveDialogService);
   private onboardingSetupService = inject(OnboardingSetupService);
   private appRef = inject(ApplicationRef);
   private titleTranslation?: Subscription;
-
-  t(key: string) {
-    return this.transloco.translate(key, {}, 'onboarding');
-  }
 
   constructor() {
     this.transloco
@@ -54,13 +50,13 @@ export class OnboardingService {
 
   async start() {
     requestAnimationFrame(async () => {
-      while (!this.isTranslationLoaded || this.Steps.length === 0) {
+      while (!this.isTranslationLoaded || this.steps.length === 0) {
         await new Promise((resolve) => setTimeout(resolve, 50));
       }
 
       this.tourDriver.start(
         {
-          steps: this.Steps.map((step) => this.toTourStep(step)),
+          steps: this.steps.map((step) => this.toTourStep(step)),
           nextLabel: this.t('next'),
           previousLabel: this.t('back'),
           doneLabel: this.t('finish'),
@@ -72,14 +68,12 @@ export class OnboardingService {
   }
 
   addStepCollection(stepsToAdd: OnboardingStep[]) {
-    this.Steps.push(...stepsToAdd);
+    this.steps.push(...stepsToAdd);
   }
 
   clearSteps() {
-    this.Steps = [];
+    this.steps = [];
   }
-
-  finishTour() {}
 
   private toTourStep(step: OnboardingStep): TourDriverStep {
     return {
@@ -90,6 +84,10 @@ export class OnboardingService {
       canInteract: step.canInteract ?? false,
       onRender: (popover) => this.renderStep(step, popover),
     };
+  }
+
+  private t(key: string) {
+    return this.transloco.translate(key, {}, 'onboarding');
   }
 
   private renderStep(step: OnboardingStep, popover: TourPopover) {
