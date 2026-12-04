@@ -3,6 +3,10 @@ import type { PopoverDOM } from 'driver.js';
 export class TourPopover {
   constructor(private readonly popover: PopoverDOM) {}
 
+  setTheme(theme: 'light' | 'dark'): void {
+    this.popover.wrapper.setAttribute('tuiTheme', theme);
+  }
+
   setTitle(title: string): void {
     this.popover.title.textContent = title;
   }

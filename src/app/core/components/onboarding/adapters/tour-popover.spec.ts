@@ -22,6 +22,12 @@ describe('TourPopover', () => {
     tourPopover = new TourPopover(popover);
   });
 
+  it('should apply the given theme', () => {
+    tourPopover.setTheme('dark');
+
+    expect(popover.wrapper.getAttribute('tuiTheme')).toBe('dark');
+  });
+
   it('should show the title as plain text', () => {
     tourPopover.setTitle('<b>Title</b>');
 

@@ -1,102 +1,140 @@
+.driver-active .driver-popover {
+  background-color: var(--tui-background-elevation-2);
+  color: var(--tui-text-primary);
+  border-radius: var(--tui-radius-m);
+  box-shadow: var(--tui-shadow-popup);
+}
+
+.driver-active .driver-popover * {
+  font-family: var(--tui-typography-family-text);
+}
+
+.driver-active .driver-popover-title {
+  color: var(--tui-text-primary);
+  font: var(--tui-typography-heading-h6);
+}
+
+.driver-active .driver-popover-description {
+  color: var(--tui-text-primary);
+  font: var(--tui-typography-body-s);
+}
+
+.driver-active .driver-popover-progress-text {
+  color: var(--tui-text-secondary);
+}
+
+.driver-active .driver-popover-arrow {
+  border-color: var(--tui-background-elevation-2);
+}
+
+.driver-active .driver-popover-arrow-side-left {
+  border-block-color: transparent;
+  border-right-color: transparent;
+}
+
+.driver-active .driver-popover-arrow-side-right {
+  border-block-color: transparent;
+  border-left-color: transparent;
+}
+
+.driver-active .driver-popover-arrow-side-top {
+  border-inline-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.driver-active .driver-popover-arrow-side-bottom {
+  border-inline-color: transparent;
+  border-top-color: transparent;
+}
+
+.driver-active .driver-popover-arrow-none {
+  display: none;
+}
+
+.driver-active .driver-popover-navigation-btns {
+  gap: 0.25rem;
+}
+
 .driver-active .onboarding-popover-navigation-buttons {
-    flex-grow: 1;
-    justify-content: flex-end;
-    display: flex;
-    gap: 4px;
+  flex-grow: 1;
+  justify-content: flex-end;
+  display: flex;
+  gap: 0.25rem;
 }
 
 .driver-active .onboarding-popover-footer {
-    text-align: right;
-    zoom: 1;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 15px;
-    display: flex
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  display: flex;
 }
 
+.driver-active .driver-popover-footer-btn,
 .driver-active .onboarding-popover-footer-button {
-    all: unset;
-    box-sizing: border-box;
-    color: #2d2d2d;
-    cursor: pointer;
-    zoom: 1;
-    background-color: #fff;
-    border: 1px solid #ccc;
-    border-radius: 3px;
-    outline: 0;
-    padding: 3px 7px;
-    font: 12px/1.3 sans-serif;
-    text-decoration: none;
-    display: inline-block
+  all: unset;
+  box-sizing: border-box;
+  display: inline-block;
+  cursor: pointer;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--tui-radius-s);
+  background-color: var(--tui-background-neutral-1);
+  color: var(--tui-text-primary);
+  font: var(--tui-typography-ui-s);
+  text-shadow: none;
+}
+
+.driver-active .driver-popover-footer-btn:hover,
+.driver-active .onboarding-popover-footer-button:hover {
+  background-color: var(--tui-background-neutral-1-hover);
+}
+
+.driver-active .driver-popover-footer-btn:focus-visible,
+.driver-active .onboarding-popover-footer-button:focus-visible {
+  outline: 2px solid var(--tui-border-focus);
+  outline-offset: 1px;
+}
+
+.driver-active .driver-popover-footer-btn:disabled,
+.driver-active .onboarding-popover-footer-button:disabled {
+  cursor: not-allowed;
+  opacity: var(--tui-disabled-opacity);
 }
 
 .driver-active .driver-overlay {
-    z-index: 7 !important;
+  z-index: 7 !important;
 }
 
 .driver-active .driver-overlay-animated {
-    z-index: 9 !important;
+  z-index: 9 !important;
 }
 
 .driver-active #driver-popover-content {
-    z-index: 10;
-}
-
-.driver-active .onboarding-popover-footer-button:disabled {
-    background-color: #ccc;
-    user-select: none;
-    cursor: not-allowed;
-    color: #666;
-    border-color: #bbb;
-}
-
-.driver-active .onboarding-popover-footer-button:hover {
-    background-color: #f7f7f7;
+  z-index: 10;
 }
 
 .driver-active tui-popups:has(.tui-textfield-override) {
-    z-index: 1000000001 !important;
+  z-index: 1000000001 !important;
 }
 
 .driver-active tui-popups {
-    z-index: 101 !important;
+  z-index: 101 !important;
 }
 
-/* Only the actual dropdown panel gets pointer events */
 .driver-active tui-popups .tui-textfield-override,
 .driver-active tui-popups .tui-textfield-override *,
 .driver-active tui-popups tui-scrollbar,
 .driver-active tui-popups tui-scrollbar div tui-data-list-wrapper tui-data-list button {
-    pointer-events: auto !important;
+  pointer-events: auto !important;
 }
 
 .driver-active:has(tui-popups .tui-textfield-override) .driver-overlay {
-    pointer-events: none !important;
+  pointer-events: none !important;
 }
 
 .driver-active #driver-angular-host {
-    display: block !important;
+  display: block !important;
 }
 
-.driver-active *:is(app-language-selector, app-unit-selector)>tui-textfield>span>div>div,
-.driver-active *:is(app-time-zone-selector, app-password-change)>tui-textfield>input {
-    color: black !important;
-}
-
-.driver-active *:is(app-language-selector, app-unit-selector, app-time-zone-selector,app-password-change)>tui-textfield>span>button,
-.driver-active *:is(app-password-change)>tui-textfield>span>tui-icon
-{
-    filter: contrast(0);
-}
-
-.driver-active *:is(app-language-selector, app-unit-selector, app-time-zone-selector, app-password-change)>.tui-interactive.tui-textfield-override {
-    color: black !important;
-}
-
-.driver-active *:is(app-language-selector, app-unit-selector, app-time-zone-selector, app-password-change)>.tui-interactive.tui-textfield-override input::placeholder {
-    color: grey !important;
-}
-
-.driver-active .driver-popover:has(app-time-zone-selector,app-password-change){
-    min-width: 400px;
+.driver-active .driver-popover:has(app-time-zone-selector, app-password-change) {
+  min-width: 400px;
 }

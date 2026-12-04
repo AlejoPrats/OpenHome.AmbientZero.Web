@@ -1,7 +1,7 @@
 <div *transloco="let t">
     <p>{{t('language.select-your-language')}}</p>
     <div style="width: 100%;">
-        <app-language-selector tuiTheme="light" (valueChanged)="languageSelectorChanged($event)" ></app-language-selector>
+        <app-language-selector (valueChanged)="languageSelectorChanged($event)" ></app-language-selector>
     </div>
     <footer class="onboarding-popover-footer" >
         <span class="onboarding-popover-navigation-buttons">
