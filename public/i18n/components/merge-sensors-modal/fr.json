@@ -1,0 +1,16 @@
+{
+    "description": "Cette procédure fusionnera le capteur « {{name}} » avec celui sélectionné",
+    "force-merge": "Forcer la fusion",
+    "select-a-sensor": "Choisissez un capteur",
+    "cancel": "Annuler",
+    "merge": "Fusionner",
+    "yes": "Oui",
+    "no": "Non",
+    "success": "Succès",
+    "error": "Erreur",
+    "confirm-title": "Fusionner {{source}} avec {{target}} ?",
+    "confirm-description": "Ce processus déplacera toutes les informations du capteur {{source}} dans le capteur {{target}}, et le capteur {{source}} disparaîtra de la liste",
+    "confirm-question": "Voulez-vous vraiment continuer ?",
+    "merged": "{{source}} a été fusionné avec {{target}}",
+    "not-merged": "{{source}} n'a pas pu être fusionné avec {{target}}"
+}

@@ -1,0 +1,16 @@
+{
+    "description": "此操作会将传感器“{{name}}”合并到所选传感器中",
+    "force-merge": "强制合并",
+    "select-a-sensor": "选择传感器",
+    "cancel": "取消",
+    "merge": "合并",
+    "yes": "是",
+    "no": "否",
+    "success": "成功",
+    "error": "错误",
+    "confirm-title": "将 {{source}} 合并到 {{target}}？",
+    "confirm-description": "此操作会将传感器 {{source}} 的所有信息移入传感器 {{target}}，传感器 {{source}} 将从列表中消失",
+    "confirm-question": "确定要继续吗？",
+    "merged": "{{source}} 已合并到 {{target}}",
+    "not-merged": "{{source}} 未能合并到 {{target}}"
+}

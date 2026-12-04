@@ -1,0 +1,20 @@
+{
+    "title": "Paramètres du point d'accès",
+    "name": "Nom",
+    "access-point-name": "Nom du point d'accès",
+    "password": "Mot de passe",
+    "access-point-password": "Mot de passe du point d'accès",
+    "channel": "Canal",
+    "scan-noise": "Analyser le bruit Wi-Fi",
+    "authentication-method": "Méthode d'authentification",
+    "save": "Enregistrer",
+    "access-point-security": "Sécurité du point d'accès",
+    "open": "Ouvert",
+    "password-protected": "Protégé par mot de passe (WPA2-TKIP)",
+    "saved": "Paramètres réseau enregistrés avec succès",
+    "not-saved": "Impossible d'enregistrer les paramètres réseau",
+    "success": "Succès",
+    "error": "Erreur",
+    "wireless-noise": "Bruit sans fil",
+    "scan-failed": "Impossible d'analyser les canaux Wi-Fi"
+}
