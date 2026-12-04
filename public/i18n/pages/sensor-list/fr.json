@@ -7,7 +7,7 @@
     "battery-remaining": "Batterie restante",
     "last-reading": "Dernier relevé",
     "temperature": "Température",
-    "signaling": "Signalement",
+    "signaling": "Identification",
     "tendency": "Tendance",
     "actions": "Actions",
     "no-sensor-message": "Aucun capteur n'est enregistré sur le nœud",

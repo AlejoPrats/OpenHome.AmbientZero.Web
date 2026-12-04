@@ -7,7 +7,7 @@
     "battery-remaining": "剩余电量",
     "last-reading": "最近读数",
     "temperature": "温度",
-    "signaling": "信号",
+    "signaling": "标识状态",
     "tendency": "趋势",
     "actions": "操作",
     "no-sensor-message": "节点中没有已注册的传感器",

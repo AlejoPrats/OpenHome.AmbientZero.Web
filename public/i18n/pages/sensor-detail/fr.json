@@ -7,7 +7,7 @@
     "last-reading-time": "Heure du dernier relevé :",
     "temperature-tendency": "Tendance de la température :",
     "notification-light-setting": "Voyant de notification activé :",
-    "signaling": "Se signale :",
+    "signaling": "En cours d'identification :",
     "notification-light-schedule": "Plage horaire du voyant de notification :",
     "firmware-version": "Version du micrologiciel du capteur :",
     "notification-light-schedule-disable-start": "Heure de début de désactivation :",
