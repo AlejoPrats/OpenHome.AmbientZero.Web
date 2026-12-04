@@ -4,7 +4,7 @@
     <tbody tuiTbody>
         <tr tuiTr>
             <td tuiTd colspan="4">
-                {{ t('sensor.deviceName') }}: {{ sensor.deviceVirtualName ?? `(${t('sensor.deviceNoName')})` }}
+                {{ t('sensor.deviceName') }} {{ sensor.deviceVirtualName ?? `(${t('sensor.deviceNoName')})` }}
                 <button appearance="secondary" iconStart="@tui.pencil" size="s" tuiIconButton type="button"
                     (click)="showNameUpdateDialog()">
                     {{t('sensor.rename')}}
@@ -13,13 +13,13 @@
         </tr>
         <tr tuiTr>
             <td tuiTd>
-                {{t('sensor.battery')}}:
+                {{t('sensor.battery')}}
             </td>
             <td tuiTd>
                 {{sensor.batteryPercentage}}%
             </td>
             <td tuiTd>
-                {{t('sensor.last-temperature-reading')}}:
+                {{t('sensor.last-temperature-reading')}}
             </td>
             <td tuiTd>
                 {{ sensor.lastReadingValue | number:'1.1-1' }}
@@ -27,13 +27,13 @@
         </tr>
         <tr tuiTr>
             <td tuiTd>
-                {{t('sensor.last-reading-time')}}:
+                {{t('sensor.last-reading-time')}}
             </td>
             <td tuiTd>
                 {{ sensor.lastReadingTime | date:'dd-MM-yyyy HH:mm' }}
             </td>
             <td tuiTd>
-                {{t('sensor.temperature-tendency')}}:
+                {{t('sensor.temperature-tendency')}}
             </td>
             <td tuiTd>
                 {{ sensor.temperatureTendency ? t(`sensor.${sensor.temperatureTendency}`) : '' }}
@@ -41,14 +41,14 @@
         </tr>
         <tr tuiTr>
             <td tuiTd>
-                {{t('sensor.notification-light-setting')}}:
+                {{t('sensor.notification-light-setting')}}
             </td>
             <td tuiTd>
                 <input tuiSwitch type="checkbox" [(ngModel)]="sensor.sensorSetting.isLightEnabled" [showIcons]="true"
                     size="m" />
             </td>
             <td tuiTd>
-                {{t('sensor.signaling')}}:
+                {{t('sensor.signaling')}}
             </td>
             <td tuiTd>
                 {{sensor.isSignaling}}
@@ -56,14 +56,14 @@
         </tr>
         <tr tuiTr>
             <td tuiTd>
-                {{t('sensor.notification-light-schedule')}}:
+                {{t('sensor.notification-light-schedule')}}
             </td>
             <td tuiTd>
                 <input tuiSwitch type="checkbox" [(ngModel)]="sensor.sensorSetting.isScheduled" [showIcons]="true"
                     size="m" />
             </td>
             <td tuiTd>
-                {{t('sensor.firmware-version')}}:
+                {{t('sensor.firmware-version')}}
             </td>
             <td tuiTd>
                 {{sensor.version}}
@@ -72,7 +72,7 @@
         <tr tuiTr class="table-row-anim">
             <td tuiTd>
                 <tui-expand [expanded]="sensor.sensorSetting.isScheduled">
-                    {{t('sensor.notification-light-schedule-disable-start')}}:
+                    {{t('sensor.notification-light-schedule-disable-start')}}
                 </tui-expand>
             </td>
             <td tuiTd>
@@ -85,7 +85,7 @@
             </td>
             <td tuiTd>
                 <tui-expand [expanded]="sensor.sensorSetting.isScheduled">
-                    {{t('sensor.notification-light-schedule-disable-end')}}:
+                    {{t('sensor.notification-light-schedule-disable-end')}}
                 </tui-expand>
             </td>
             <td tuiTd>

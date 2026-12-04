@@ -1,6 +1,6 @@
 {
     "type-password": "Escribe tu contraseña",
     "confirm-password": "Confirma tu contraseña",
-    "strength": "Seguridad de la contraseña",
+    "strength": "Seguridad de la contraseña:",
     "too-short": "Escribe una contraseña de más de {{min}} caracteres"
 }

@@ -8,7 +8,7 @@
             </div>
             <div class="table-row-form">
                 <div class="cell-title">
-                    {{ t('admin-password') }}:
+                    {{ t('admin-password') }}
                 </div>
                 <div class="cell-field">
                     <button size="s" tuiButton>
@@ -18,7 +18,7 @@
             </div>
             <div class="table-row-form">
                 <div class="cell-title">
-                    {{ t('ssh-password') }}:
+                    {{ t('ssh-password') }}
                 </div>
                 <div class="cell-field">
                     <tui-textfield>
@@ -36,7 +36,7 @@
                 <div>{{ t('application-security') }}</div>
             </div>
             <div class="table-row-form">
-                <div class="cell-title">{{ t('application-protection') }}:</div>
+                <div class="cell-title">{{ t('application-protection') }}</div>
                 <div class="cell-field">
                     <tui-textfield tuiChevron tuiDropdownMobile [stringify]="t">
                         <input [placeholder]="t('select-protection')" tuiComboBox [(ngModel)]="selectedSecurity" />

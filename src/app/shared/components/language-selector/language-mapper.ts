@@ -4,6 +4,8 @@ export function mapLanguage(name: Language): string {
   const languageMap: Record<Language, string> | null = {
     [Language.english]: 'en',
     [Language.spanish]: 'es',
+    [Language.french]: 'fr',
+    [Language.chinese]: 'zh',
     [Language.default]: 'en',
   };
 

@@ -32,6 +32,8 @@ export class LanguageSelectorComponent {
   public readonly languages: LanguageInterface[] = [
     { name: 'english', countryIsoCode: 'GB', translocoCode: 'en' },
     { name: 'spanish', countryIsoCode: 'ES', translocoCode: 'es' },
+    { name: 'french', countryIsoCode: 'FR', translocoCode: 'fr' },
+    { name: 'chinese', countryIsoCode: 'CN', translocoCode: 'zh' },
   ];
 
   protected readonly value = linkedSignal(

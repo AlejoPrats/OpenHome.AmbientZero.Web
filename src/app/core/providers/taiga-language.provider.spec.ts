@@ -13,8 +13,8 @@ describe('provideTaigaLanguage', () => {
     TestBed.configureTestingModule({
       imports: [
         TranslocoTestingModule.forRoot({
-          langs: { en: {}, es: {} },
-          translocoConfig: { availableLangs: ['en', 'es'], defaultLang: 'en' },
+          langs: { en: {}, es: {}, fr: {}, zh: {} },
+          translocoConfig: { availableLangs: ['en', 'es', 'fr', 'zh'], defaultLang: 'en' },
         }),
       ],
       providers: [provideTaigaLanguage()],
@@ -27,10 +27,15 @@ describe('provideTaigaLanguage', () => {
     expect(taigaLanguage().name).toBe('english');
   });
 
-  it('should follow the language of the app', async () => {
-    transloco.setActiveLang('es');
+  it.each`
+    language | expected
+    ${'es'}  | ${'spanish'}
+    ${'fr'}  | ${'french'}
+    ${'zh'}  | ${'chinese'}
+  `('should show $expected when the app is in $language', async ({ language, expected }) => {
+    transloco.setActiveLang(language);
 
-    await vi.waitFor(() => expect(taigaLanguage().name).toBe('spanish'));
+    await vi.waitFor(() => expect(taigaLanguage().name).toBe(expected));
   });
 
   it('should go back to the default language with the app', async () => {

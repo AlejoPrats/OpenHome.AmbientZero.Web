@@ -9,9 +9,9 @@
             <tui-icon icon="@tui.file" />
         </div>
         <div style="display:grid">
-            <div style="grid-row: 1;grid-column: 1;gap: 12px;padding-right: 5px;">{{ t('fileUpload.filename') }}:</div>
+            <div style="grid-row: 1;grid-column: 1;gap: 12px;padding-right: 5px;">{{ t('fileUpload.filename') }}</div>
             <div style="grid-row: 1;grid-column: 2;gap: 12px;padding-right: 5px;"> {{ file()!.name }}</div>
-            <div>{{ t('fileUpload.size') }}:</div>
+            <div>{{ t('fileUpload.size') }}</div>
             <div> {{ formatSize(['B', 'KB', 'MB'], file()!.size) }}</div>
         </div>
         <button tuiButtonX (click)="remove()">

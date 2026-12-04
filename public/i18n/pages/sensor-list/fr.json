@@ -1,0 +1,23 @@
+{
+    "sensors": "Capteurs",
+    "sensors-display-options": "Options d'affichage des capteurs",
+    "show-raw-battery-readings": "Afficher les relevés bruts de batterie",
+    "show-hidden-sensors": "Afficher les capteurs masqués",
+    "sensor-name": "Nom du capteur",
+    "battery-remaining": "Batterie restante",
+    "last-reading": "Dernier relevé",
+    "temperature": "Température",
+    "signaling": "Identification",
+    "tendency": "Tendance",
+    "actions": "Actions",
+    "no-sensor-message": "Aucun capteur n'est enregistré sur le nœud",
+    "Descending": "En baisse",
+    "Rising": "En hausse",
+    "Stable": "Stable",
+    "force-merge": "Forcer la fusion",
+    "delete": "Supprimer",
+    "confirm-delete": "Voulez-vous vraiment supprimer ce capteur ?",
+    "yes": "Oui",
+    "no": "Non",
+    "merge-sensors": "Fusionner les capteurs"
+}
