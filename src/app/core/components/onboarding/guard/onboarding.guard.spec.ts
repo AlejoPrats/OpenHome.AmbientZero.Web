@@ -56,14 +56,14 @@ describe('onboardingGuard', () => {
       isRunning.mockReturnValue(true);
     });
 
-    it('should not check the onboarding status again', () => {
+    it('should not start the onboarding again', () => {
       activateGuard();
 
       expect(validateOnboarding).not.toHaveBeenCalled();
       expect(start).not.toHaveBeenCalled();
     });
 
-    it('should let the page open', () => {
+    it('should allow the navigation', () => {
       expect(activateGuard()).toBe(true);
     });
   });
