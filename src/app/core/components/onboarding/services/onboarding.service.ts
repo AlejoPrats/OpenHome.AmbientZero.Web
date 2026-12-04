@@ -7,7 +7,7 @@ import {
   Type,
 } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
-import { Subscription, take } from 'rxjs';
+import { filter, Subscription, switchMap, take, tap } from 'rxjs';
 import { OnboardingStep } from '../models/onboarding-step';
 import { Router } from '@angular/router';
 import { LocalStorageService } from 'app/core/services/local-storage.service';
@@ -137,19 +137,16 @@ export class OnboardingService {
         size: 's',
         data: confirmDialog,
       })
-      .subscribe({
-        next: (result) => {
-          if (result) {
-            this.onboardingSetupService.finishOnboardingTour().subscribe({
-              next: () => {
-                this.localStorageService.finishTourAndCleanStorage();
-              },
-            });
-          } else {
+      .pipe(
+        tap((confirmed) => {
+          if (!confirmed) {
             this.tourDriver.resume(this.localStorageService.getOnboardingStep());
           }
-        },
-      });
+        }),
+        filter(Boolean),
+        switchMap(() => this.onboardingSetupService.finishOnboardingTour()),
+      )
+      .subscribe(() => this.localStorageService.finishTourAndCleanStorage());
   }
 
   private mountComponent(component: Type<unknown>, host: HTMLElement) {
