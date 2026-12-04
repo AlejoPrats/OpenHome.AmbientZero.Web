@@ -22,6 +22,7 @@ import { TimedAutoRefreshModalComponent } from 'app/core/components/timed-auto-r
 import { LoadingService } from 'app/core/services/loading.service';
 import { ExportDownloadModalComponent } from 'app/core/components/export-download-modal/export-download-modal.component';
 import { ImportModalComponent } from 'app/core/components/import-modal/import-modal.component';
+import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-general-settings',
@@ -35,7 +36,9 @@ import { ImportModalComponent } from 'app/core/components/import-modal/import-mo
     TuiHintDirective,
     DatePipe,
     TuiIcon,
+    TranslocoModule,
   ],
+  providers: [provideTranslocoScope({ scope: 'pages/general-settings', alias: 'generalSettings' })],
   templateUrl: './general-settings.component.html',
   styleUrl: './general-settings.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -80,7 +83,11 @@ export class GeneralSettingsComponent {
   protected saveGeneralSettings() {
     this.advancedSettingsService.updateGeneralSettings(this.data()).subscribe({
       next: () => {
-        this.showNotification('General Settings Saved Successfully', 'positive', 'Notification');
+        this.showNotification(
+          translate('generalSettings.saved'),
+          'positive',
+          translate('generalSettings.notification'),
+        );
       },
     });
   }
@@ -118,7 +125,7 @@ export class GeneralSettingsComponent {
     if (this.isForceUpdateEnabled) {
       this.dialog
         .open<ModuleUpdateRequest>(new PolymorpheusComponent(ForceUpdateModalComponent), {
-          label: `Force Update ${moduleName}`,
+          label: translate('generalSettings.force-update-title', { module: moduleName }),
           closable: true,
           dismissible: true,
           size: 'm',
@@ -128,7 +135,11 @@ export class GeneralSettingsComponent {
           next: (result) => {
             this.versionService.updateModule(result).subscribe({
               next: () => {
-                this.showNotification('Module Updated Successfully', 'positive', 'Notification');
+                this.showNotification(
+                  translate('generalSettings.module-updated'),
+                  'positive',
+                  translate('generalSettings.notification'),
+                );
                 if (moduleName === 'API') {
                   this.dialog
                     .open(new PolymorpheusComponent(TimedAutoRefreshModalComponent), {
@@ -142,7 +153,11 @@ export class GeneralSettingsComponent {
                 }
               },
               error: () => {
-                this.showNotification('Module Failed to Update', 'negative', 'Error');
+                this.showNotification(
+                  translate('generalSettings.module-not-updated'),
+                  'negative',
+                  translate('generalSettings.error'),
+                );
               },
             });
           },
@@ -154,10 +169,18 @@ export class GeneralSettingsComponent {
         .updateModule(new ModuleUpdateRequest(moduleId, this.isForceUpdateEnabled, false))
         .subscribe({
           next: () => {
-            this.showNotification('Module Updated Successfully', 'positive', 'Notification');
+            this.showNotification(
+              translate('generalSettings.module-updated'),
+              'positive',
+              translate('generalSettings.notification'),
+            );
           },
           error: () => {
-            this.showNotification('Module Failed to Update', 'negative', 'Error');
+            this.showNotification(
+              translate('generalSettings.module-not-updated'),
+              'negative',
+              translate('generalSettings.error'),
+            );
           },
         });
     }
@@ -178,7 +201,7 @@ export class GeneralSettingsComponent {
   protected exportDatabse() {
     this.dialog
       .open<string>(new PolymorpheusComponent(ExportDownloadModalComponent), {
-        label: 'Export Database',
+        label: translate('generalSettings.export-database'),
         closable: true,
         dismissible: true,
         size: 'm',
@@ -189,7 +212,7 @@ export class GeneralSettingsComponent {
   protected importDatabase() {
     this.dialog
       .open<string>(new PolymorpheusComponent(ImportModalComponent), {
-        label: 'Import Database',
+        label: translate('generalSettings.import-database'),
         closable: true,
         dismissible: true,
         size: 'm',

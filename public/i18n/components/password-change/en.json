@@ -1,0 +1,6 @@
+{
+    "type-password": "Type your password",
+    "confirm-password": "Confirm your password",
+    "strength": "Password Strength",
+    "too-short": "Please type a password of more than {{min}} characters"
+}

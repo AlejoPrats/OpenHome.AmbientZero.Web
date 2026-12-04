@@ -4,12 +4,15 @@ import { PasswordChangeComponent } from 'app/shared/components/password-change/p
 import { PasswordChangeResult } from 'app/shared/components/password-change/password-change-result';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
 import { TuiNotificationService } from '@taiga-ui/core';
-import { translate } from '@jsverse/transloco';
+import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
 import { take } from 'rxjs';
 
 @Component({
   selector: 'app-onboarding-admin-password',
-  imports: [PasswordChangeComponent],
+  imports: [PasswordChangeComponent, TranslocoModule],
+  providers: [
+    provideTranslocoScope({ scope: 'onboarding/onboarding-language-selector', alias: 'language' }),
+  ],
   templateUrl: './onboarding-admin-password.component.html',
   styleUrl: './onboarding-admin-password.component.less',
 })

@@ -4,6 +4,7 @@ import { TuiDropdownMobile } from '@taiga-ui/addon-mobile';
 import { TuiButton, TuiDropdown, TuiIcon, TuiInput, TuiTextfieldComponent } from '@taiga-ui/core';
 import { TuiComboBox, TuiDataListWrapper, TuiCopyDirective, TuiPassword } from '@taiga-ui/kit';
 import { SecuritySettingsResponse } from 'app/shared/interfaces/security-settings-response';
+import { provideTranslocoScope, TranslocoModule } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-security-settings',
@@ -20,13 +21,15 @@ import { SecuritySettingsResponse } from 'app/shared/interfaces/security-setting
     TuiCopyDirective,
     TuiPassword,
     TuiIcon,
+    TranslocoModule,
   ],
+  providers: [provideTranslocoScope('pages/security-settings')],
   templateUrl: './security-settings.component.html',
   styleUrl: './security-settings.component.less',
 })
 export class SecuritySettingsComponent implements OnInit {
   protected data = input.required<SecuritySettingsResponse>();
-  protected ApSecurityList = ['Open', 'Settings', 'All'];
+  protected ApSecurityList = ['open', 'settings', 'all'];
   protected selectedSecurity = signal<string>('');
 
   ngOnInit() {

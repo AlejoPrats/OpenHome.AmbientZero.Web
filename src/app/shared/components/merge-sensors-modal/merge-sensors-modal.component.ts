@@ -15,13 +15,23 @@ import { SensorInformationResponse } from 'app/shared/interfaces/sensor-informat
 import { MergeSensors } from 'app/shared/models/merge-sensors';
 import { MergeSensorsRequest } from 'app/shared/models/merge-sensors-request';
 import { SensorService } from 'app/shared/services/sensor.service';
+import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-merge-sensors-modal',
-  imports: [FormsModule, TuiChevron, TuiDataListWrapper, TuiSelect, TuiButton, TuiCheckbox],
+  imports: [
+    FormsModule,
+    TuiChevron,
+    TuiDataListWrapper,
+    TuiSelect,
+    TuiButton,
+    TuiCheckbox,
+    TranslocoModule,
+  ],
   templateUrl: './merge-sensors-modal.component.html',
   styleUrl: './merge-sensors-modal.component.less',
   providers: [
+    provideTranslocoScope({ scope: 'components/merge-sensors-modal', alias: 'mergeSensors' }),
     tuiItemsHandlersProvider({
       stringify: signal((x: SensorInformationResponse) =>
         x.isMigrated
@@ -49,17 +59,21 @@ export class MergeSensorsModalComponent {
   }
 
   submit() {
+    const names = {
+      source: this.context.data.sensorName,
+      target: this.value?.deviceVirtualName ?? this.value?.deviceId,
+    };
     const data: TuiConfirmData = {
       content: `
-      <p>This process will make all the information from the sensor ${this.context.data.sensorName} be inside the sensor ${this.value?.deviceVirtualName} and the sensor ${this.context.data.sensorName} will disapear from the list</p>
-      <p>Are you sure you want to proceed?</p>`,
-      yes: 'Yes',
-      no: 'No',
+      <p>${translate('mergeSensors.confirm-description', names)}</p>
+      <p>${translate('mergeSensors.confirm-question')}</p>`,
+      yes: translate('mergeSensors.yes'),
+      no: translate('mergeSensors.no'),
     };
 
     this.dialog
       .open<boolean>(TUI_CONFIRM, {
-        label: `Merge ${this.context.data.sensorName} into ${this.value?.deviceVirtualName}?`,
+        label: translate('mergeSensors.confirm-title', names),
         size: 'm',
         data,
       })
@@ -71,8 +85,8 @@ export class MergeSensorsModalComponent {
               next: () => {
                 this.notificationService
                   .Message(
-                    `${this.context.data.sensorName} merged into ${this.value?.deviceVirtualName}`,
-                    'Success',
+                    translate('mergeSensors.merged', names),
+                    translate('mergeSensors.success'),
                   )
                   .SuccessType()
                   .BottomRight()
@@ -82,8 +96,8 @@ export class MergeSensorsModalComponent {
               error: () => {
                 this.notificationService
                   .Message(
-                    `${this.context.data.sensorName} did not merge into ${this.value?.deviceVirtualName}`,
-                    'Error',
+                    translate('mergeSensors.not-merged', names),
+                    translate('mergeSensors.error'),
                   )
                   .ErrorType()
                   .BottomRight()

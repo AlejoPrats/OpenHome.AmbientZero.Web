@@ -4,10 +4,12 @@ import { injectContext } from '@taiga-ui/polymorpheus';
 import { TuiButton, TuiDialogContext } from '@taiga-ui/core';
 import { LoadingService } from 'app/core/services/loading.service';
 import { BackupService } from 'app/shared/services/backup.service';
+import { provideTranslocoScope, TranslocoModule } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-import-modal',
-  imports: [FileUploadComponent, TuiButton],
+  imports: [FileUploadComponent, TuiButton, TranslocoModule],
+  providers: [provideTranslocoScope({ scope: 'components/import-modal', alias: 'importModal' })],
   templateUrl: './import-modal.component.html',
   styleUrl: './import-modal.component.less',
 })

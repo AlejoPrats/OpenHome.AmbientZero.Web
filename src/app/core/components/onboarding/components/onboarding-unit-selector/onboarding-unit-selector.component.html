@@ -1,17 +1,19 @@
-    <p>
-        Select your temperature unit preference
-    </p>
-    <div style="width: 100%;">
-        <app-unit-selector tuiTheme="light"
-            (valueChanged)="unitSelectorChanged($event)"></app-unit-selector>
-    </div>
-<footer class="onboarding-popover-footer">
-    <span class="onboarding-popover-navigation-buttons">
-        <button type="button" class="onboarding-popover-footer-button" (click)="previous()">
-            Back
-        </button>
-        <button type="button" [disabled]="buttonDisabled()" class="onboarding-popover-footer-button" (click)="next()">
-            Next
-        </button>
-    </span>
-</footer>
+<ng-container *transloco="let t">
+        <p>
+            {{ t('language.select-your-unit') }}
+        </p>
+        <div style="width: 100%;">
+            <app-unit-selector tuiTheme="light"
+                (valueChanged)="unitSelectorChanged($event)"></app-unit-selector>
+        </div>
+    <footer class="onboarding-popover-footer">
+        <span class="onboarding-popover-navigation-buttons">
+            <button type="button" class="onboarding-popover-footer-button" (click)="previous()">
+                {{ t('language.back') }}
+            </button>
+            <button type="button" [disabled]="buttonDisabled()" class="onboarding-popover-footer-button" (click)="next()">
+                {{ t('language.next') }}
+            </button>
+        </span>
+    </footer>
+</ng-container>

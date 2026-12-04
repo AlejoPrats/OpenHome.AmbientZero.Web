@@ -13,6 +13,7 @@ import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/
 import { httpInterceptors } from './core/interceptors/http-interceptors';
 import { provideTransloco } from '@jsverse/transloco';
 import { TranslocoHttpLoader } from './transloco-loader';
+import { provideTaigaLanguage } from './core/providers/taiga-language.provider';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -20,6 +21,7 @@ export const appConfig: ApplicationConfig = {
     provideZonelessChangeDetection(),
     provideRouter(routes),
     provideTaiga(),
+    provideTaigaLanguage(),
     provideHttpClient(withFetch(), withInterceptors(httpInterceptors)),
     provideEchartsCore({
       echarts: () => import('echarts'),

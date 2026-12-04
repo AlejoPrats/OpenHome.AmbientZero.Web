@@ -1,0 +1,13 @@
+{
+    "system-passwords": "System Passwords",
+    "admin-password": "Admin Password",
+    "change-admin-password": "Change Admin Password",
+    "ssh-password": "SSH Password",
+    "application-security": "Application Security",
+    "application-protection": "Application Protection",
+    "save": "Save",
+    "select-protection": "Select a protection level",
+    "open": "Open",
+    "settings": "Settings",
+    "all": "All"
+}

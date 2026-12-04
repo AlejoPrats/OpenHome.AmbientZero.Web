@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ImportUploadModalComponent } from './import-upload-modal.component';
 import { POLYMORPHEUS_CONTEXT } from '@taiga-ui/polymorpheus';
+import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
 
 describe('ImportUploadModalComponent', () => {
   let component: ImportUploadModalComponent;
@@ -9,7 +10,7 @@ describe('ImportUploadModalComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ImportUploadModalComponent],
+      imports: [ImportUploadModalComponent, getTranslationModuleMock()],
       providers: [
         {
           provide: POLYMORPHEUS_CONTEXT,

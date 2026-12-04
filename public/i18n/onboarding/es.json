@@ -84,5 +84,10 @@
     "help-nav": "Ayuda",
     "help-nav-desc": "Aquí encontrarás ayuda específica de las distintas secciones o incluso podrás repetir el recorrido de una sección concreta",
     "help": "Ayuda",
-    "help-desc": "Aquí encontrarás ayuda específica de las distintas secciones o incluso podrás repetir el recorrido de una sección concreta"
+    "help-desc": "Aquí encontrarás ayuda específica de las distintas secciones o incluso podrás repetir el recorrido de una sección concreta",
+    "skip-tour": "Omitir recorrido",
+    "skip-tour-title": "¿Omitir el recorrido?",
+    "skip-tour-description": "Puedes omitir el recorrido y volver a hacerlo en cualquier momento desde la sección de configuración básica",
+    "yes": "Sí",
+    "no": "No"
 }

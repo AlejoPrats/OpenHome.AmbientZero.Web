@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { NetworkScanModalComponent } from './network-scan-modal.component';
 import { POLYMORPHEUS_CONTEXT } from '@taiga-ui/polymorpheus';
+import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
 
 describe('NetworkScanModalComponent', () => {
   let component: NetworkScanModalComponent;
@@ -9,7 +10,7 @@ describe('NetworkScanModalComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NetworkScanModalComponent],
+      imports: [NetworkScanModalComponent, getTranslationModuleMock()],
       providers: [
         {
           provide: POLYMORPHEUS_CONTEXT,

@@ -21,7 +21,7 @@ import {
   TuiMultiSelect,
   TuiSelect,
 } from '@taiga-ui/kit';
-import { TranslocoModule } from '@jsverse/transloco';
+import { provideTranslocoScope, TranslocoModule } from '@jsverse/transloco';
 import { SystemService } from 'app/shared/services/system.service';
 import { TuiDropdownMobile } from '@taiga-ui/addon-mobile';
 
@@ -43,6 +43,9 @@ import { TuiDropdownMobile } from '@taiga-ui/addon-mobile';
     TuiInputNumber,
     TuiMultiSelect,
     TuiSelect,
+  ],
+  providers: [
+    provideTranslocoScope({ scope: 'components/time-zone-selector', alias: 'timeZoneSelector' }),
   ],
   templateUrl: './time-zone-selector.component.html',
   styleUrl: './time-zone-selector.component.less',

@@ -1,5 +1,6 @@
 import { Component, effect, inject, input, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
 import { TuiDropdownMobile, TuiResponsiveDialogService } from '@taiga-ui/addon-mobile';
 import {
   TuiButton,
@@ -34,13 +35,15 @@ import { NetworkScanModalComponent } from 'app/core/components/network-scan-moda
     TuiChevron,
     TuiIcon,
     TuiHintDirective,
+    TranslocoModule,
   ],
+  providers: [provideTranslocoScope('pages/network-settings')],
   templateUrl: './network-settings.component.html',
   styleUrl: './network-settings.component.less',
 })
 export class NetworkSettingsComponent implements OnInit {
   protected selectedSecurity = signal<string>('');
-  protected ApSecurityList = ['Open', 'Password Protected(WPA2-TKIP)'];
+  protected ApSecurityList = ['open', 'password-protected'];
   protected data = input.required<AccessPointSettingsResponse>();
   private advancedSettingsService = inject(AdvancedSettingsService);
   private readonly notificationService = inject(NotificationService);
@@ -75,7 +78,7 @@ export class NetworkSettingsComponent implements OnInit {
       next: (result) => {
         this.dialog
           .open<number>(new PolymorpheusComponent(NetworkScanModalComponent), {
-            label: `Wireless Noise`,
+            label: translate('pagesNetworkSettings.wireless-noise'),
             closable: true,
             dismissible: true,
             size: 'm',
@@ -89,7 +92,10 @@ export class NetworkSettingsComponent implements OnInit {
       },
       error: () => {
         this.notificationService
-          .Message('Failed To Scan Wi-fi Channels', 'Error')
+          .Message(
+            translate('pagesNetworkSettings.scan-failed'),
+            translate('pagesNetworkSettings.error'),
+          )
           .ErrorType()
           .BottomRight()
           .Show();
@@ -108,14 +114,20 @@ export class NetworkSettingsComponent implements OnInit {
     this.advancedSettingsService.updateNetowrkSettings(networkSettingsRequest).subscribe({
       next: () => {
         this.notificationService
-          .Message('Network Settings Saved Successfully', 'Success')
+          .Message(
+            translate('pagesNetworkSettings.saved'),
+            translate('pagesNetworkSettings.success'),
+          )
           .SuccessType()
           .BottomRight()
           .Show();
       },
       error: () => {
         this.notificationService
-          .Message('Failed To Save Network Settings', 'Error')
+          .Message(
+            translate('pagesNetworkSettings.not-saved'),
+            translate('pagesNetworkSettings.error'),
+          )
           .ErrorType()
           .BottomRight()
           .Show();

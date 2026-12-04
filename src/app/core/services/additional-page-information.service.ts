@@ -1,20 +1,25 @@
 import { Injectable, signal } from '@angular/core';
 
+export interface AdditionalPageInformation {
+  labelKey: string;
+  params: Record<string, string>;
+}
+
 @Injectable({
   providedIn: 'root',
 })
 export class AdditionalPageInformationService {
-  private additionalInformation = signal<string>('');
+  private additionalInformation = signal<AdditionalPageInformation | null>(null);
 
-  getAdditionalInformation(): string {
+  getAdditionalInformation(): AdditionalPageInformation | null {
     return this.additionalInformation();
   }
 
   clearAdditionalInformation() {
-    this.additionalInformation.set('');
+    this.additionalInformation.set(null);
   }
 
-  setAdditionalInformation(additionalInformation: string) {
-    this.additionalInformation.set(additionalInformation);
+  setAdditionalInformation(labelKey: string, params: Record<string, string> = {}) {
+    this.additionalInformation.set({ labelKey, params });
   }
 }

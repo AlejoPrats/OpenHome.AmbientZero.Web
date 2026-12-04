@@ -34,7 +34,9 @@ describe('HelpComponent', () => {
   });
 
   it('should show Help as the current page in the breadcrumb', () => {
-    expect(TestBed.inject(BreadcrumbService).getBreadcrumbs()).toEqual(['Help']);
+    expect(TestBed.inject(BreadcrumbService).getBreadcrumbs()).toEqual([
+      { label: 'siteLayout.help', isTranslated: true },
+    ]);
   });
 
   it('should show the about page until a topic is chosen', () => {

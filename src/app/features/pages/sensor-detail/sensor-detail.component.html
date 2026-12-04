@@ -36,7 +36,7 @@
                 {{t('sensor.temperature-tendency')}}:
             </td>
             <td tuiTd>
-                {{ sensor.temperatureTendency }}
+                {{ sensor.temperatureTendency ? t(`sensor.${sensor.temperatureTendency}`) : '' }}
             </td>
         </tr>
         <tr tuiTr>
@@ -78,7 +78,7 @@
             <td tuiTd>
                 <tui-expand [expanded]="sensor.sensorSetting.isScheduled">
                     <tui-textfield>
-                        <input placeholder="Click me to open dropdown" tuiInputTime [(ngModel)]="disableStartTime" />
+                        <input [placeholder]="t('sensor.choose-time')" tuiInputTime [(ngModel)]="disableStartTime" />
                         <tui-data-list-wrapper *tuiDropdown [items]="items | tuiFilterByInput: filter" />
                     </tui-textfield>
                 </tui-expand>
@@ -91,7 +91,7 @@
             <td tuiTd>
                 <tui-expand [expanded]="sensor.sensorSetting.isScheduled">
                     <tui-textfield>
-                        <input placeholder="Click me to open dropdown" tuiInputTime [(ngModel)]="disableEndTime" />
+                        <input [placeholder]="t('sensor.choose-time')" tuiInputTime [(ngModel)]="disableEndTime" />
                         <tui-data-list-wrapper *tuiDropdown [items]="items | tuiFilterByInput: filter" />
                     </tui-textfield>
                 </tui-expand>

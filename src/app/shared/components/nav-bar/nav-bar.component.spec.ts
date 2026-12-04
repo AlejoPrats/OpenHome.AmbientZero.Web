@@ -26,8 +26,7 @@ describe('NavBarComponent', () => {
   const tabElements = () =>
     Array.from<HTMLButtonElement>(fixture.nativeElement.querySelectorAll('[role="tab"]'));
 
-  const tabNamed = (name: string) =>
-    tabElements().find((tab) => tab.textContent?.trim() === `en.${name}`)!;
+  const tabNamed = (name: string) => tabElements().find((tab) => tab.textContent?.trim() === name)!;
 
   const pressKey = async (tab: HTMLButtonElement, key: string) => {
     tab.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
@@ -57,9 +56,9 @@ describe('NavBarComponent', () => {
   it('should expose the tabs inside a tablist', () => {
     expect(fixture.nativeElement.querySelector('[role="tablist"]')).not.toBeNull();
     expect(tabElements().map((tab) => tab.textContent?.trim())).toEqual([
-      'en.General',
-      'en.Network',
-      'en.Users',
+      'General',
+      'Network',
+      'Users',
     ]);
   });
 

@@ -6,6 +6,7 @@ import { provideTaiga, TuiNotificationService } from '@taiga-ui/core';
 import { AuthService } from 'app/shared/services/auth.service';
 import { LoginModalComponent } from './login-modal.component';
 import { provideZonelessChangeDetection } from '@angular/core';
+import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
 
 describe('LoginModalComponent', () => {
   let component: LoginModalComponent;
@@ -13,7 +14,7 @@ describe('LoginModalComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LoginModalComponent],
+      imports: [LoginModalComponent, getTranslationModuleMock()],
       providers: [
         provideZonelessChangeDetection(),
         provideTaiga(),

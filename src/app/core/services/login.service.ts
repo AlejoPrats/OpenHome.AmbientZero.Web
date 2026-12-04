@@ -1,5 +1,7 @@
 import { inject, Injectable } from '@angular/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { TuiDialogService } from '@taiga-ui/core';
+import { switchMap, take } from 'rxjs';
 import { LoginModalComponent } from '../components/login-modal/login-modal.component';
 import { PolymorpheusComponent } from '@taiga-ui/polymorpheus';
 
@@ -9,6 +11,7 @@ import { PolymorpheusComponent } from '@taiga-ui/polymorpheus';
 export class LoginService {
   private modalPromise?: Promise<boolean>;
   private dialog = inject(TuiDialogService);
+  private transloco = inject(TranslocoService);
 
   openLoginModal(): Promise<boolean> {
     if (this.modalPromise) {
@@ -16,13 +19,19 @@ export class LoginService {
     }
 
     this.modalPromise = new Promise<boolean>((resolve) => {
-      this.dialog
-        .open<boolean>(new PolymorpheusComponent(LoginModalComponent), {
-          label: 'Please Enter Your Credentials',
-          closable: false,
-          dismissible: false,
-          size: 'm',
-        })
+      this.transloco
+        .selectTranslate<string>('login-title')
+        .pipe(
+          take(1),
+          switchMap((label) =>
+            this.dialog.open<boolean>(new PolymorpheusComponent(LoginModalComponent), {
+              label,
+              closable: false,
+              dismissible: false,
+              size: 'm',
+            }),
+          ),
+        )
         .subscribe({
           next: (result) => resolve(result === true),
           error: () => resolve(false),

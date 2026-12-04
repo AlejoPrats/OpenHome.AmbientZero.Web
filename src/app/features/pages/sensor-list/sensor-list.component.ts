@@ -26,7 +26,7 @@ import { BreadcrumbService } from '../../../core/services/breadcrumb.service';
 import { AdditionalPageInformationService } from '../../../core/services/additional-page-information.service';
 import { TuiButton, TuiDataList, TuiDropdown } from '@taiga-ui/core';
 import { LocalStorageService } from 'app/core/services/local-storage.service';
-import { provideTranslocoScope, TranslocoModule } from '@jsverse/transloco';
+import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
 import { PolymorpheusComponent } from '@taiga-ui/polymorpheus';
 import { MergeSensorsModalComponent } from 'app/shared/components/merge-sensors-modal/merge-sensors-modal.component';
 import { MergeSensors } from 'app/shared/models/merge-sensors';
@@ -75,11 +75,9 @@ export class SensorListComponent implements OnInit {
 
   ngOnInit() {
     this.breadcrumbService.clearBreadcrumbs();
-    this.breadcrumbService.addBreadcrumb('Sensors');
+    this.breadcrumbService.addBreadcrumb('siteLayout.sensors');
     this.hiddenSensorsArray = this.localStorageService.getHiddenSensors();
-    this.additionalPageInformationService.setAdditionalInformation(
-      `Last Updated: ${this.getTimeAsString()}`,
-    );
+    this.showLastUpdated();
     this.sensorList.set(this.resolvedSensors());
 
     this.refreshRequests
@@ -89,9 +87,7 @@ export class SensorListComponent implements OnInit {
       )
       .subscribe((result) => {
         this.lastRefreshAt = Date.now();
-        this.additionalPageInformationService.setAdditionalInformation(
-          `Last Updated: ${this.getTimeAsString()}`,
-        );
+        this.showLastUpdated();
         this.sensorList.set(result);
       });
 
@@ -122,14 +118,14 @@ export class SensorListComponent implements OnInit {
 
   openDeleteDialog(id: number): void {
     const data: TuiConfirmData = {
-      content: 'Are you sure you want to delete this sensor?',
-      yes: 'Yes',
-      no: 'No',
+      content: translate('sensor-list.confirm-delete'),
+      yes: translate('sensor-list.yes'),
+      no: translate('sensor-list.no'),
     };
 
     this.dialog
       .open<boolean>(TUI_CONFIRM, {
-        label: 'Delete',
+        label: translate('sensor-list.delete'),
         size: 's',
         data,
       })
@@ -140,7 +136,7 @@ export class SensorListComponent implements OnInit {
   openMergeDialog(deviceId: string, deviceVirtualName: string) {
     this.dialog
       .open<string>(new PolymorpheusComponent(MergeSensorsModalComponent), {
-        label: 'Merge Sensors',
+        label: translate('sensor-list.merge-sensors'),
         closable: true,
         dismissible: true,
         size: 'm',
@@ -157,6 +153,12 @@ export class SensorListComponent implements OnInit {
   deleteDevice(id: number) {
     this.sensorService.deleteSensor(id).subscribe(() => {
       this.sensorList.update((sensors) => sensors?.filter((sensor) => sensor.id !== id) ?? null);
+    });
+  }
+
+  private showLastUpdated() {
+    this.additionalPageInformationService.setAdditionalInformation('siteLayout.last-updated', {
+      time: this.getTimeAsString(),
     });
   }
 

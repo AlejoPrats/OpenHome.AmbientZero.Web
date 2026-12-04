@@ -14,5 +14,10 @@
     "Descending": "Descending",
     "Rising": "Rising",
     "Stable": "Stable",
-    "force-merge": "Force Merge"
+    "force-merge": "Force Merge",
+    "delete": "Delete",
+    "confirm-delete": "Are you sure you want to delete this sensor?",
+    "yes": "Yes",
+    "no": "No",
+    "merge-sensors": "Merge Sensors"
 }

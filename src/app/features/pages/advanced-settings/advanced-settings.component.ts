@@ -45,8 +45,8 @@ export class AdvancedSettingsComponent implements OnInit {
 
   ngOnInit() {
     this.breadcrumbService.clearBreadcrumbs();
-    this.breadcrumbService.addBreadcrumb('Advanced Settings');
-    this.breadcrumbService.addBreadcrumb('General');
+    this.breadcrumbService.addBreadcrumb('siteLayout.advanced-settings');
+    this.breadcrumbService.addBreadcrumb('siteLayout.general');
     this.additionalPageInformationService.clearAdditionalInformation();
   }
 
@@ -78,7 +78,7 @@ export class AdvancedSettingsComponent implements OnInit {
       label: 'navBar.users',
       icon: '@tui.user',
       enabled: false,
-      hint: 'Coming Soon',
+      hint: 'navBar.coming-soon',
     },
     {
       id: 4,
@@ -86,7 +86,7 @@ export class AdvancedSettingsComponent implements OnInit {
       label: 'navBar.dashboard',
       icon: '@tui.layout-dashboard',
       enabled: false,
-      hint: 'Coming Soon',
+      hint: 'navBar.coming-soon',
     },
     {
       id: 5,
@@ -130,25 +130,25 @@ export class AdvancedSettingsComponent implements OnInit {
     let newBreadcrumb;
     switch (this.index()) {
       case 0:
-        newBreadcrumb = 'General';
+        newBreadcrumb = 'siteLayout.general';
         break;
       case 1:
-        newBreadcrumb = 'Access Point Settings';
+        newBreadcrumb = 'siteLayout.access-point-settings';
         break;
       case 2:
-        newBreadcrumb = 'Application Security';
+        newBreadcrumb = 'siteLayout.application-security';
         break;
       case 3:
-        newBreadcrumb = 'Users Management';
+        newBreadcrumb = 'siteLayout.users-management';
         break;
       case 4:
-        newBreadcrumb = 'Dashboard Settings';
+        newBreadcrumb = 'siteLayout.dashboard-settings';
         break;
       case 5:
-        newBreadcrumb = 'System Information';
+        newBreadcrumb = 'siteLayout.system-information';
         break;
       default:
-        newBreadcrumb = 'Not Indexed';
+        newBreadcrumb = 'siteLayout.general';
     }
     this.breadcrumbService.addBreadcrumb(newBreadcrumb);
   }

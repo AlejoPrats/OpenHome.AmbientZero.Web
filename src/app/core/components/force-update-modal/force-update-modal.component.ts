@@ -7,10 +7,21 @@ import { TuiButton, TuiDialogContext } from '@taiga-ui/core';
 import { injectContext } from '@taiga-ui/polymorpheus';
 import { ModuleUpdateRequest } from 'app/shared/models/module-update-request';
 import { FileUploadComponent } from '../file-upload/file-upload.component';
+import { provideTranslocoScope, TranslocoModule } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-force-update-modal',
-  imports: [NavBarComponent, FormsModule, TuiFiles, TuiButton, FileUploadComponent],
+  imports: [
+    NavBarComponent,
+    FormsModule,
+    TuiFiles,
+    TuiButton,
+    FileUploadComponent,
+    TranslocoModule,
+  ],
+  providers: [
+    provideTranslocoScope({ scope: 'components/force-update-modal', alias: 'forceUpdate' }),
+  ],
   templateUrl: './force-update-modal.component.html',
   styleUrl: './force-update-modal.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -33,7 +44,7 @@ export class ForceUpdateModalComponent {
     {
       id: 1,
       selectorId: 'advanced-settings-network-tab',
-      label: 'nav-bar.update-from-file',
+      label: 'navBar.update-from-file',
       icon: '@tui.upload',
       enabled: true,
     },

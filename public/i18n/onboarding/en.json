@@ -84,5 +84,10 @@
     "help-nav": "Help",
     "help-nav-desc": "Here you can find specific help of the different sections or even trigger the tour for a specific section if you want to repeat it",
     "help": "Help",
-    "help-desc": "Here you can find specific help of the different sections or even trigger the tour for a specific section if you want to repeat it"
+    "help-desc": "Here you can find specific help of the different sections or even trigger the tour for a specific section if you want to repeat it",
+    "skip-tour": "Skip Tour",
+    "skip-tour-title": "Skip Tour?",
+    "skip-tour-description": "You can skip the tour and re-take it at any time from the basic settings section",
+    "yes": "Yes",
+    "no": "No"
 }

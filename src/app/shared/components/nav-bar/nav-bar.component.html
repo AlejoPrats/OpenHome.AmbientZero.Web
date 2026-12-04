@@ -4,7 +4,7 @@
     [activeItemIndex]="index()" (activeItemIndexChange)="setActive($event)">
     @for(tab of tabsCollection; track tab.id; let i = $index)
     {
-    <span class="tab-slot" role="presentation" [tuiHint]="tab.enabled ? null : tab.hint" tuiHintDirection="bottom">
+    <span class="tab-slot" role="presentation" [tuiHint]="tab.enabled || !tab.hint ? null : t(tab.hint)" tuiHintDirection="bottom">
         <button tuiTab role="tab" [id]="tab.selectorId" class="tab-item" [class.active]="index() === i"
             [disabled]="!tab.enabled" [attr.aria-selected]="index() === i">
             <tui-icon [icon]="tab.icon" />

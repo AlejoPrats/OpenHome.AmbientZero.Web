@@ -4,6 +4,7 @@ import { Subject } from 'rxjs';
 import { TimeZone } from 'app/shared/interfaces/time-zone';
 import { SystemService } from 'app/shared/services/system.service';
 import { TimeZoneSelectorComponent } from './time-zone-selector.component';
+import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
 
 describe('TimeZoneSelectorComponent', () => {
   let component: TimeZoneSelectorComponent;
@@ -31,7 +32,7 @@ describe('TimeZoneSelectorComponent', () => {
     timeZonesResponse = new Subject<TimeZone[]>();
 
     await TestBed.configureTestingModule({
-      imports: [TimeZoneSelectorComponent],
+      imports: [TimeZoneSelectorComponent, getTranslationModuleMock()],
       providers: [
         { provide: SystemService, useValue: { getTimeZones: vi.fn(() => timeZonesResponse) } },
       ],

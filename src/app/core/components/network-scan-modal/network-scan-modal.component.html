@@ -1,48 +1,50 @@
-<div class="table-scroll">
-    <div class="flex-table">
-        <div class="table-row header">
-            <div id="sensor-name" class="cell">
-                Channel
+<ng-container *transloco="let t">
+    <div class="table-scroll">
+        <div class="flex-table">
+            <div class="table-row header">
+                <div id="sensor-name" class="cell">
+                    {{ t('networkScanModal.channel') }}
+                </div>
+                <div class="cell">
+                    {{ t('networkScanModal.noise') }}
+                </div>
             </div>
-            <div class="cell">
-                Noise
+            @for (channel of wirelessScanResult.channels; track channel)
+            {
+            <div (click)="selectChannel(channel.channel)" class="table-row">
+                <div class="cell">
+                    @if(selectedChannel() === channel.channel)
+                    {
+                    ✔️
+                    }
+                    {{channel.channel}}
+                    @if(channel.channel === wirelessScanResult.recommendedChannel)
+                    {
+                    ⭐
+                    }
+                </div>
+                <div class="cell">
+                    {{channel.rawNoise}}
+                </div>
             </div>
+            }
         </div>
-        @for (channel of wirelessScanResult.channels; track channel)
-        {
-        <div (click)="selectChannel(channel.channel)" class="table-row">
-            <div class="cell">
-                @if(selectedChannel() === channel.channel)
-                {
-                ✔️
-                }
-                {{channel.channel}}
-                @if(channel.channel === wirelessScanResult.recommendedChannel)
-                {
-                ⭐
-                }
-            </div>
-            <div class="cell">
-                {{channel.rawNoise}}
-            </div>
-        </div>
-        }
     </div>
-</div>
 
-<footer>
-    <div class="footer-buttons">
-        <button size="s" appearance="secondary" tuiButton type="button"
-            (click)="submitSelectedChannel()"
-            [disabled]="selectedChannelButton()">
-            Set Selected Channel
-        </button>
-        <button size="s" appearance="secondary" tuiButton type="button" (click)="submitRecomendedChannel()"
-            [disabled]="recommendedChannelButton()">
-            Set Reccomended Channel
-        </button>
-        <button size="s" tuiButton (click)="close()">
-            Close
-        </button>
-    </div>
-</footer>
+    <footer>
+        <div class="footer-buttons">
+            <button size="s" appearance="secondary" tuiButton type="button"
+                (click)="submitSelectedChannel()"
+                [disabled]="selectedChannelButton()">
+                {{ t('networkScanModal.set-selected') }}
+            </button>
+            <button size="s" appearance="secondary" tuiButton type="button" (click)="submitRecomendedChannel()"
+                [disabled]="recommendedChannelButton()">
+                {{ t('networkScanModal.set-recommended') }}
+            </button>
+            <button size="s" tuiButton (click)="close()">
+                {{ t('networkScanModal.close') }}
+            </button>
+        </div>
+    </footer>
+</ng-container>

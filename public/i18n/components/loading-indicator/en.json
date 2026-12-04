@@ -1,3 +1,6 @@
 {
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "starting": "Starting",
+    "elapsed-time": "Elapsed Time",
+    "close": "Close"
 }

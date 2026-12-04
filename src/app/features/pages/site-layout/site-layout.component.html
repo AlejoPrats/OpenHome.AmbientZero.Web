@@ -50,16 +50,16 @@
   <main id="main-content" class="content" tuiNavigationMain tabindex="-1">
     <nav class="page-context" compact tuiSubheader [attr.aria-label]="t('siteLayout.breadcrumb')">
       <tui-breadcrumbs [itemsLimit]="10">
-        @for (item of breadcrumbs(); track item) {
+        @for (item of breadcrumbs(); track $index) {
         @if ($last) {
-        <strong *tuiItem aria-current="page">{{ item }}</strong>
+        <strong *tuiItem aria-current="page">{{ item.isTranslated ? t(item.label) : item.label }}</strong>
         } @else {
-        <button *tuiItem tuiLink type="button">{{ item }}</button>
+        <button *tuiItem tuiLink type="button">{{ item.isTranslated ? t(item.label) : item.label }}</button>
         }
         }
       </tui-breadcrumbs>
-      @if (additionalInformation()) {
-      <span class="page-info" aria-live="polite">{{ additionalInformation() }}</span>
+      @if (additionalInformation(); as information) {
+      <span class="page-info" aria-live="polite">{{ t(information.labelKey, information.params) }}</span>
       }
     </nav>
     <router-outlet />
@@ -74,7 +74,7 @@
   <div class="main-dropdown" [attr.tuiTheme]="theme.attr()">
     <div *transloco="let t" class="user-menu">
       <div class="user">
-        <div class="name">{{authService.getUsername()}}</div>
+        <div class="name">{{ authService.isLoggedIn() ? authService.getUsername() : t('siteLayout.not-logged-in') }}</div>
       </div>
 
       <div class="section">

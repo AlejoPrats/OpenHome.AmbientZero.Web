@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { OnboardingService } from '../../services/driver.service';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
-import { translate, TranslocoModule } from '@jsverse/transloco';
+import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
 import { take } from 'rxjs';
 import { TuiNotificationService } from '@taiga-ui/core';
 import { LocalStorageService } from 'app/core/services/local-storage.service';
@@ -9,6 +9,9 @@ import { LocalStorageService } from 'app/core/services/local-storage.service';
 @Component({
   selector: 'app-onboarding-setup-end',
   imports: [TranslocoModule],
+  providers: [
+    provideTranslocoScope({ scope: 'onboarding/onboarding-language-selector', alias: 'language' }),
+  ],
   templateUrl: './onboarding-setup-end.component.html',
   styleUrl: './onboarding-setup-end.component.less',
 })

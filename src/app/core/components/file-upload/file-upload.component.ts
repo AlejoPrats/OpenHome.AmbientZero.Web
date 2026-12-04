@@ -7,10 +7,12 @@ import { NotificationService } from 'app/core/services/notification-service.serv
 import { ModuleUpdateRequest } from 'app/shared/models/module-update-request';
 import { BackupService } from 'app/shared/services/backup.service';
 import { VersionService } from 'app/shared/services/version.service';
+import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-file-upload',
-  imports: [FormsModule, TuiIcon, TuiFiles],
+  imports: [FormsModule, TuiIcon, TuiFiles, TranslocoModule],
+  providers: [provideTranslocoScope({ scope: 'components/file-upload', alias: 'fileUpload' })],
   templateUrl: './file-upload.component.html',
   styleUrl: './file-upload.component.less',
   host: { '(submit.prevent)': '$event.preventDefault()' },
@@ -64,7 +66,7 @@ export class FileUploadComponent {
           if (this.referenceId()) {
             service = this.versionService.uploadFile(files.item(0)!, this.referenceId()!);
           } else {
-            this.errorMessage = 'you must set a referenceId to execute this function';
+            this.errorMessage = translate('fileUpload.reference-required');
             this.displayError = true;
           }
         } else if (this.uploadType() === 'Import') {
@@ -76,7 +78,7 @@ export class FileUploadComponent {
             this.file.set(files.item(0)!);
             this.displayError = false;
             this.notificationService
-              .Message('File Uploaded Sucessfuly', 'Success')
+              .Message(translate('fileUpload.upload-successful'), translate('fileUpload.success'))
               .SuccessType()
               .BottomRight()
               .Show();
@@ -84,14 +86,17 @@ export class FileUploadComponent {
           },
           error: () => {
             this.notificationService
-              .Message('Failed to upload the file', 'Error')
+              .Message(translate('fileUpload.upload-failed'), translate('fileUpload.error'))
               .ErrorType()
               .BottomRight()
               .Show();
           },
         });
       } else {
-        this.errorMessage = `⛔ The file must be a "<i>${this.joinWithOr(this.acceptedFiles(), 'or')}</i>" you tried to upload a "<i>${this.actualFileExtension}</i>" file`;
+        this.errorMessage = translate('fileUpload.wrong-type', {
+          accepted: this.joinWithOr(this.acceptedFiles(), translate('fileUpload.or')),
+          actual: this.actualFileExtension,
+        });
         this.displayError = true;
       }
     }

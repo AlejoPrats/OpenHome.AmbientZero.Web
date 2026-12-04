@@ -3,10 +3,14 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { interval } from 'rxjs';
 import { TimerService } from 'app/core/services/timer.service';
 import { DecimalPipe } from '@angular/common';
+import { provideTranslocoScope, TranslocoModule } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-timed-auto-refresh-modal',
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, TranslocoModule],
+  providers: [
+    provideTranslocoScope({ scope: 'components/timed-auto-refresh-modal', alias: 'autoRefresh' }),
+  ],
   templateUrl: './timed-auto-refresh-modal.component.html',
   styleUrl: './timed-auto-refresh-modal.component.less',
 })
