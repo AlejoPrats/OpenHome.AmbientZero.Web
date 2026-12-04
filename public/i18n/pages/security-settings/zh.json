@@ -1,0 +1,13 @@
+{
+    "system-passwords": "系统密码",
+    "admin-password": "管理员密码：",
+    "change-admin-password": "更改管理员密码",
+    "ssh-password": "SSH 密码：",
+    "application-security": "应用安全",
+    "application-protection": "应用保护：",
+    "save": "保存",
+    "select-protection": "选择保护级别",
+    "open": "开放",
+    "settings": "设置",
+    "all": "全部"
+}

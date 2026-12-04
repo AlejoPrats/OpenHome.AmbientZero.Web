@@ -1,6 +1,6 @@
 {
     "description": "This procedure will merge the sensor \"{{name}}\" into the selected one",
-    "force-merge": "Force Merge",
+    "force-merge": "Force Merge:",
     "select-a-sensor": "Select A Sensor",
     "cancel": "Cancel",
     "merge": "Merge",

@@ -1,0 +1,23 @@
+{
+    "sensors": "传感器",
+    "sensors-display-options": "传感器显示选项",
+    "show-raw-battery-readings": "显示电池原始读数",
+    "show-hidden-sensors": "显示隐藏的传感器",
+    "sensor-name": "传感器名称",
+    "battery-remaining": "剩余电量",
+    "last-reading": "最近读数",
+    "temperature": "温度",
+    "signaling": "标识状态",
+    "tendency": "趋势",
+    "actions": "操作",
+    "no-sensor-message": "节点中没有已注册的传感器",
+    "Descending": "下降",
+    "Rising": "上升",
+    "Stable": "稳定",
+    "force-merge": "强制合并",
+    "delete": "删除",
+    "confirm-delete": "确定要删除此传感器吗？",
+    "yes": "是",
+    "no": "否",
+    "merge-sensors": "合并传感器"
+}

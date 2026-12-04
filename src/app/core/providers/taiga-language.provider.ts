@@ -6,6 +6,8 @@ import { catchError, from, of, switchMap } from 'rxjs';
 
 const LANGUAGE_LOADERS: Record<string, () => Promise<TuiLanguage>> = {
   es: () => import('@taiga-ui/i18n/languages/spanish').then((m) => m.TUI_SPANISH_LANGUAGE),
+  fr: () => import('@taiga-ui/i18n/languages/french').then((m) => m.TUI_FRENCH_LANGUAGE),
+  zh: () => import('@taiga-ui/i18n/languages/chinese').then((m) => m.TUI_CHINESE_LANGUAGE),
 };
 
 export function provideTaigaLanguage(): FactoryProvider {

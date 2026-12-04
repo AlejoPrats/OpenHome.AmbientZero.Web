@@ -17,9 +17,10 @@
         {{ t('siteLayout.notifications') }}
         <tui-badge-notification />
       </button>
-      <div type="button" [tuiDropdown]="userMenu" [(tuiDropdownOpen)]="isUserMenuOpen">
+      <button class="user-menu-toggle" type="button" [attr.aria-label]="t('siteLayout.user-menu')" [tuiDropdown]="userMenu"
+        [(tuiDropdownOpen)]="isUserMenuOpen">
         <div [tuiAvatar]="authService.isLoggedIn() ? authService.getUsername().toUpperCase()[0] : '@tui.cog'"></div>
-      </div>
+      </button>
     </div>
   </header>
 

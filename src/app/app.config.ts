@@ -28,7 +28,7 @@ export const appConfig: ApplicationConfig = {
     }),
     provideTransloco({
       config: {
-        availableLangs: ['en', 'es'],
+        availableLangs: ['en', 'es', 'fr', 'zh'],
         defaultLang: 'en',
         fallbackLang: 'en',
         missingHandler: { useFallbackTranslation: true },

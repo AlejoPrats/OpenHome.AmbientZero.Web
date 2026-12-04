@@ -1,6 +1,6 @@
 <ng-container *transloco="let t">
     <p>{{ t('mergeSensors.description', { name: context.data.sensorName }) }}</p>
-    <span>{{ t('mergeSensors.force-merge') }}: </span><input type="checkbox" tuiCheckbox [(ngModel)]="isForceMerge"
+    <span>{{ t('mergeSensors.force-merge') }} </span><input type="checkbox" tuiCheckbox [(ngModel)]="isForceMerge"
         (ngModelChange)="getSensorsForList($event)" size="m" />
     <tui-textfield tuiChevron>
         <input [placeholder]="t('mergeSensors.select-a-sensor')" tuiSelect [(ngModel)]="value" />

@@ -1,10 +1,10 @@
 {
     "system-passwords": "Contraseñas del sistema",
-    "admin-password": "Contraseña de administrador",
+    "admin-password": "Contraseña de administrador:",
     "change-admin-password": "Cambiar contraseña de administrador",
-    "ssh-password": "Contraseña SSH",
+    "ssh-password": "Contraseña SSH:",
     "application-security": "Seguridad de la aplicación",
-    "application-protection": "Protección de la aplicación",
+    "application-protection": "Protección de la aplicación:",
     "save": "Guardar",
     "select-protection": "Elige un nivel de protección",
     "open": "Abierta",

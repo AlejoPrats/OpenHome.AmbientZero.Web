@@ -1,0 +1,11 @@
+{
+    "username": "Nom d'utilisateur",
+    "password": "Mot de passe",
+    "try-again": "Réessayez dans {{seconds}} secondes",
+    "cancel": "Annuler",
+    "login": "Se connecter",
+    "login-successful": "Connexion réussie",
+    "access-granted": "Accès autorisé",
+    "wrong-credentials": "Nom d'utilisateur ou mot de passe incorrect",
+    "login-failed": "Échec de la connexion"
+}
