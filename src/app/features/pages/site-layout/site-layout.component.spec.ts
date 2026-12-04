@@ -73,6 +73,13 @@ describe('SiteLayout', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should give the user menu button an accessible name', () => {
+    const userMenuToggle = element.querySelector<HTMLButtonElement>('.user-menu-toggle')!;
+
+    expect(userMenuToggle.tagName).toBe('BUTTON');
+    expect(userMenuToggle.getAttribute('aria-label')).toBe('siteLayout.user-menu');
+  });
+
   it('should keep every navigation item reachable by the onboarding tour', () => {
     const ids = Array.from(element.querySelectorAll('[tuiAsideItem][id]'), (item) => item.id);
 
