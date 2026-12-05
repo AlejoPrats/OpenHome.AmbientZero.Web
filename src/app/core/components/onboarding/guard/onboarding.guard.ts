@@ -1,5 +1,7 @@
 import { CanActivateFn } from '@angular/router';
 import { inject } from '@angular/core';
+import { map, tap } from 'rxjs';
+import { OnboardingValidationResult } from 'app/shared/interfaces/onboarding-validation-result';
 import { OnboardingService } from '../services/onboarding.service';
 import { LocalStorageService } from 'app/core/services/local-storage.service';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
@@ -15,37 +17,26 @@ export const onboardingGuard: CanActivateFn = () => {
 
   const onboarding = inject(OnboardingService);
   const onboardingSetupService = inject(OnboardingSetupService);
-  const handleOnboard = () => {
+  const handleOnboard = ({
+    isSetupPending,
+    isApplicationTourPending,
+  }: OnboardingValidationResult) => {
     if (isSetupPending) {
       onboarding.addStepCollection(ONBOARDING_SETUP_STEPS);
     }
 
-    if (isTourPending && (!onboarding.hasSteps() || isSetupPending)) {
+    if (isApplicationTourPending && (!onboarding.hasSteps() || isSetupPending)) {
       onboarding.addStepCollection(ONBOARDING_COMPLETE_TOUR_STEPS);
     }
 
-    if (isSetupPending || isTourPending) {
+    if (isSetupPending || isApplicationTourPending) {
       onboarding.start();
       localStorageService.setOnboardingRunning(true);
     }
   };
 
-  let isSetupPending = localStorageService.getOnboaringSetupStatus();
-  let isTourPending = localStorageService.getOnboaringTourStatus();
-
-  if (isSetupPending === null || isTourPending === null) {
-    onboardingSetupService.validateOnboarding().subscribe({
-      next: (result) => {
-        localStorageService.setOnboardingSetupStatus(result.isSetupPending);
-        localStorageService.setOnboardingTourStatus(result.isApplicationTourPending);
-        isSetupPending = result.isSetupPending;
-        isTourPending = result.isApplicationTourPending;
-        handleOnboard();
-      },
-    });
-  } else {
-    handleOnboard();
-  }
-
-  return true;
+  return onboardingSetupService.loadOnboardingStatus().pipe(
+    tap(handleOnboard),
+    map(() => true),
+  );
 };
