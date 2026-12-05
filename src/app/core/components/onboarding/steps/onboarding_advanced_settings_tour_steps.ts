@@ -3,6 +3,7 @@ import { OnboardingStep } from '../models/onboarding-step';
 
 export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   {
+    element: '#nav-advanced-settings',
     title: 'advanced-settings-nav',
     navigateTo: '/advancedSettings',
     data: APPLICATION_ADVANCED_SETTINGS_FIXTURE,

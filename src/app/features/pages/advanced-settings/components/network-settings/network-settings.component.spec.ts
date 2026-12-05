@@ -34,4 +34,10 @@ describe('NetworkSettingsComponent', () => {
       ).value,
     ).toBe('pagesNetworkSettings.password-protected');
   });
+
+  it('should mark the access point section for the onboarding tour', () => {
+    expect(
+      fixture.nativeElement.querySelector('#advanced-settings-ap-section')?.textContent,
+    ).toContain('pagesNetworkSettings.title');
+  });
 });
