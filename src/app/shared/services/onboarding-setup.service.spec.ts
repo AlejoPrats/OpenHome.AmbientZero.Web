@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { firstValueFrom } from 'rxjs';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { LocalStorageService } from 'app/core/services/local-storage.service';
@@ -17,7 +18,6 @@ describe('OnboardingSetupService', () => {
     setOnboardingTourStatus: ReturnType<typeof vi.fn>;
     setOnboardingStep: ReturnType<typeof vi.fn>;
   };
-  let statuses: OnboardingValidationResult[];
 
   beforeEach(() => {
     storage = {
@@ -27,7 +27,6 @@ describe('OnboardingSetupService', () => {
       setOnboardingTourStatus: vi.fn(),
       setOnboardingStep: vi.fn(),
     };
-    statuses = [];
 
     TestBed.configureTestingModule({
       providers: [
@@ -48,33 +47,39 @@ describe('OnboardingSetupService', () => {
     expect(service).toBeTruthy();
   });
 
-  it('should store the status the server returns', () => {
-    service.loadOnboardingStatus().subscribe();
+  it('should store the status the server returns', async () => {
+    const status = firstValueFrom(service.loadOnboardingStatus());
 
     http.expectOne(validateUrl).flush({ isSetupPending: false, isApplicationTourPending: true });
+    await status;
 
     expect(storage.setOnboardingSetupStatus).toHaveBeenCalledWith(false);
     expect(storage.setOnboardingTourStatus).toHaveBeenCalledWith(true);
   });
 
-  it('should ask the server only once per session', () => {
-    service.loadOnboardingStatus().subscribe();
+  it('should ask the server only once per session', async () => {
+    const firstStatus = firstValueFrom(service.loadOnboardingStatus());
     http.expectOne(validateUrl).flush({ isSetupPending: false, isApplicationTourPending: false });
+    await firstStatus;
 
-    service.loadOnboardingStatus().subscribe();
+    await firstValueFrom(service.loadOnboardingStatus());
 
     http.expectNone(validateUrl);
   });
 
-  it('should return the stored status after the server answered', () => {
-    service.loadOnboardingStatus().subscribe();
+  it('should return the stored status after the server answered', async () => {
+    const firstStatus = firstValueFrom(service.loadOnboardingStatus());
     http.expectOne(validateUrl).flush({ isSetupPending: true, isApplicationTourPending: true });
+    await firstStatus;
     storage.getOnboaringSetupStatus.mockReturnValue(false);
     storage.getOnboaringTourStatus.mockReturnValue(false);
 
-    service.loadOnboardingStatus().subscribe((status) => statuses.push(status));
+    const status = await firstValueFrom(service.loadOnboardingStatus());
 
-    expect(statuses).toEqual([{ isSetupPending: false, isApplicationTourPending: false }]);
+    expect(status).toEqual<OnboardingValidationResult>({
+      isSetupPending: false,
+      isApplicationTourPending: false,
+    });
   });
 
   it.each`
@@ -84,22 +89,26 @@ describe('OnboardingSetupService', () => {
     ${false} | ${false} | ${0}
   `(
     'should restart the saved step $resets time(s) when the cached setup status is $cached and the server says $server',
-    ({ cached, server, resets }) => {
+    async ({ cached, server, resets }) => {
       storage.getOnboaringSetupStatus.mockReturnValue(cached);
 
-      service.loadOnboardingStatus().subscribe();
+      const status = firstValueFrom(service.loadOnboardingStatus());
       http.expectOne(validateUrl).flush({ isSetupPending: server, isApplicationTourPending: true });
+      await status;
 
       expect(storage.setOnboardingStep).toHaveBeenCalledTimes(resets);
     },
   );
 
-  it('should fall back to the stored status when the server fails', () => {
+  it('should fall back to the stored status when the server fails', async () => {
     storage.getOnboaringSetupStatus.mockReturnValue(null);
 
-    service.loadOnboardingStatus().subscribe((status) => statuses.push(status));
+    const status = firstValueFrom(service.loadOnboardingStatus());
     http.expectOne(validateUrl).flush(null, { status: 500, statusText: 'Server Error' });
 
-    expect(statuses).toEqual([{ isSetupPending: false, isApplicationTourPending: true }]);
+    expect(await status).toEqual<OnboardingValidationResult>({
+      isSetupPending: false,
+      isApplicationTourPending: true,
+    });
   });
 });

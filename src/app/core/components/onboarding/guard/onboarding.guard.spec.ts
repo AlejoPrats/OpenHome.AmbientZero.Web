@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRouteSnapshot, CanActivateFn, RouterStateSnapshot } from '@angular/router';
-import { Observable, Subject } from 'rxjs';
+import { firstValueFrom, Observable, Subject } from 'rxjs';
 import { LocalStorageService } from 'app/core/services/local-storage.service';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
 import { OnboardingValidationResult } from 'app/shared/interfaces/onboarding-validation-result';
@@ -13,17 +13,15 @@ describe('onboardingGuard', () => {
     TestBed.runInInjectionContext(() => onboardingGuard(...guardParameters));
   let status: Subject<OnboardingValidationResult>;
   let start: ReturnType<typeof vi.fn>;
-  let results: unknown[];
 
   const runGuard = () =>
-    (
-      executeGuard({} as ActivatedRouteSnapshot, {} as RouterStateSnapshot) as Observable<boolean>
-    ).subscribe((result) => results.push(result));
+    firstValueFrom(
+      executeGuard({} as ActivatedRouteSnapshot, {} as RouterStateSnapshot) as Observable<boolean>,
+    );
 
   beforeEach(() => {
     status = new Subject();
     start = vi.fn();
-    results = [];
 
     TestBed.configureTestingModule({
       providers: [
@@ -47,18 +45,21 @@ describe('onboardingGuard', () => {
     expect(executeGuard).toBeTruthy();
   });
 
-  it('should wait for the onboarding status before allowing the navigation', () => {
-    runGuard();
+  it('should wait for the onboarding status before allowing the navigation', async () => {
+    const settled = vi.fn();
 
-    expect(results).toEqual([]);
+    runGuard().then(settled);
+    await Promise.resolve();
+
+    expect(settled).not.toHaveBeenCalled();
   });
 
-  it('should allow the navigation once the onboarding status arrives', () => {
-    runGuard();
+  it('should allow the navigation once the onboarding status arrives', async () => {
+    const result = runGuard();
 
     status.next({ isSetupPending: false, isApplicationTourPending: false });
 
-    expect(results).toEqual([true]);
+    expect(await result).toBe(true);
   });
 
   it.each`
@@ -68,10 +69,11 @@ describe('onboardingGuard', () => {
     ${false}       | ${false}                 | ${0}
   `(
     'should start the onboarding $starts time(s) when setup pending is $isSetupPending and tour pending is $isApplicationTourPending',
-    ({ isSetupPending, isApplicationTourPending, starts }) => {
-      runGuard();
+    async ({ isSetupPending, isApplicationTourPending, starts }) => {
+      const result = runGuard();
 
       status.next({ isSetupPending, isApplicationTourPending });
+      await result;
 
       expect(start).toHaveBeenCalledTimes(starts);
     },
