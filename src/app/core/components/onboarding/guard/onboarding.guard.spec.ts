@@ -5,6 +5,8 @@ import { LocalStorageService } from 'app/core/services/local-storage.service';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
 import { OnboardingValidationResult } from 'app/shared/interfaces/onboarding-validation-result';
 import { OnboardingService } from '../services/onboarding.service';
+import { ONBOARDING_SETUP_STEPS } from '../steps/onboarding_setup_steps';
+import { ONBOARDING_COMPLETE_TOUR_STEPS } from '../steps/onboarding_complete_tour_steps';
 
 import { onboardingGuard } from './onboarding.guard';
 
@@ -13,6 +15,7 @@ describe('onboardingGuard', () => {
     TestBed.runInInjectionContext(() => onboardingGuard(...guardParameters));
   let status: Subject<OnboardingValidationResult>;
   let start: ReturnType<typeof vi.fn>;
+  let addStepCollection: ReturnType<typeof vi.fn>;
 
   const runGuard = () =>
     firstValueFrom(
@@ -22,12 +25,13 @@ describe('onboardingGuard', () => {
   beforeEach(() => {
     status = new Subject();
     start = vi.fn();
+    addStepCollection = vi.fn();
 
     TestBed.configureTestingModule({
       providers: [
         {
           provide: OnboardingService,
-          useValue: { start, addStepCollection: vi.fn(), hasSteps: vi.fn(() => false) },
+          useValue: { start, addStepCollection, hasSteps: vi.fn(() => false) },
         },
         {
           provide: LocalStorageService,
@@ -60,6 +64,25 @@ describe('onboardingGuard', () => {
     status.next({ isSetupPending: false, isApplicationTourPending: false });
 
     expect(await result).toBe(true);
+  });
+
+  describe('when the device is new and the user has not taken the tour yet', () => {
+    beforeEach(async () => {
+      const result = runGuard();
+      status.next({ isSetupPending: true, isApplicationTourPending: true });
+      await result;
+    });
+
+    it('should show the setup steps followed by the full tour', () => {
+      expect(addStepCollection.mock.calls).toEqual([
+        [ONBOARDING_SETUP_STEPS],
+        [ONBOARDING_COMPLETE_TOUR_STEPS],
+      ]);
+    });
+
+    it('should start the onboarding once', () => {
+      expect(start).toHaveBeenCalledOnce();
+    });
   });
 
   describe('when the device still needs to be set up', () => {
