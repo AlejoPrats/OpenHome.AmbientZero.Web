@@ -3,17 +3,13 @@
             {{ t('language.select-your-unit') }}
         </p>
         <div style="width: 100%;">
-            <app-unit-selector tuiTheme="light"
+            <app-unit-selector
                 (valueChanged)="unitSelectorChanged($event)"></app-unit-selector>
         </div>
     <footer class="onboarding-popover-footer">
         <span class="onboarding-popover-navigation-buttons">
-            <button type="button" class="onboarding-popover-footer-button" (click)="previous()">
-                {{ t('language.back') }}
-            </button>
-            <button type="button" [disabled]="buttonDisabled()" class="onboarding-popover-footer-button" (click)="next()">
-                {{ t('language.next') }}
-            </button>
+            <button type="button" class="onboarding-popover-footer-button" [attr.aria-label]="t('language.back')" (click)="previous()">←</button>
+            <button type="button" [disabled]="buttonDisabled()" class="onboarding-popover-footer-button onboarding-popover-primary-button" [attr.aria-label]="t('language.next')" (click)="next()">→</button>
         </span>
     </footer>
 </ng-container>

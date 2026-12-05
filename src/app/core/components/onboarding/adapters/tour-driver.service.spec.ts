@@ -92,10 +92,25 @@ describe('TourDriverService', () => {
 
     it('should use the given labels', () => {
       expect(config()).toMatchObject({
-        nextBtnText: 'Next',
-        prevBtnText: 'Back',
+        nextBtnText: '→',
+        prevBtnText: '←',
         doneBtnText: 'Finish',
       });
+    });
+
+    it('should name the previous button with the given label', () => {
+      const previousButton = document.createElement('button');
+
+      config().steps![0].popover!.onPopoverRender!(
+        { previousButton, nextButton: document.createElement('button') } as PopoverDOM,
+        {
+          config: config(),
+          state: {},
+          driver: driver as Driver,
+        },
+      );
+
+      expect(previousButton.getAttribute('aria-label')).toBe('Back');
     });
 
     it('should place each step next to its element', () => {
@@ -108,12 +123,47 @@ describe('TourDriverService', () => {
       ]);
     });
 
-    it('should let each step render its popover', () => {
-      config().steps![0].popover!.onPopoverRender!({} as PopoverDOM, {
-        config: config(),
-        state: {},
-        driver: driver as Driver,
+    describe('with several steps', () => {
+      beforeEach(() => {
+        options.steps = [options.steps[0], { ...options.steps[0], element: '#nav-sensors' }];
+        service.start(options, 0);
       });
+
+      it.each`
+        index | label
+        ${0}  | ${'Next'}
+        ${1}  | ${'Finish'}
+      `(
+        'should name the next button of step $index as $label',
+        ({ index, label }: { index: number; label: string }) => {
+          const nextButton = document.createElement('button');
+
+          config().steps![index].popover!.onPopoverRender!(
+            { previousButton: document.createElement('button'), nextButton } as PopoverDOM,
+            {
+              config: config(),
+              state: {},
+              driver: driver as Driver,
+            },
+          );
+
+          expect(nextButton.getAttribute('aria-label')).toBe(label);
+        },
+      );
+    });
+
+    it('should let each step render its popover', () => {
+      config().steps![0].popover!.onPopoverRender!(
+        {
+          previousButton: document.createElement('button'),
+          nextButton: document.createElement('button'),
+        } as PopoverDOM,
+        {
+          config: config(),
+          state: {},
+          driver: driver as Driver,
+        },
+      );
 
       expect(options.steps[0].onRender).toHaveBeenCalledWith(expect.any(TourPopover));
     });

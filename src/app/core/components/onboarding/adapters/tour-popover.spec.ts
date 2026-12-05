@@ -22,23 +22,53 @@ describe('TourPopover', () => {
     tourPopover = new TourPopover(popover);
   });
 
+  it('should apply the given theme', () => {
+    tourPopover.setTheme('dark');
+
+    expect(popover.wrapper.getAttribute('tuiTheme')).toBe('dark');
+  });
+
+  it('should name the previous button', () => {
+    tourPopover.setPreviousLabel('Back');
+
+    expect(popover.previousButton.getAttribute('aria-label')).toBe('Back');
+  });
+
+  it('should name the next button', () => {
+    tourPopover.setNextLabel('Next');
+
+    expect(popover.nextButton.getAttribute('aria-label')).toBe('Next');
+  });
+
+  it('should focus the next button once the popover is shown', async () => {
+    document.body.append(popover.nextButton);
+
+    tourPopover.focusNextButton();
+    await Promise.resolve();
+
+    expect(document.activeElement).toBe(popover.nextButton);
+    popover.nextButton.remove();
+  });
+
   it('should show the title as plain text', () => {
     tourPopover.setTitle('<b>Title</b>');
 
     expect(popover.title.textContent).toBe('<b>Title</b>');
   });
 
-  it('should add a button to the footer', () => {
+  it('should add a button at the start of the footer', () => {
+    popover.footer.append(popover.footerButtons);
+
     tourPopover.addButton('Extra', vi.fn());
 
-    expect(popover.footerButtons.querySelector('button')?.textContent).toBe('Extra');
+    expect(popover.footer.firstElementChild?.textContent).toBe('Extra');
   });
 
   it('should run the action of an added button when it is clicked', () => {
     const onClick = vi.fn();
     tourPopover.addButton('Extra', onClick);
 
-    popover.footerButtons.querySelector('button')!.click();
+    popover.footer.querySelector('button')!.click();
 
     expect(onClick).toHaveBeenCalledTimes(1);
   });

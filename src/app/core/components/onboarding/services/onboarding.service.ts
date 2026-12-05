@@ -16,6 +16,7 @@ import { TUI_CONFIRM, TuiConfirmData } from '@taiga-ui/kit';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
 import { TourDriverService, TourDriverStep } from '../adapters/tour-driver.service';
 import { TourPopover } from '../adapters/tour-popover';
+import { ThemeService } from 'app/core/services/theme.service';
 
 @Injectable({ providedIn: 'root' })
 export class OnboardingService {
@@ -29,6 +30,7 @@ export class OnboardingService {
   private dialogs = inject(TuiResponsiveDialogService);
   private onboardingSetupService = inject(OnboardingSetupService);
   private appRef = inject(ApplicationRef);
+  private theme = inject(ThemeService);
   private titleTranslation?: Subscription;
 
   constructor() {
@@ -115,6 +117,8 @@ export class OnboardingService {
     ) {
       popover.addButton(this.t('skip-tour'), () => this.confirmSkip());
     }
+
+    popover.setTheme(this.theme.resolvedTheme());
 
     if (step.component) {
       this.mountComponent(step.component, popover.replaceContent());

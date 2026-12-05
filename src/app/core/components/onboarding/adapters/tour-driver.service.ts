@@ -31,12 +31,18 @@ export class TourDriverService {
     this.driver = this.createDriver({
       animate: true,
       allowClose: false,
-      nextBtnText: options.nextLabel,
-      prevBtnText: options.previousLabel,
+      nextBtnText: '→',
+      prevBtnText: '←',
       doneBtnText: options.doneLabel,
       onHighlighted: () => this.driver?.refresh(),
       onDestroyed: options.onDestroyed,
-      steps: options.steps.map((step) => this.toDriveStep(step)),
+      steps: options.steps.map((step, index, steps) =>
+        this.toDriveStep(
+          step,
+          options.previousLabel,
+          index === steps.length - 1 ? options.doneLabel : options.nextLabel,
+        ),
+      ),
     });
     this.driver.drive(stepIndex);
   }
@@ -66,7 +72,7 @@ export class TourDriverService {
     if (element instanceof HTMLElement) element.click();
   }
 
-  private toDriveStep(step: TourDriverStep): DriveStep {
+  private toDriveStep(step: TourDriverStep, previousLabel: string, nextLabel: string): DriveStep {
     return {
       element: step.element,
       disableActiveInteraction: !step.canInteract,
@@ -74,7 +80,13 @@ export class TourDriverService {
         title: step.title,
         description: step.description,
         side: step.side,
-        onPopoverRender: (popover) => step.onRender(new TourPopover(popover)),
+        onPopoverRender: (popover) => {
+          const tourPopover = new TourPopover(popover);
+          tourPopover.setPreviousLabel(previousLabel);
+          tourPopover.setNextLabel(nextLabel);
+          step.onRender(tourPopover);
+          tourPopover.focusNextButton();
+        },
       },
     };
   }

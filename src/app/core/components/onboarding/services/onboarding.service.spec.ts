@@ -6,6 +6,7 @@ import { TuiResponsiveDialogService } from '@taiga-ui/addon-mobile';
 import { of, Subject } from 'rxjs';
 
 import { LocalStorageService } from 'app/core/services/local-storage.service';
+import { ThemeService } from 'app/core/services/theme.service';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
 import { TourDriverOptions, TourDriverService } from '../adapters/tour-driver.service';
 import { TourPopover } from '../adapters/tour-popover';
@@ -31,7 +32,7 @@ describe('OnboardingService', () => {
     activeIndex: ReturnType<typeof vi.fn>;
     clickActiveElement: ReturnType<typeof vi.fn>;
   };
-  let popover: Pick<TourPopover, 'setTitle' | 'addButton' | 'replaceContent'>;
+  let popover: Pick<TourPopover, 'setTheme' | 'setTitle' | 'addButton' | 'replaceContent'>;
   let host: HTMLElement;
 
   const startedOptions = () => tourDriver.start.mock.lastCall![0];
@@ -59,7 +60,12 @@ describe('OnboardingService', () => {
       clickActiveElement: vi.fn(),
     };
     host = document.createElement('div');
-    popover = { setTitle: vi.fn(), addButton: vi.fn(), replaceContent: vi.fn(() => host) };
+    popover = {
+      setTheme: vi.fn(),
+      setTitle: vi.fn(),
+      addButton: vi.fn(),
+      replaceContent: vi.fn(() => host),
+    };
 
     TestBed.configureTestingModule({
       imports: [TranslocoTestingModule.forRoot({ langs: { en: {}, es: {} } })],
@@ -68,6 +74,7 @@ describe('OnboardingService', () => {
         { provide: TourDriverService, useValue: tourDriver },
         { provide: OnboardingSetupService, useValue: { finishOnboardingTour } },
         { provide: TuiResponsiveDialogService, useValue: { open: openDialog } },
+        { provide: ThemeService, useValue: { resolvedTheme: () => 'dark' } },
       ],
     });
     const transloco = TestBed.inject(TranslocoService);
@@ -163,6 +170,12 @@ describe('OnboardingService', () => {
         renderStep(0);
 
         expect(popover.setTitle).toHaveBeenCalledWith('translated.help-nav');
+      });
+
+      it('should show a step in the app theme', () => {
+        renderStep(0);
+
+        expect(popover.setTheme).toHaveBeenCalledWith('dark');
       });
 
       it('should open the page of a step', () => {
