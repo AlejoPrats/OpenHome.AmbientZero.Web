@@ -1,0 +1,20 @@
+{
+    "title": "接入点设置",
+    "name": "名称：",
+    "access-point-name": "接入点名称",
+    "password": "密码：",
+    "access-point-password": "接入点密码",
+    "channel": "信道：",
+    "scan-noise": "扫描 Wi-Fi 噪声",
+    "authentication-method": "认证方式：",
+    "save": "保存",
+    "access-point-security": "接入点安全",
+    "open": "开放",
+    "password-protected": "密码保护（WPA2-TKIP）",
+    "saved": "网络设置保存成功",
+    "not-saved": "网络设置保存失败",
+    "success": "成功",
+    "error": "错误",
+    "wireless-noise": "无线噪声",
+    "scan-failed": "Wi-Fi 信道扫描失败"
+}

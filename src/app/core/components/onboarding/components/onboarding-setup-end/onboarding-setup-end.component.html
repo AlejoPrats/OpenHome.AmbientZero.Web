@@ -1,0 +1,20 @@
+<div *transloco="let t">
+    <p>{{t('language.select-your-language')}}</p>
+    <div style="width: 100%;">
+        <strong>{{ t('language.setup-completed') }}</strong>
+        <br />
+        <br />
+        {{ t('language.change-values') }}
+        <br />
+        <br />
+        {{ t('language.quick-tour') }}
+    </div>
+    <footer class="onboarding-popover-footer">
+        <span class="onboarding-popover-navigation-buttons">
+            <button type="button" class="onboarding-popover-footer-button" [attr.aria-label]="t('language.back')" (click)="previous()">←</button>
+            <button type="button" class="onboarding-popover-footer-button onboarding-popover-primary-button" (click)="next()">
+                {{t('language.finish')}}
+            </button>
+        </span>
+    </footer>
+</div>

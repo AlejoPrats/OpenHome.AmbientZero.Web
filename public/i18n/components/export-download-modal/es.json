@@ -1,0 +1,7 @@
+{
+    "resource-warning": "Para exportar la información de la base de datos debes pulsar el botón \"Generar\". Ten en cuenta que es un proceso que consume muchos recursos, puedes perder lecturas de los sensores y la aplicación no estará operativa hasta que termine",
+    "duration-warning": "Si decides generar la copia de seguridad, puede tardar según la cantidad de datos a exportar. Verás una barra de progreso en la pantalla; si recargas la página el proceso no se detendrá, pero la aplicación no funcionará correctamente hasta que termine",
+    "download": "Descargar",
+    "generate": "Generar",
+    "cancel": "Cancelar"
+}

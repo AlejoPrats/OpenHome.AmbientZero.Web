@@ -1,0 +1,11 @@
+{
+    "username": "用户名",
+    "password": "密码",
+    "try-again": "请在 {{seconds}} 秒后重试",
+    "cancel": "取消",
+    "login": "登录",
+    "login-successful": "登录成功",
+    "access-granted": "已授予访问权限",
+    "wrong-credentials": "用户名或密码错误",
+    "login-failed": "登录失败"
+}

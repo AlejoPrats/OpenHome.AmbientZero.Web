@@ -1,0 +1,12 @@
+{
+    "basic-settings": "Paramètres de base",
+    "timezone": "Fuseau horaire",
+    "display-unit": "Unité d'affichage",
+    "tour": "Visite",
+    "take-the-tour": "Faire la visite",
+    "save": "Enregistrer",
+    "saved": "Paramètres enregistrés avec succès",
+    "not-saved": "Impossible d'enregistrer les paramètres",
+    "success": "Succès",
+    "error": "Erreur"
+}

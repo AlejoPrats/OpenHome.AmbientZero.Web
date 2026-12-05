@@ -1,0 +1,19 @@
+<ng-container *transloco="let t">
+    <p>{{ t('mergeSensors.description', { name: context.data.sensorName }) }}</p>
+    <span>{{ t('mergeSensors.force-merge') }} </span><input type="checkbox" tuiCheckbox [(ngModel)]="isForceMerge"
+        (ngModelChange)="getSensorsForList($event)" size="m" />
+    <tui-textfield tuiChevron>
+        <input [placeholder]="t('mergeSensors.select-a-sensor')" tuiSelect [(ngModel)]="value" />
+        <tui-data-list-wrapper *tuiDropdown [items]="sensors" />
+    </tui-textfield>
+    <footer>
+        <div class="footer-buttons">
+            <button appearance="secondary" tuiButton type="button" (click)="context.$implicit.complete()">
+                {{ t('mergeSensors.cancel') }}
+            </button>
+            <button tuiButton (click)="submit()" [disabled]="!value">
+                {{ t('mergeSensors.merge') }}
+            </button>
+        </div>
+    </footer>
+</ng-container>

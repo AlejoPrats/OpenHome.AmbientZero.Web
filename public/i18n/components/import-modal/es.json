@@ -1,0 +1,6 @@
+{
+    "resource-warning": "Para importar la información en la base de datos debes elegir un archivo de copia de seguridad y pulsar el botón \"Importar\". Ten en cuenta que es un proceso que consume muchos recursos, puedes perder lecturas de los sensores y la aplicación no estará operativa hasta que termine",
+    "duration-warning": "Si decides importar la copia de seguridad, puede tardar según la cantidad de datos a importar. Verás una barra de progreso en la pantalla; si recargas la página el proceso no se detendrá, pero la aplicación no funcionará correctamente hasta que termine",
+    "import": "Importar",
+    "cancel": "Cancelar"
+}

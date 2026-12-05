@@ -1,0 +1,12 @@
+<tui-textfield *transloco="let t" class="tui-textfield-override" tuiChevron [content]="content" [tuiTextfieldCleaner]="false">
+  <input placeholder="{{t('languageSelector.select-a-language')}}" tuiSelect
+    [ngModel]="value()" (ngModelChange)="select($event)" />
+  <tui-data-list-wrapper class="tui-textfield-override" *tuiDropdown [itemContent]="content" [items]="languages" />
+</tui-textfield>
+
+<ng-template #content let-language>
+  <span *transloco="let t" class="language">
+    <img alt="" class="flag" [src]="language.countryIsoCode | tuiFlag" />
+    {{ capitalize(t(`languageSelector.${language.name}`)) }}
+  </span>
+</ng-template>

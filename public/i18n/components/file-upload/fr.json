@@ -1,0 +1,12 @@
+{
+    "filename": "Nom du fichier :",
+    "size": "Taille :",
+    "remove": "Supprimer",
+    "upload-successful": "Fichier envoyé avec succès",
+    "upload-failed": "Échec de l'envoi du fichier",
+    "success": "Succès",
+    "error": "Erreur",
+    "reference-required": "vous devez définir un referenceId pour exécuter cette fonction",
+    "wrong-type": "⛔ Le fichier doit être de type « {{accepted}} », vous avez essayé d'envoyer un fichier « {{actual}} »",
+    "or": "ou"
+}

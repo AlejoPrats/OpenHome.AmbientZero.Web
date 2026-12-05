@@ -1,0 +1,116 @@
+<ng-container *transloco="let t">
+    <span id="advanced-settings-system-password-section">
+        <div class="flex-table-form">
+            <div class="table-row-form header-form">
+                <div>{{ t('systemInformation.system-status') }}</div>
+            </div>
+            <div class="table-row-form status-cards">
+                <section class="card" tuiCardLarge="compact" [tuiCardCollapsed]="ramCollapsed()">
+                    <header tuiHeader="body-m">
+                        <hgroup tuiTitle>
+                            <h2>{{ t('systemInformation.ram-status') }}</h2>
+                        </hgroup>
+                        <aside tuiAccessories>
+                            <tui-icon icon="@tui.info" />
+                        </aside>
+                    </header>
+                    <div tuiCardRow class="brief-status">
+                        <div tuiTitle>
+                            <div tuiSubtitle>{{ t('systemInformation.status') }}</div>
+                            <div>
+                                <tui-icon [className]="ramStatus().className" icon="@tui.circle-filled" />
+                                {{ t(ramStatus().label) }}
+                            </div>
+                        </div>
+                        <div class="status-actions">
+                            <button tuiLink type="button" iconStart="@tui.database-zap"
+                                (click)="cleanCache()">{{ t('systemInformation.clean-cache') }}</button>
+                            <button tuiLink type="button" iconStart="@tui.trash-2">{{ t('systemInformation.force-free-memory') }}</button>
+                        </div>
+                        <button appearance="secondary" class="expand-details-button" size="s" tuiIconButton type="button"
+                            [tuiChevron]="!ramCollapsed()" (click)="ramCollapsed.set(!ramCollapsed())">
+                            {{ t('systemInformation.expand') }}
+                        </button>
+                    </div>
+                    <tui-expand [expanded]="!ramCollapsed()">
+                        <h3 class="status-details-title">{{ t('systemInformation.ram-details') }}</h3>
+                        <dl class="status-details">
+                            <div>
+                                <dt>{{ t('systemInformation.available') }}</dt>
+                                <dd>{{ details().ramAvailable ?? t('systemInformation.not-available') }}</dd>
+                            </div>
+                            <div>
+                                <dt>{{ t('systemInformation.free') }}</dt>
+                                <dd>{{ details().ramFree ?? t('systemInformation.not-available') }}</dd>
+                            </div>
+                        </dl>
+                    </tui-expand>
+                </section>
+                <section class="card" tuiCardLarge="compact" [tuiCardCollapsed]="swapCollapsed()">
+                    <header tuiHeader="body-m">
+                        <hgroup tuiTitle>
+                            <h2>{{ t('systemInformation.swap-status') }}</h2>
+                        </hgroup>
+                        <aside tuiAccessories>
+                            <tui-icon icon="@tui.info" />
+                        </aside>
+                    </header>
+                    <div tuiCardRow class="brief-status">
+                        <div tuiTitle>
+                            <div tuiSubtitle>{{ t('systemInformation.status') }}</div>
+                            <div>
+                                <tui-icon [className]="swapStatus().className" icon="@tui.circle-filled" />
+                                {{ t(swapStatus().label) }}
+                            </div>
+                        </div>
+                        <button appearance="secondary" class="expand-details-button" size="s" tuiIconButton type="button"
+                            [tuiChevron]="!swapCollapsed()" (click)="swapCollapsed.set(!swapCollapsed())">
+                            {{ t('systemInformation.expand') }}
+                        </button>
+                    </div>
+                    <tui-expand [expanded]="!swapCollapsed()">
+                        <h3 class="status-details-title">{{ t('systemInformation.swap-details') }}</h3>
+                        <dl class="status-details">
+                            <div>
+                                <dt>{{ t('systemInformation.used') }}</dt>
+                                <dd>{{ details().swapUsed ?? t('systemInformation.not-available') }}</dd>
+                            </div>
+                        </dl>
+                    </tui-expand>
+                </section>
+                <section class="card" tuiCardLarge="compact" [tuiCardCollapsed]="cpuCollapsed()">
+                    <header tuiHeader="body-m">
+                        <hgroup tuiTitle>
+                            <h2>{{ t('systemInformation.cpu-status') }}</h2>
+                        </hgroup>
+                        <aside tuiAccessories>
+                            <tui-icon icon="@tui.info" tuiHint="sadasdasda" />
+                        </aside>
+                    </header>
+                    <div tuiCardRow class="brief-status">
+                        <div tuiTitle>
+                            <div tuiSubtitle>{{ t('systemInformation.status') }}</div>
+                            <div>
+                                <tui-icon [className]="cpuStatus().className" icon="@tui.circle-filled" />
+                                {{ t(cpuStatus().label) }}
+                            </div>
+                        </div>
+                        <button appearance="secondary" class="expand-details-button" size="s" tuiIconButton type="button"
+                            [tuiChevron]="!cpuCollapsed()" (click)="cpuCollapsed.set(!cpuCollapsed())">
+                            {{ t('systemInformation.expand') }}
+                        </button>
+                    </div>
+                    <tui-expand [expanded]="!cpuCollapsed()">
+                        <h3 class="status-details-title">{{ t('systemInformation.cpu-details') }}</h3>
+                        <dl class="status-details">
+                            <div>
+                                <dt>{{ t('systemInformation.temperature') }}</dt>
+                                <dd>{{ details().cpuTemperature ?? t('systemInformation.not-available') }}</dd>
+                            </div>
+                        </dl>
+                    </tui-expand>
+                </section>
+            </div>
+        </div>
+    </span>
+</ng-container>
