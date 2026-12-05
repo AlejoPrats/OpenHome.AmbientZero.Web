@@ -1,6 +1,7 @@
 import {
   ApplicationRef,
   ComponentRef,
+  DOCUMENT,
   createComponent,
   EnvironmentInjector,
   inject,
@@ -9,7 +10,17 @@ import {
   Type,
 } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
-import { defaultIfEmpty, filter, Subscription, switchMap, take, tap } from 'rxjs';
+import {
+  defaultIfEmpty,
+  filter,
+  Observable,
+  of,
+  Subscription,
+  switchMap,
+  take,
+  tap,
+  timeout,
+} from 'rxjs';
 import { OnboardingStep } from '../models/onboarding-step';
 import { Router } from '@angular/router';
 import { LocalStorageService } from 'app/core/services/local-storage.service';
@@ -25,6 +36,7 @@ import { ThemeService } from 'app/core/services/theme.service';
 @Injectable({ providedIn: 'root' })
 export class OnboardingService {
   private route = inject(Router);
+  private document = inject(DOCUMENT);
   private injector = inject(EnvironmentInjector);
   private transloco = inject(TranslocoService);
   private localStorageService = inject(LocalStorageService);
@@ -60,7 +72,12 @@ export class OnboardingService {
     this.running.set(true);
     this.transloco
       .selectTranslation(`onboarding/${this.transloco.getActiveLang()}`)
-      .pipe(take(1))
+      .pipe(
+        take(1),
+        switchMap(() =>
+          this.elementShown(this.steps[this.localStorageService.getOnboardingStep()]),
+        ),
+      )
       .subscribe(() => requestAnimationFrame(() => this.startTour()));
   }
 
@@ -91,6 +108,25 @@ export class OnboardingService {
       },
       this.localStorageService.getOnboardingStep(),
     );
+  }
+
+  private elementShown(step?: OnboardingStep): Observable<unknown> {
+    const selector = step?.element;
+
+    if (!selector || this.document.querySelector(selector)) {
+      return of(undefined);
+    }
+
+    return new Observable<void>((subscriber) => {
+      const observer = new MutationObserver(() => {
+        if (this.document.querySelector(selector)) {
+          subscriber.next();
+          subscriber.complete();
+        }
+      });
+      observer.observe(this.document.body, { childList: true, subtree: true });
+      return () => observer.disconnect();
+    }).pipe(timeout({ first: 5000, with: () => of(undefined) }));
   }
 
   private toTourStep(step: OnboardingStep): TourDriverStep {

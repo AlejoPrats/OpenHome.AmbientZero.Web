@@ -40,6 +40,7 @@ describe('OnboardingService', () => {
   };
   let popover: Pick<TourPopover, 'setTheme' | 'setTitle' | 'addButton' | 'replaceContent'>;
   let host: HTMLElement;
+  let firstStepTarget: HTMLElement;
 
   const startedOptions = () => tourDriver.start.mock.lastCall![0];
   const renderStep = (index: number) =>
@@ -91,6 +92,8 @@ describe('OnboardingService', () => {
   });
 
   afterEach(() => {
+    firstStepTarget?.remove();
+    vi.useRealTimers();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
     localStorage.clear();
@@ -116,6 +119,9 @@ describe('OnboardingService', () => {
 
   describe('start', () => {
     beforeEach(() => {
+      firstStepTarget = document.createElement('a');
+      firstStepTarget.id = 'nav-help';
+      document.body.append(firstStepTarget);
       service.addStepCollection([
         {
           element: '#nav-help',
@@ -147,6 +153,34 @@ describe('OnboardingService', () => {
 
       it('should not start the tour yet', () => {
         expect(tourDriver.start).not.toHaveBeenCalled();
+      });
+    });
+
+    describe('when the element of the first step is not on the page yet', () => {
+      beforeEach(() => {
+        vi.useFakeTimers({
+          toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'],
+        });
+        firstStepTarget.remove();
+        service.start();
+        tourTranslations.next({ next: 'Next' });
+      });
+
+      it('should not start the tour yet', () => {
+        expect(tourDriver.start).not.toHaveBeenCalled();
+      });
+
+      it('should start the tour once the element shows up', async () => {
+        document.body.append(firstStepTarget);
+        await vi.advanceTimersByTimeAsync(0);
+
+        expect(tourDriver.start).toHaveBeenCalledTimes(1);
+      });
+
+      it('should start the tour anyway when the element never shows up', async () => {
+        await vi.advanceTimersByTimeAsync(5000);
+
+        expect(tourDriver.start).toHaveBeenCalledTimes(1);
       });
     });
 
