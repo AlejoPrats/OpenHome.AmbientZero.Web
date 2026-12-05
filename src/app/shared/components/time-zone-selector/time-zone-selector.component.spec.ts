@@ -19,6 +19,7 @@ describe('TimeZoneSelectorComponent', () => {
     fixture = TestBed.createComponent(TimeZoneSelectorComponent);
     component = fixture.componentInstance;
     fixture.componentRef.setInput('selectedTimezone', selectedTimezone);
+    fixture.componentRef.setInput('showTitle', true);
     await fixture.whenStable();
     timeZonesResponse.next(timeZones);
     await fixture.whenStable();

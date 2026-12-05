@@ -57,6 +57,7 @@ export class TimeZoneSelectorComponent implements OnInit {
   protected readonly value = signal<TimeZone | null>(null);
   valueChanged = output<string | undefined>();
   selectedTimezone = input<string | undefined>();
+  showTitle = input.required<boolean>();
   stringifyTimezone = (item: TimeZone) => item.name;
 
   private focusTimeout?: ReturnType<typeof setTimeout>;

@@ -15,6 +15,9 @@ import { SettingsService } from 'app/shared/services/settings.service';
 import { NotificationService } from 'app/core/services/notification-service.service';
 import { BasicApplicationSettingsRequest } from 'app/shared/models/basic-application-settings-request';
 import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
+import { OnboardingService } from 'app/core/components/onboarding/services/onboarding.service';
+import { ONBOARDING_COMPLETE_TOUR_STEPS } from 'app/core/components/onboarding/steps/onboarding_complete_tour_steps';
+import { LocalStorageService } from 'app/core/services/local-storage.service';
 
 @Component({
   selector: 'app-settings',
@@ -38,6 +41,8 @@ export class SettingsComponent implements OnInit {
   private readonly breadcrumbService = inject(BreadcrumbService);
   private readonly applicationSettingsService = inject(SettingsService);
   private readonly notificationService = inject(NotificationService);
+  private readonly onboardingService = inject(OnboardingService);
+  private readonly localStorageService = inject(LocalStorageService);
   private basicApplicationSettingsRequest = new BasicApplicationSettingsRequest();
   protected readonly additionalPageInformationService = inject(AdditionalPageInformationService);
   protected readonly buttons = ['Celcius', 'Farenheit', 'Kelvin'];
@@ -91,6 +96,12 @@ export class SettingsComponent implements OnInit {
             .Show();
         },
       });
+  }
+
+  takeTour() {
+    this.onboardingService.addStepCollection(ONBOARDING_COMPLETE_TOUR_STEPS);
+    this.localStorageService.setOnboardingTourStatus(true);
+    this.onboardingService.start();
   }
 
   saveButtonDisabled(): boolean {

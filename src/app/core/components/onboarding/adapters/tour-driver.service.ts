@@ -2,6 +2,8 @@ import { inject, Injectable } from '@angular/core';
 import type { Driver, DriveStep } from 'driver.js';
 import { DRIVER_FACTORY } from './driver-factory.token';
 import { TourPopover } from './tour-popover';
+import { BROADCAST_CHANNEL } from 'app/core/constants/broadcast-channel.constants';
+import { LocalStorageService } from 'app/core/services/local-storage.service';
 
 export type TourSide = 'left' | 'right' | 'top' | 'bottom';
 
@@ -25,15 +27,21 @@ export interface TourDriverOptions {
 @Injectable({ providedIn: 'root' })
 export class TourDriverService {
   private readonly createDriver = inject(DRIVER_FACTORY);
+  private readonly localstorageService = inject(LocalStorageService);
   private driver?: Driver;
 
   start(options: TourDriverOptions, stepIndex: number): void {
+    const channel = new BroadcastChannel(BROADCAST_CHANNEL.TOUR_FINISH_CHANNEL);
     this.driver = this.createDriver({
       animate: true,
       allowClose: false,
       nextBtnText: '→',
       prevBtnText: '←',
       doneBtnText: options.doneLabel,
+      onDoneClick: () => {
+        channel.postMessage('finished');
+        channel.close();
+      },
       onHighlighted: () => this.driver?.refresh(),
       onDestroyed: options.onDestroyed,
       steps: options.steps.map((step, index, steps) =>

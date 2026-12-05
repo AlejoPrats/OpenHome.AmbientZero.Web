@@ -37,6 +37,7 @@ export class OnboardingSetupEndComponent {
             })
             .subscribe();
           this.localStorageService.setOnboardingSetupStatus(false);
+          this.onboardService.clearSetupSteps();
           this.onboardService.nextStep();
         },
         error: () => {

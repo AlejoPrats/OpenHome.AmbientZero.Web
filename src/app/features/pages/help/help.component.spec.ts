@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { HelpComponent } from './help.component';
 import { BreadcrumbService } from 'app/core/services/breadcrumb.service';
+import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
 
 describe('HelpComponent', () => {
   let component: HelpComponent;
@@ -20,7 +21,7 @@ describe('HelpComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HelpComponent],
+      imports: [HelpComponent, getTranslationModuleMock()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HelpComponent);

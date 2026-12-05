@@ -16,13 +16,11 @@ export const onboardingGuard: CanActivateFn = () => {
   const onboarding = inject(OnboardingService);
   const onboardingSetupService = inject(OnboardingSetupService);
   const handleOnboard = () => {
-    onboarding.clearSteps();
-
     if (isSetupPending) {
       onboarding.addStepCollection(ONBOARDING_SETUP_STEPS);
     }
 
-    if (isTourPending) {
+    if (isTourPending && (!onboarding.hasSteps() || isSetupPending)) {
       onboarding.addStepCollection(ONBOARDING_COMPLETE_TOUR_STEPS);
     }
 

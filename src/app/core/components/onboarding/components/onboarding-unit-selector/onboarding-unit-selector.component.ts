@@ -58,7 +58,7 @@ export class OnboardingUnitSelectorComponent {
   }
 
   unitSelectorChanged(value: number | undefined) {
-    if (value) {
+    if (value !== undefined) {
       this.selectedUnit = value;
       this.buttonDisabled.set(false);
     } else {

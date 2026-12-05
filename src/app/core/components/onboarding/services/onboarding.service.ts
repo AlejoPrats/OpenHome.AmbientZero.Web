@@ -16,6 +16,8 @@ import { TUI_CONFIRM, TuiConfirmData } from '@taiga-ui/kit';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
 import { TourDriverService, TourDriverStep } from '../adapters/tour-driver.service';
 import { TourPopover } from '../adapters/tour-popover';
+import { ONBOARDING_SETUP_STEPS } from '../steps/onboarding_setup_steps';
+import { BROADCAST_CHANNEL } from 'app/core/constants/broadcast-channel.constants';
 import { ThemeService } from 'app/core/services/theme.service';
 
 @Injectable({ providedIn: 'root' })
@@ -32,6 +34,7 @@ export class OnboardingService {
   private appRef = inject(ApplicationRef);
   private theme = inject(ThemeService);
   private titleTranslation?: Subscription;
+  private channel = new BroadcastChannel(BROADCAST_CHANNEL.TOUR_FINISH_CHANNEL);
 
   constructor() {
     this.transloco
@@ -40,6 +43,12 @@ export class OnboardingService {
       .subscribe(() => {
         this.isTranslationLoaded = true;
       });
+
+    this.channel.onmessage = (event) => {
+      if (event.data === 'finished') {
+        this.finishTour();
+      }
+    };
   }
 
   nextStep() {
@@ -73,8 +82,16 @@ export class OnboardingService {
     this.steps.push(...stepsToAdd);
   }
 
+  hasSteps(): boolean {
+    return this.steps.length > 0;
+  }
+
   clearSteps() {
     this.steps = [];
+  }
+
+  clearSetupSteps() {
+    this.steps = this.steps.filter((step) => !ONBOARDING_SETUP_STEPS.includes(step));
   }
 
   private toTourStep(step: OnboardingStep): TourDriverStep {
@@ -161,5 +178,14 @@ export class OnboardingService {
     this.appRef.attachView(cmp.hostView);
     host.appendChild(cmp.location.nativeElement);
     cmp.changeDetectorRef.detectChanges();
+  }
+
+  private finishTour() {
+    this.clearSteps();
+    this.localStorageService.setOnboardingTourStatus(false);
+    this.localStorageService.setOnboardingTourDataMode(false);
+    this.localStorageService.setOnboardingRunning(false);
+    this.onboardingSetupService.finishOnboardingTour().subscribe();
+    this.tourDriver.stop();
   }
 }

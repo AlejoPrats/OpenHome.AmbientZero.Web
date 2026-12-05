@@ -17,6 +17,13 @@ import { CommonModule } from '@angular/common';
 import { AboutComponent } from './help-sections/about/about.component';
 import { BreadcrumbService } from 'app/core/services/breadcrumb.service';
 import { AdditionalPageInformationService } from 'app/core/services/additional-page-information.service';
+import { OnboardingService } from 'app/core/components/onboarding/services/onboarding.service';
+import { ONBOARDING_NAVBAR_TOUR_STEPS } from 'app/core/components/onboarding/steps/onboarding_navbar_tour_steps';
+import { ONBOARDING_TEMPERATURE_CHART_TOUR_STEPS } from 'app/core/components/onboarding/steps/onboarding_temperature_chart_tour_steps';
+import { ONBOARDING_SENSORS_TOUR_STEPS } from 'app/core/components/onboarding/steps/onboarding_sensors_tour_steps';
+import { ONBOARDING_BASIC_SETTINGS_TOUR_STEPS } from 'app/core/components/onboarding/steps/onboarding_basic_settings_tour_steps';
+import { ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS } from 'app/core/components/onboarding/steps/onboarding_advanced_settings_tour_steps';
+import { LocalStorageService } from 'app/core/services/local-storage.service';
 
 @Component({
   selector: 'app-help',
@@ -28,9 +35,12 @@ import { AdditionalPageInformationService } from 'app/core/services/additional-p
 export class HelpComponent implements OnInit {
   private readonly breadcrumbService = inject(BreadcrumbService);
   private readonly additionalPageInformationService = inject(AdditionalPageInformationService);
+  private readonly onboardingService = inject(OnboardingService);
+  private readonly localStorageService = inject(LocalStorageService);
   protected iconName = IconName;
   protected treeData: TreeNode = {
     text: 'Home',
+    identifier: HELP_IDENTIFIER.HOME,
     icon: IconName.Home,
     hasTour: true,
     children: [
@@ -54,6 +64,7 @@ export class HelpComponent implements OnInit {
       },
       {
         text: 'Advanced Settings',
+        identifier: HELP_IDENTIFIER.ADVANCED_SETTINGS,
         icon: IconName.Sliders,
         hasTour: true,
         children: [
@@ -153,7 +164,27 @@ export class HelpComponent implements OnInit {
   }
 
   startTour(index: string) {
-    //TODO: WIRE TOUR FOR THE SPECIFIED ITEM
-    alert(index);
+    this.onboardingService.clearSteps();
+
+    switch (index) {
+      case HELP_IDENTIFIER.HOME:
+        this.onboardingService.addStepCollection(ONBOARDING_NAVBAR_TOUR_STEPS);
+        break;
+      case HELP_IDENTIFIER.TEMPERATURE_CHART:
+        this.onboardingService.addStepCollection(ONBOARDING_TEMPERATURE_CHART_TOUR_STEPS);
+        break;
+      case HELP_IDENTIFIER.SENSORS:
+        this.onboardingService.addStepCollection(ONBOARDING_SENSORS_TOUR_STEPS);
+        break;
+      case HELP_IDENTIFIER.BASIC_SETTINGS:
+        this.onboardingService.addStepCollection(ONBOARDING_BASIC_SETTINGS_TOUR_STEPS);
+        break;
+      case HELP_IDENTIFIER.ADVANCED_SETTINGS:
+        this.onboardingService.addStepCollection(ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS);
+        break;
+    }
+
+    this.localStorageService.setOnboardingTourStatus(true);
+    this.onboardingService.start();
   }
 }
