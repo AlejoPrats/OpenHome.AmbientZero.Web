@@ -1,5 +1,7 @@
 import { CanActivateFn } from '@angular/router';
 import { inject } from '@angular/core';
+import { map, tap } from 'rxjs';
+import { OnboardingValidationResult } from 'app/shared/interfaces/onboarding-validation-result';
 import { OnboardingService } from '../services/onboarding.service';
 import { LocalStorageService } from 'app/core/services/local-storage.service';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
@@ -15,29 +17,26 @@ export const onboardingGuard: CanActivateFn = () => {
 
   const onboarding = inject(OnboardingService);
   const onboardingSetupService = inject(OnboardingSetupService);
-  const handleOnboard = () => {
+  const handleOnboard = ({
+    isSetupPending,
+    isApplicationTourPending,
+  }: OnboardingValidationResult) => {
     if (isSetupPending) {
       onboarding.addStepCollection(ONBOARDING_SETUP_STEPS);
     }
 
-    if (isTourPending && (!onboarding.hasSteps() || isSetupPending)) {
+    if (isApplicationTourPending && (!onboarding.hasSteps() || isSetupPending)) {
       onboarding.addStepCollection(ONBOARDING_COMPLETE_TOUR_STEPS);
     }
 
-    if (isSetupPending || isTourPending) {
+    if (isSetupPending || isApplicationTourPending) {
       onboarding.start();
       localStorageService.setOnboardingRunning(true);
     }
   };
 
-  let isSetupPending = false;
-  let isTourPending = false;
-
-  onboardingSetupService.loadOnboardingStatus().subscribe((status) => {
-    isSetupPending = status.isSetupPending;
-    isTourPending = status.isApplicationTourPending;
-    handleOnboard();
-  });
-
-  return true;
+  return onboardingSetupService.loadOnboardingStatus().pipe(
+    tap(handleOnboard),
+    map(() => true),
+  );
 };
