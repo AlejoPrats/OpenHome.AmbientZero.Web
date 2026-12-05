@@ -27,6 +27,7 @@ describe('OnboardingService', () => {
   let tourTranslations: Subject<Translation>;
   let selectTranslation: ReturnType<typeof vi.spyOn>;
   let navigate: ReturnType<typeof vi.fn>;
+  let navigateByUrl: ReturnType<typeof vi.fn>;
   let finishOnboardingTour: ReturnType<typeof vi.fn>;
   let openDialog: ReturnType<typeof vi.fn>;
   let tourDriver: {
@@ -55,6 +56,7 @@ describe('OnboardingService', () => {
     });
     tourTranslations = new Subject<Translation>();
     navigate = vi.fn();
+    navigateByUrl = vi.fn();
     finishOnboardingTour = vi.fn(() => of(undefined));
     openDialog = vi.fn(() => of(false));
     tourDriver = {
@@ -77,7 +79,7 @@ describe('OnboardingService', () => {
     TestBed.configureTestingModule({
       imports: [TranslocoTestingModule.forRoot({ langs: { en: {}, es: {} } })],
       providers: [
-        { provide: Router, useValue: { navigate } },
+        { provide: Router, useValue: { navigate, navigateByUrl, url: '/advancedSettings' } },
         { provide: TourDriverService, useValue: tourDriver },
         { provide: OnboardingSetupService, useValue: { finishOnboardingTour } },
         { provide: TuiResponsiveDialogService, useValue: { open: openDialog } },
@@ -307,6 +309,16 @@ describe('OnboardingService', () => {
           expect(localStorageService.getOnboaringTourStatus()).toBe(false);
           expect(service.isRunning()).toBe(false);
         });
+
+        it('should reload the page without the sample data when the answer is yes', () => {
+          openDialog.mockReturnValue(of(true));
+
+          pressSkip();
+
+          expect(navigateByUrl).toHaveBeenCalledWith('/advancedSettings', {
+            onSameUrlNavigation: 'reload',
+          });
+        });
       });
 
       describe('when the user presses Done on the last step', () => {
@@ -319,6 +331,16 @@ describe('OnboardingService', () => {
 
         it('should end the tour', () => {
           expect(service.isRunning()).toBe(false);
+        });
+
+        it('should stop using the sample data', () => {
+          expect(localStorageService.getOnboardingTourDataMode()).toBe(false);
+        });
+
+        it('should reload the page without the sample data', () => {
+          expect(navigateByUrl).toHaveBeenCalledWith('/advancedSettings', {
+            onSameUrlNavigation: 'reload',
+          });
         });
       });
     });

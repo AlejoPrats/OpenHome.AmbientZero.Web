@@ -39,4 +39,16 @@ describe('routes', () => {
       expect(router.url).toBe(expectedUrl);
     },
   );
+
+  it.each`
+    page
+    ${'chart'}
+    ${'list'}
+    ${'settings'}
+    ${'advancedSettings'}
+  `('should load the data of $page again when it is reopened', ({ page }: { page: string }) => {
+    const pageRoute = routes[0].children!.find((route) => route.path === page)!;
+
+    expect(pageRoute.runGuardsAndResolvers).toBe('always');
+  });
 });

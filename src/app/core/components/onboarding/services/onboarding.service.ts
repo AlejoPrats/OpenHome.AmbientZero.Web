@@ -210,6 +210,7 @@ export class OnboardingService {
       .subscribe(() => {
         this.localStorageService.finishTourAndCleanStorage();
         this.running.set(false);
+        this.reloadPage();
       });
   }
 
@@ -230,5 +231,10 @@ export class OnboardingService {
     this.running.set(false);
     this.onboardingSetupService.finishOnboardingTour().subscribe();
     this.tourDriver.stop();
+    this.reloadPage();
+  }
+
+  private reloadPage() {
+    this.route.navigateByUrl(this.route.url, { onSameUrlNavigation: 'reload' });
   }
 }
