@@ -30,22 +30,14 @@ export const onboardingGuard: CanActivateFn = () => {
     }
   };
 
-  let isSetupPending = localStorageService.getOnboaringSetupStatus();
-  let isTourPending = localStorageService.getOnboaringTourStatus();
+  let isSetupPending = false;
+  let isTourPending = false;
 
-  if (isSetupPending === null || isTourPending === null) {
-    onboardingSetupService.validateOnboarding().subscribe({
-      next: (result) => {
-        localStorageService.setOnboardingSetupStatus(result.isSetupPending);
-        localStorageService.setOnboardingTourStatus(result.isApplicationTourPending);
-        isSetupPending = result.isSetupPending;
-        isTourPending = result.isApplicationTourPending;
-        handleOnboard();
-      },
-    });
-  } else {
+  onboardingSetupService.loadOnboardingStatus().subscribe((status) => {
+    isSetupPending = status.isSetupPending;
+    isTourPending = status.isApplicationTourPending;
     handleOnboard();
-  }
+  });
 
   return true;
 };

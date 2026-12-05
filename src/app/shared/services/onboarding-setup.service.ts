@@ -1,14 +1,27 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { catchError, defer, map, Observable, of, shareReplay, tap } from 'rxjs';
 import { OnboardingValidationResult } from '../interfaces/onboarding-validation-result';
+import { LocalStorageService } from 'app/core/services/local-storage.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class OnboardingSetupService {
   private readonly http = inject(HttpClient);
+  private readonly localStorageService = inject(LocalStorageService);
   private readonly sensorApiRoot = '/api/Onboarding';
+  private readonly serverStatus = defer(() => this.validateOnboarding()).pipe(
+    tap((result) => this.storeStatus(result)),
+    shareReplay(1),
+  );
+
+  loadOnboardingStatus(): Observable<OnboardingValidationResult> {
+    return this.serverStatus.pipe(
+      map(() => this.cachedStatus()),
+      catchError(() => of(this.cachedStatus())),
+    );
+  }
 
   validateOnboarding(): Observable<OnboardingValidationResult> {
     return this.http.get<OnboardingValidationResult>(`${this.sensorApiRoot}/ValidateOnboarding`);
@@ -46,5 +59,21 @@ export class OnboardingSetupService {
   finishOnboardingTour(): Observable<void> {
     const data = this.http.patch<void>(`${this.sensorApiRoot}/FinishOnboardingTour`, null);
     return data;
+  }
+
+  private storeStatus(result: OnboardingValidationResult): void {
+    if (this.localStorageService.getOnboaringSetupStatus() !== result.isSetupPending) {
+      this.localStorageService.setOnboardingStep(0);
+    }
+
+    this.localStorageService.setOnboardingSetupStatus(result.isSetupPending);
+    this.localStorageService.setOnboardingTourStatus(result.isApplicationTourPending);
+  }
+
+  private cachedStatus(): OnboardingValidationResult {
+    return {
+      isSetupPending: this.localStorageService.getOnboaringSetupStatus() ?? false,
+      isApplicationTourPending: this.localStorageService.getOnboaringTourStatus() ?? false,
+    };
   }
 }

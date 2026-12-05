@@ -1,16 +1,105 @@
 import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { LocalStorageService } from 'app/core/services/local-storage.service';
+import { OnboardingValidationResult } from '../interfaces/onboarding-validation-result';
 
 import { OnboardingSetupService } from './onboarding-setup.service';
 
 describe('OnboardingSetupService', () => {
+  const validateUrl = '/api/Onboarding/ValidateOnboarding';
   let service: OnboardingSetupService;
+  let http: HttpTestingController;
+  let storage: {
+    getOnboaringSetupStatus: ReturnType<typeof vi.fn>;
+    getOnboaringTourStatus: ReturnType<typeof vi.fn>;
+    setOnboardingSetupStatus: ReturnType<typeof vi.fn>;
+    setOnboardingTourStatus: ReturnType<typeof vi.fn>;
+    setOnboardingStep: ReturnType<typeof vi.fn>;
+  };
+  let statuses: OnboardingValidationResult[];
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    storage = {
+      getOnboaringSetupStatus: vi.fn(() => true),
+      getOnboaringTourStatus: vi.fn(() => true),
+      setOnboardingSetupStatus: vi.fn(),
+      setOnboardingTourStatus: vi.fn(),
+      setOnboardingStep: vi.fn(),
+    };
+    statuses = [];
+
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: LocalStorageService, useValue: storage },
+      ],
+    });
     service = TestBed.inject(OnboardingSetupService);
+    http = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => {
+    http.verify();
   });
 
   it('should be created', () => {
     expect(service).toBeTruthy();
+  });
+
+  it('should store the status the server returns', () => {
+    service.loadOnboardingStatus().subscribe();
+
+    http.expectOne(validateUrl).flush({ isSetupPending: false, isApplicationTourPending: true });
+
+    expect(storage.setOnboardingSetupStatus).toHaveBeenCalledWith(false);
+    expect(storage.setOnboardingTourStatus).toHaveBeenCalledWith(true);
+  });
+
+  it('should ask the server only once per session', () => {
+    service.loadOnboardingStatus().subscribe();
+    http.expectOne(validateUrl).flush({ isSetupPending: false, isApplicationTourPending: false });
+
+    service.loadOnboardingStatus().subscribe();
+
+    http.expectNone(validateUrl);
+  });
+
+  it('should return the stored status after the server answered', () => {
+    service.loadOnboardingStatus().subscribe();
+    http.expectOne(validateUrl).flush({ isSetupPending: true, isApplicationTourPending: true });
+    storage.getOnboaringSetupStatus.mockReturnValue(false);
+    storage.getOnboaringTourStatus.mockReturnValue(false);
+
+    service.loadOnboardingStatus().subscribe((status) => statuses.push(status));
+
+    expect(statuses).toEqual([{ isSetupPending: false, isApplicationTourPending: false }]);
+  });
+
+  it.each`
+    cached   | server   | resets
+    ${true}  | ${false} | ${1}
+    ${null}  | ${true}  | ${1}
+    ${false} | ${false} | ${0}
+  `(
+    'should restart the saved step $resets time(s) when the cached setup status is $cached and the server says $server',
+    ({ cached, server, resets }) => {
+      storage.getOnboaringSetupStatus.mockReturnValue(cached);
+
+      service.loadOnboardingStatus().subscribe();
+      http.expectOne(validateUrl).flush({ isSetupPending: server, isApplicationTourPending: true });
+
+      expect(storage.setOnboardingStep).toHaveBeenCalledTimes(resets);
+    },
+  );
+
+  it('should fall back to the stored status when the server fails', () => {
+    storage.getOnboaringSetupStatus.mockReturnValue(null);
+
+    service.loadOnboardingStatus().subscribe((status) => statuses.push(status));
+    http.expectOne(validateUrl).flush(null, { status: 500, statusText: 'Server Error' });
+
+    expect(statuses).toEqual([{ isSetupPending: false, isApplicationTourPending: true }]);
   });
 });
