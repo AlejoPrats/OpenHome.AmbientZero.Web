@@ -13,7 +13,7 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
     element: '#advanced-settings-general-tab',
     title: 'advanced-settings-general-tab',
     navigateTo: '/advancedSettings',
-    description: 'temperature-chart-desc',
+    description: 'advanced-settings-general-tab-desc',
     position: 'right',
   },
   {

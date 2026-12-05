@@ -1,9 +1,11 @@
 import {
   ApplicationRef,
+  ComponentRef,
   createComponent,
   EnvironmentInjector,
   inject,
   Injectable,
+  signal,
   Type,
 } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
@@ -27,7 +29,6 @@ export class OnboardingService {
   private transloco = inject(TranslocoService);
   private localStorageService = inject(LocalStorageService);
   private tourDriver = inject(TourDriverService);
-  private isTranslationLoaded = false;
   private steps: OnboardingStep[] = [];
   private dialogs = inject(TuiResponsiveDialogService);
   private onboardingSetupService = inject(OnboardingSetupService);
@@ -35,15 +36,11 @@ export class OnboardingService {
   private theme = inject(ThemeService);
   private titleTranslation?: Subscription;
   private channel = new BroadcastChannel(BROADCAST_CHANNEL.TOUR_FINISH_CHANNEL);
+  private stepComponent?: ComponentRef<unknown>;
+  private readonly running = signal(false);
+  readonly isRunning = this.running.asReadonly();
 
   constructor() {
-    this.transloco
-      .selectTranslation(`onboarding/${this.transloco.getActiveLang()}`)
-      .pipe(take(1))
-      .subscribe(() => {
-        this.isTranslationLoaded = true;
-      });
-
     this.channel.onmessage = (event) => {
       if (event.data === 'finished') {
         this.finishTour();
@@ -59,23 +56,12 @@ export class OnboardingService {
     this.tourDriver.previous();
   }
 
-  async start() {
-    requestAnimationFrame(async () => {
-      while (!this.isTranslationLoaded || this.steps.length === 0) {
-        await new Promise((resolve) => setTimeout(resolve, 50));
-      }
-
-      this.tourDriver.start(
-        {
-          steps: this.steps.map((step) => this.toTourStep(step)),
-          nextLabel: this.t('next'),
-          previousLabel: this.t('back'),
-          doneLabel: this.t('finish'),
-          onDestroyed: () => this.titleTranslation?.unsubscribe(),
-        },
-        this.localStorageService.getOnboardingStep(),
-      );
-    });
+  start() {
+    this.running.set(true);
+    this.transloco
+      .selectTranslation(`onboarding/${this.transloco.getActiveLang()}`)
+      .pipe(take(1))
+      .subscribe(() => requestAnimationFrame(() => this.startTour()));
   }
 
   addStepCollection(stepsToAdd: OnboardingStep[]) {
@@ -94,6 +80,19 @@ export class OnboardingService {
     this.steps = this.steps.filter((step) => !ONBOARDING_SETUP_STEPS.includes(step));
   }
 
+  private startTour() {
+    this.tourDriver.start(
+      {
+        steps: this.steps.map((step) => this.toTourStep(step)),
+        nextLabel: this.t('next'),
+        previousLabel: this.t('back'),
+        doneLabel: this.t('finish'),
+        onDestroyed: () => this.clearStep(),
+      },
+      this.localStorageService.getOnboardingStep(),
+    );
+  }
+
   private toTourStep(step: OnboardingStep): TourDriverStep {
     return {
       element: step.element,
@@ -101,6 +100,7 @@ export class OnboardingService {
       description: step.description ? this.t(step.description) : 'placeholder',
       side: step.position ?? 'bottom',
       canInteract: step.canInteract ?? false,
+      keyboardControl: !step.component,
       onRender: (popover) => this.renderStep(step, popover),
     };
   }
@@ -109,8 +109,14 @@ export class OnboardingService {
     return this.transloco.translate(key, {}, 'onboarding');
   }
 
-  private renderStep(step: OnboardingStep, popover: TourPopover) {
+  private clearStep() {
     this.titleTranslation?.unsubscribe();
+    this.stepComponent?.destroy();
+    this.stepComponent = undefined;
+  }
+
+  private renderStep(step: OnboardingStep, popover: TourPopover) {
+    this.clearStep();
     this.titleTranslation = this.transloco
       .selectTranslate(step.title, {}, 'onboarding')
       .subscribe((title) => popover.setTitle(title));
@@ -128,10 +134,7 @@ export class OnboardingService {
       this.tourDriver.clickActiveElement();
     }
 
-    if (
-      this.localStorageService.getOnboardingRunning() &&
-      !this.localStorageService.getOnboaringSetupStatus()
-    ) {
+    if (!this.localStorageService.getOnboaringSetupStatus()) {
       popover.addButton(this.t('skip-tour'), () => this.confirmSkip());
     }
 
@@ -167,24 +170,27 @@ export class OnboardingService {
         filter(Boolean),
         switchMap(() => this.onboardingSetupService.finishOnboardingTour()),
       )
-      .subscribe(() => this.localStorageService.finishTourAndCleanStorage());
+      .subscribe(() => {
+        this.localStorageService.finishTourAndCleanStorage();
+        this.running.set(false);
+      });
   }
 
   private mountComponent(component: Type<unknown>, host: HTMLElement) {
-    const cmp = createComponent(component, {
+    this.stepComponent = createComponent(component, {
       environmentInjector: this.injector,
     });
 
-    this.appRef.attachView(cmp.hostView);
-    host.appendChild(cmp.location.nativeElement);
-    cmp.changeDetectorRef.detectChanges();
+    this.appRef.attachView(this.stepComponent.hostView);
+    host.appendChild(this.stepComponent.location.nativeElement);
+    this.stepComponent.changeDetectorRef.detectChanges();
   }
 
   private finishTour() {
     this.clearSteps();
     this.localStorageService.setOnboardingTourStatus(false);
     this.localStorageService.setOnboardingTourDataMode(false);
-    this.localStorageService.setOnboardingRunning(false);
+    this.running.set(false);
     this.onboardingSetupService.finishOnboardingTour().subscribe();
     this.tourDriver.stop();
   }
