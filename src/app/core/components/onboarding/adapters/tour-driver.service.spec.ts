@@ -49,9 +49,6 @@ describe('TourDriverService', () => {
           onRender: vi.fn(),
         },
       ],
-      nextLabel: 'Next',
-      previousLabel: 'Back',
-      doneLabel: 'Finish',
       onDestroyed: vi.fn(),
     };
 
@@ -95,27 +92,12 @@ describe('TourDriverService', () => {
       expect(driver.drive).toHaveBeenCalledWith(2);
     });
 
-    it('should use the given labels', () => {
-      expect(config()).toMatchObject({
-        nextBtnText: '→',
-        prevBtnText: '←',
-        doneBtnText: 'Finish',
-      });
+    it('should show arrows on the navigation buttons', () => {
+      expect(config()).toMatchObject({ nextBtnText: '→', prevBtnText: '←' });
     });
 
-    it('should name the previous button with the given label', () => {
-      const previousButton = document.createElement('button');
-
-      config().steps![0].popover!.onPopoverRender!(
-        { previousButton, nextButton: document.createElement('button') } as PopoverDOM,
-        {
-          config: config(),
-          state: {},
-          driver: driver as Driver,
-        },
-      );
-
-      expect(previousButton.getAttribute('aria-label')).toBe('Back');
+    it('should leave the text of the last button to its step', () => {
+      expect(config().doneBtnText).toBeUndefined();
     });
 
     it('should place each step next to its element', () => {
@@ -126,35 +108,6 @@ describe('TourDriverService', () => {
           popover: { title: 'Title', description: 'Description', side: 'right' },
         },
       ]);
-    });
-
-    describe('with several steps', () => {
-      beforeEach(() => {
-        options.steps = [options.steps[0], { ...options.steps[0], element: '#nav-sensors' }];
-        service.start(options, 0);
-      });
-
-      it.each`
-        index | label
-        ${0}  | ${'Next'}
-        ${1}  | ${'Finish'}
-      `(
-        'should name the next button of step $index as $label',
-        ({ index, label }: { index: number; label: string }) => {
-          const nextButton = document.createElement('button');
-
-          config().steps![index].popover!.onPopoverRender!(
-            { previousButton: document.createElement('button'), nextButton } as PopoverDOM,
-            {
-              config: config(),
-              state: {},
-              driver: driver as Driver,
-            },
-          );
-
-          expect(nextButton.getAttribute('aria-label')).toBe(label);
-        },
-      );
     });
 
     it('should let each step render its popover', () => {

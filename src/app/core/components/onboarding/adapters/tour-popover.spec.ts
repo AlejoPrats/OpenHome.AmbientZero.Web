@@ -40,6 +40,19 @@ describe('TourPopover', () => {
     expect(popover.nextButton.getAttribute('aria-label')).toBe('Next');
   });
 
+  it('should show the done text on the next button', () => {
+    tourPopover.setDoneLabel('Finish');
+
+    expect(popover.nextButton.textContent).toBe('Finish');
+    expect(popover.nextButton.getAttribute('aria-label')).toBe('Finish');
+  });
+
+  it('should show the description as plain text', () => {
+    tourPopover.setDescription('<b>Description</b>');
+
+    expect(popover.description.textContent).toBe('<b>Description</b>');
+  });
+
   it('should focus the next button once the popover is shown', async () => {
     document.body.append(popover.nextButton);
 
@@ -62,6 +75,12 @@ describe('TourPopover', () => {
     tourPopover.addButton('Extra', vi.fn());
 
     expect(popover.footer.firstElementChild?.textContent).toBe('Extra');
+  });
+
+  it('should return the added button', () => {
+    const button = tourPopover.addButton('Extra', vi.fn());
+
+    expect(button.parentElement).toBe(popover.footer);
   });
 
   it('should run the action of an added button when it is clicked', () => {

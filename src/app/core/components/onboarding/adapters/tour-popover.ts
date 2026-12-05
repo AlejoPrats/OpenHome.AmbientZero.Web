@@ -15,6 +15,11 @@ export class TourPopover {
     this.popover.nextButton.setAttribute('aria-label', label);
   }
 
+  setDoneLabel(label: string): void {
+    this.popover.nextButton.textContent = label;
+    this.popover.nextButton.setAttribute('aria-label', label);
+  }
+
   focusNextButton(): void {
     queueMicrotask(() => this.popover.nextButton.focus());
   }
@@ -23,12 +28,17 @@ export class TourPopover {
     this.popover.title.textContent = title;
   }
 
-  addButton(label: string, onClick: () => void): void {
+  setDescription(description: string): void {
+    this.popover.description.textContent = description;
+  }
+
+  addButton(label: string, onClick: () => void): HTMLButtonElement {
     const button = document.createElement('button');
     button.textContent = label;
     button.className = 'onboarding-popover-footer-button';
     button.onclick = onClick;
     this.popover.footer.prepend(button);
+    return button;
   }
 
   replaceContent(): HTMLElement {
