@@ -14,7 +14,7 @@ import {
   switchMap,
   timer,
 } from 'rxjs';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SensorInformationResponse } from '../../../shared/interfaces/sensor-information-response';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
@@ -68,17 +68,18 @@ export class SensorListComponent implements OnInit {
   protected forceMerge: boolean = false;
   protected openDropDown: boolean = false;
   protected hiddenSensorsArray: string[] = [];
-  protected readonly resolvedSensors = toSignal(
-    this.route.data.pipe(map(({ sensors }) => sensors as SensorInformationResponse[])),
-    { initialValue: null },
-  );
 
   ngOnInit() {
     this.breadcrumbService.clearBreadcrumbs();
     this.breadcrumbService.addBreadcrumb('siteLayout.sensors');
     this.hiddenSensorsArray = this.localStorageService.getHiddenSensors();
     this.showLastUpdated();
-    this.sensorList.set(this.resolvedSensors());
+    this.route.data
+      .pipe(
+        map(({ sensors }) => sensors as SensorInformationResponse[]),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((sensors) => this.sensorList.set(sensors));
 
     this.refreshRequests
       .pipe(
@@ -140,12 +141,7 @@ export class SensorListComponent implements OnInit {
         closable: true,
         dismissible: true,
         size: 'm',
-        data: new MergeSensors(
-          deviceId,
-          deviceVirtualName,
-          this.resolvedSensors()!,
-          this.forceMerge,
-        ),
+        data: new MergeSensors(deviceId, deviceVirtualName, this.sensorList()!, this.forceMerge),
       })
       .subscribe();
   }
