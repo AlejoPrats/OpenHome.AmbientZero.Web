@@ -9,7 +9,7 @@ import {
   Type,
 } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
-import { filter, Subscription, switchMap, take, tap } from 'rxjs';
+import { defaultIfEmpty, filter, Subscription, switchMap, take, tap } from 'rxjs';
 import { OnboardingStep } from '../models/onboarding-step';
 import { Router } from '@angular/router';
 import { LocalStorageService } from 'app/core/services/local-storage.service';
@@ -162,6 +162,7 @@ export class OnboardingService {
         data: confirmDialog,
       })
       .pipe(
+        defaultIfEmpty(false),
         tap((confirmed) => {
           if (!confirmed) {
             this.tourDriver.resume(this.localStorageService.getOnboardingStep());

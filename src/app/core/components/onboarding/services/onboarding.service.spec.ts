@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { Translation, TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 import { TuiResponsiveDialogService } from '@taiga-ui/addon-mobile';
-import { of, Subject } from 'rxjs';
+import { EMPTY, of, Subject } from 'rxjs';
 
 import { LocalStorageService } from 'app/core/services/local-storage.service';
 import { ThemeService } from 'app/core/services/theme.service';
@@ -253,6 +253,15 @@ describe('OnboardingService', () => {
           expect(tourDriver.resume).toHaveBeenCalledWith(2);
           expect(finishOnboardingTour).not.toHaveBeenCalled();
           expect(service.isRunning()).toBe(true);
+        });
+
+        it('should resume the same step when the dialog is closed without an answer', () => {
+          openDialog.mockReturnValue(EMPTY);
+
+          pressSkip();
+
+          expect(tourDriver.resume).toHaveBeenCalledWith(2);
+          expect(finishOnboardingTour).not.toHaveBeenCalled();
         });
 
         it('should finish the tour when the answer is yes', () => {
