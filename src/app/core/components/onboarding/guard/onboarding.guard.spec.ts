@@ -62,20 +62,39 @@ describe('onboardingGuard', () => {
     expect(await result).toBe(true);
   });
 
-  it.each`
-    isSetupPending | isApplicationTourPending | starts
-    ${true}        | ${false}                 | ${1}
-    ${false}       | ${true}                  | ${1}
-    ${false}       | ${false}                 | ${0}
-  `(
-    'should start the onboarding $starts time(s) when setup pending is $isSetupPending and tour pending is $isApplicationTourPending',
-    async ({ isSetupPending, isApplicationTourPending, starts }) => {
+  describe('when the device still needs to be set up', () => {
+    beforeEach(async () => {
       const result = runGuard();
-
-      status.next({ isSetupPending, isApplicationTourPending });
+      status.next({ isSetupPending: true, isApplicationTourPending: false });
       await result;
+    });
 
-      expect(start).toHaveBeenCalledTimes(starts);
-    },
-  );
+    it('should start the onboarding', () => {
+      expect(start).toHaveBeenCalledOnce();
+    });
+  });
+
+  describe('when the user has not taken the tour yet', () => {
+    beforeEach(async () => {
+      const result = runGuard();
+      status.next({ isSetupPending: false, isApplicationTourPending: true });
+      await result;
+    });
+
+    it('should start the onboarding', () => {
+      expect(start).toHaveBeenCalledOnce();
+    });
+  });
+
+  describe('when the setup and the tour are already done', () => {
+    beforeEach(async () => {
+      const result = runGuard();
+      status.next({ isSetupPending: false, isApplicationTourPending: false });
+      await result;
+    });
+
+    it('should not start the onboarding', () => {
+      expect(start).not.toHaveBeenCalled();
+    });
+  });
 });
