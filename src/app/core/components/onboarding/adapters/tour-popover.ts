@@ -11,6 +11,10 @@ export class TourPopover {
     this.popover.previousButton.setAttribute('aria-label', label);
   }
 
+  setNextLabel(label: string): void {
+    this.popover.nextButton.setAttribute('aria-label', label);
+  }
+
   focusNextButton(): void {
     queueMicrotask(() => this.popover.nextButton.focus());
   }

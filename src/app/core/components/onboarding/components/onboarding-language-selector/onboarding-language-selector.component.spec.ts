@@ -23,7 +23,7 @@ describe('OnboardingLanguageSelectorComponent', () => {
 
   const nextButton = () =>
     Array.from(element.querySelectorAll<HTMLButtonElement>('footer button')).find((button) =>
-      button.textContent?.trim().endsWith('next'),
+      button.getAttribute('aria-label')?.endsWith('next'),
     )!;
   const option = (name: string) =>
     Array.from(document.querySelectorAll<HTMLElement>('[tuiOption]')).find((item) =>

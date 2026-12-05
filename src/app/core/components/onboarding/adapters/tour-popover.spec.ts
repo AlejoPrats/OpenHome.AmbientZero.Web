@@ -34,6 +34,12 @@ describe('TourPopover', () => {
     expect(popover.previousButton.getAttribute('aria-label')).toBe('Back');
   });
 
+  it('should name the next button', () => {
+    tourPopover.setNextLabel('Next');
+
+    expect(popover.nextButton.getAttribute('aria-label')).toBe('Next');
+  });
+
   it('should focus the next button once the popover is shown', async () => {
     document.body.append(popover.nextButton);
 
