@@ -262,6 +262,39 @@ describe('OnboardingService', () => {
         expect(onStepDestroyed).toHaveBeenCalledTimes(1);
       });
 
+      describe('when the element of a step is not on its page yet', () => {
+        beforeEach(() => {
+          vi.useFakeTimers({
+            toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'],
+          });
+          firstStepTarget.remove();
+          renderStep(0);
+        });
+
+        it('should show the step again at its element once it shows up', async () => {
+          document.body.append(firstStepTarget);
+          await vi.advanceTimersByTimeAsync(0);
+
+          expect(tourDriver.resume).toHaveBeenCalledExactlyOnceWith(2);
+        });
+
+        it('should keep the step where it is when the element never shows up', async () => {
+          await vi.advanceTimersByTimeAsync(5000);
+          document.body.append(firstStepTarget);
+          await vi.advanceTimersByTimeAsync(0);
+
+          expect(tourDriver.resume).not.toHaveBeenCalled();
+        });
+
+        it('should stop waiting for the element once another step shows', async () => {
+          renderStep(1);
+          document.body.append(firstStepTarget);
+          await vi.advanceTimersByTimeAsync(0);
+
+          expect(tourDriver.resume).not.toHaveBeenCalled();
+        });
+      });
+
       it('should not offer to skip the tour during the setup', () => {
         localStorageService.setOnboardingSetupStatus(true);
 

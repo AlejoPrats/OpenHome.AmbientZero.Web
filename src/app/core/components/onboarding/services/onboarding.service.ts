@@ -12,6 +12,7 @@ import {
 import { TranslocoService } from '@jsverse/transloco';
 import {
   defaultIfEmpty,
+  EMPTY,
   filter,
   Observable,
   of,
@@ -47,6 +48,7 @@ export class OnboardingService {
   private appRef = inject(ApplicationRef);
   private theme = inject(ThemeService);
   private titleTranslation?: Subscription;
+  private elementWait?: Subscription;
   private channel = new BroadcastChannel(BROADCAST_CHANNEL.TOUR_FINISH_CHANNEL);
   private stepComponent?: ComponentRef<unknown>;
   private readonly running = signal(false);
@@ -117,6 +119,10 @@ export class OnboardingService {
       return of(undefined);
     }
 
+    return this.elementAdded(selector).pipe(timeout({ first: 5000, with: () => of(undefined) }));
+  }
+
+  private elementAdded(selector: string): Observable<void> {
     return new Observable<void>((subscriber) => {
       const observer = new MutationObserver(() => {
         if (this.document.querySelector(selector)) {
@@ -126,7 +132,17 @@ export class OnboardingService {
       });
       observer.observe(this.document.body, { childList: true, subtree: true });
       return () => observer.disconnect();
-    }).pipe(timeout({ first: 5000, with: () => of(undefined) }));
+    });
+  }
+
+  private showAtElementOnceAdded(selector?: string) {
+    if (!selector || this.document.querySelector(selector)) {
+      return;
+    }
+
+    this.elementWait = this.elementAdded(selector)
+      .pipe(timeout({ first: 5000, with: () => EMPTY }))
+      .subscribe(() => this.tourDriver.resume(this.tourDriver.activeIndex()));
   }
 
   private toTourStep(step: OnboardingStep): TourDriverStep {
@@ -147,6 +163,7 @@ export class OnboardingService {
 
   private clearStep() {
     this.titleTranslation?.unsubscribe();
+    this.elementWait?.unsubscribe();
     this.stepComponent?.destroy();
     this.stepComponent = undefined;
   }
@@ -165,6 +182,8 @@ export class OnboardingService {
 
       this.route.navigate([step.navigateTo]);
     }
+
+    this.showAtElementOnceAdded(step.element);
 
     if (step.shouldClick) {
       this.tourDriver.clickActiveElement();
