@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { Translation, TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
@@ -12,8 +12,14 @@ import { TourDriverOptions, TourDriverService } from '../adapters/tour-driver.se
 import { TourPopover } from '../adapters/tour-popover';
 import { OnboardingService } from './onboarding.service';
 
+const onStepDestroyed = vi.fn();
+
 @Component({ template: 'Step content' })
-class StepComponent {}
+class StepComponent {
+  constructor() {
+    inject(DestroyRef).onDestroy(onStepDestroyed);
+  }
+}
 
 describe('OnboardingService', () => {
   let service: OnboardingService;
@@ -41,7 +47,7 @@ describe('OnboardingService', () => {
   const pressSkip = () => vi.mocked(popover.addButton).mock.lastCall![1]();
 
   beforeEach(() => {
-    vi.useFakeTimers();
+    onStepDestroyed.mockClear();
     vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
       callback(0);
       return 0;
@@ -87,28 +93,11 @@ describe('OnboardingService', () => {
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
-    vi.useRealTimers();
     localStorage.clear();
   });
 
   it('should be created', () => {
     expect(service).toBeTruthy();
-  });
-
-  describe('on initialize', () => {
-    it('should load the tour translations for the active language', () => {
-      expect(selectTranslation).toHaveBeenCalledWith('onboarding/en');
-    });
-
-    it('should listen for the tour translations until they are loaded', () => {
-      expect(tourTranslations.observed).toBe(true);
-    });
-
-    it('should stop listening once the tour translations are loaded', () => {
-      tourTranslations.next({ next: 'Next' });
-
-      expect(tourTranslations.observed).toBe(false);
-    });
   });
 
   describe('navigation', () => {
@@ -139,19 +128,37 @@ describe('OnboardingService', () => {
       ]);
     });
 
-    it('should not start the tour before its translations are loaded', async () => {
-      service.start();
-      await vi.advanceTimersByTimeAsync(500);
+    it('should not be running before it starts', () => {
+      expect(service.isRunning()).toBe(false);
+    });
 
-      expect(tourDriver.start).not.toHaveBeenCalled();
+    describe('while the translations load', () => {
+      beforeEach(() => {
+        service.start();
+      });
+
+      it('should load the tour translations for the active language', () => {
+        expect(selectTranslation).toHaveBeenCalledWith('onboarding/en');
+      });
+
+      it('should be running', () => {
+        expect(service.isRunning()).toBe(true);
+      });
+
+      it('should not start the tour yet', () => {
+        expect(tourDriver.start).not.toHaveBeenCalled();
+      });
     });
 
     describe('when the translations are loaded', () => {
-      beforeEach(async () => {
+      beforeEach(() => {
         localStorageService.setOnboardingStep(1);
         service.start();
         tourTranslations.next({ next: 'Next' });
-        await vi.advanceTimersByTimeAsync(100);
+      });
+
+      it('should stop listening for the tour translations', () => {
+        expect(tourTranslations.observed).toBe(false);
       });
 
       it('should start the tour at the saved step', () => {
@@ -160,9 +167,9 @@ describe('OnboardingService', () => {
 
       it('should describe each step to the tour', () => {
         expect(startedOptions().steps).toMatchObject([
-          { element: '#nav-help', side: 'right', canInteract: false },
-          { element: undefined, side: 'bottom', canInteract: false },
-          { element: undefined, side: 'bottom', canInteract: true },
+          { element: '#nav-help', side: 'right', canInteract: false, keyboardControl: true },
+          { element: undefined, side: 'bottom', canInteract: false, keyboardControl: true },
+          { element: undefined, side: 'bottom', canInteract: true, keyboardControl: false },
         ]);
       });
 
@@ -203,8 +210,23 @@ describe('OnboardingService', () => {
         expect(host.textContent).toBe('Step content');
       });
 
+      it('should remove the component of a step when the next step shows', () => {
+        renderStep(2);
+
+        renderStep(0);
+
+        expect(onStepDestroyed).toHaveBeenCalledTimes(1);
+      });
+
+      it('should remove the component of a step when the tour closes', () => {
+        renderStep(2);
+
+        startedOptions().onDestroyed();
+
+        expect(onStepDestroyed).toHaveBeenCalledTimes(1);
+      });
+
       it('should not offer to skip the tour during the setup', () => {
-        localStorageService.setOnboardingRunning(true);
         localStorageService.setOnboardingSetupStatus(true);
 
         renderStep(0);
@@ -214,7 +236,6 @@ describe('OnboardingService', () => {
 
       describe('when the tour is skipped', () => {
         beforeEach(() => {
-          localStorageService.setOnboardingRunning(true);
           localStorageService.setOnboardingSetupStatus(false);
           renderStep(0);
         });
@@ -231,6 +252,7 @@ describe('OnboardingService', () => {
 
           expect(tourDriver.resume).toHaveBeenCalledWith(2);
           expect(finishOnboardingTour).not.toHaveBeenCalled();
+          expect(service.isRunning()).toBe(true);
         });
 
         it('should finish the tour when the answer is yes', () => {
@@ -240,6 +262,20 @@ describe('OnboardingService', () => {
 
           expect(finishOnboardingTour).toHaveBeenCalledTimes(1);
           expect(localStorageService.getOnboaringTourStatus()).toBe(false);
+          expect(service.isRunning()).toBe(false);
+        });
+      });
+
+      describe('when the user presses Done on the last step', () => {
+        beforeEach(async () => {
+          const doneButtonChannel = new BroadcastChannel('tour_finished');
+          doneButtonChannel.postMessage('finished');
+          doneButtonChannel.close();
+          await vi.waitFor(() => expect(finishOnboardingTour).toHaveBeenCalled());
+        });
+
+        it('should end the tour', () => {
+          expect(service.isRunning()).toBe(false);
         });
       });
     });

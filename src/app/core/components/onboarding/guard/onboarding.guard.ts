@@ -3,19 +3,17 @@ import { inject } from '@angular/core';
 import { map, tap } from 'rxjs';
 import { OnboardingValidationResult } from 'app/shared/interfaces/onboarding-validation-result';
 import { OnboardingService } from '../services/onboarding.service';
-import { LocalStorageService } from 'app/core/services/local-storage.service';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
 import { ONBOARDING_SETUP_STEPS } from '../steps/onboarding_setup_steps';
 import { ONBOARDING_COMPLETE_TOUR_STEPS } from '../steps/onboarding_complete_tour_steps';
 
 export const onboardingGuard: CanActivateFn = () => {
-  const localStorageService = inject(LocalStorageService);
+  const onboarding = inject(OnboardingService);
 
-  if (localStorageService.getOnboardingRunning()) {
+  if (onboarding.isRunning()) {
     return true;
   }
 
-  const onboarding = inject(OnboardingService);
   const onboardingSetupService = inject(OnboardingSetupService);
   const handleOnboard = ({
     isSetupPending,
@@ -31,7 +29,6 @@ export const onboardingGuard: CanActivateFn = () => {
 
     if (isSetupPending || isApplicationTourPending) {
       onboarding.start();
-      localStorageService.setOnboardingRunning(true);
     }
   };
 

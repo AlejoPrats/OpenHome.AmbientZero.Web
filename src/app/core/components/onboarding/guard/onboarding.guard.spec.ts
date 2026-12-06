@@ -1,16 +1,16 @@
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRouteSnapshot, CanActivateFn, RouterStateSnapshot } from '@angular/router';
 import { firstValueFrom, Observable, Subject } from 'rxjs';
-import { LocalStorageService } from 'app/core/services/local-storage.service';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
 import { OnboardingValidationResult } from 'app/shared/interfaces/onboarding-validation-result';
 import { OnboardingService } from '../services/onboarding.service';
 import { ONBOARDING_SETUP_STEPS } from '../steps/onboarding_setup_steps';
 import { ONBOARDING_COMPLETE_TOUR_STEPS } from '../steps/onboarding_complete_tour_steps';
-
 import { onboardingGuard } from './onboarding.guard';
 
 describe('onboardingGuard', () => {
+  let isRunning: ReturnType<typeof vi.fn>;
+  let loadOnboardingStatus: ReturnType<typeof vi.fn>;
   const executeGuard: CanActivateFn = (...guardParameters) =>
     TestBed.runInInjectionContext(() => onboardingGuard(...guardParameters));
   let status: Subject<OnboardingValidationResult>;
@@ -23,7 +23,9 @@ describe('onboardingGuard', () => {
     );
 
   beforeEach(() => {
+    isRunning = vi.fn(() => false);
     status = new Subject();
+    loadOnboardingStatus = vi.fn(() => status.asObservable());
     start = vi.fn();
     addStepCollection = vi.fn();
 
@@ -31,15 +33,11 @@ describe('onboardingGuard', () => {
       providers: [
         {
           provide: OnboardingService,
-          useValue: { start, addStepCollection, hasSteps: vi.fn(() => false) },
-        },
-        {
-          provide: LocalStorageService,
-          useValue: { getOnboardingRunning: vi.fn(() => false), setOnboardingRunning: vi.fn() },
+          useValue: { isRunning, start, addStepCollection, hasSteps: vi.fn(() => false) },
         },
         {
           provide: OnboardingSetupService,
-          useValue: { loadOnboardingStatus: () => status.asObservable() },
+          useValue: { loadOnboardingStatus },
         },
       ],
     });
@@ -118,6 +116,23 @@ describe('onboardingGuard', () => {
 
     it('should not start the onboarding', () => {
       expect(start).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('while the onboarding is running', () => {
+    beforeEach(() => {
+      isRunning.mockReturnValue(true);
+    });
+
+    it('should not start the onboarding again', () => {
+      executeGuard({} as ActivatedRouteSnapshot, {} as RouterStateSnapshot);
+
+      expect(loadOnboardingStatus).not.toHaveBeenCalled();
+      expect(start).not.toHaveBeenCalled();
+    });
+
+    it('should allow the navigation', () => {
+      expect(executeGuard({} as ActivatedRouteSnapshot, {} as RouterStateSnapshot)).toBe(true);
     });
   });
 });

@@ -134,23 +134,6 @@ export class LocalStorageService {
   }
   //#endregion
 
-  //#region Onboarding Running
-  getOnboardingRunning(): boolean {
-    const onboarding_running = localStorage.getItem(STORAGE_KEYS.ONBOARDING_RUNNING);
-
-    if (onboarding_running === null) {
-      return false;
-    }
-
-    return onboarding_running === 'true';
-  }
-
-  setOnboardingRunning(onboardingRunning: boolean) {
-    localStorage.setItem(STORAGE_KEYS.ONBOARDING_RUNNING, onboardingRunning.toString());
-  }
-
-  //#endregion
-
   //#region Onboarding Step
 
   getOnboardingStep(): number {
@@ -174,7 +157,6 @@ export class LocalStorageService {
     localStorage.removeItem(STORAGE_KEYS.ONBOARDING_STEP);
     localStorage.removeItem(STORAGE_KEYS.ONBOARDING_TOUR_DATA);
     localStorage.removeItem(STORAGE_KEYS.ONBOARDING_TOUR_DATAMODE);
-    localStorage.removeItem(STORAGE_KEYS.ONBOARDING_RUNNING);
     localStorage.setItem(STORAGE_KEYS.ONBOARDING_TOUR_PENDING, 'false');
   }
   //#endregion

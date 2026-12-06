@@ -42,27 +42,13 @@
   text-overflow: ellipsis;
 }
 
-.table-row-form:has(> .cell-field tui-textfield) {
-  flex-direction: column;
-  align-items: stretch;
-}
-
-.table-row-form:has(> .cell-field):not(:has(> .cell-field tui-textfield)) {
+.table-row-form:has(> .cell-field) {
   justify-content: space-between;
 }
 
 .header-form:has(> .table-top-controls) {
   flex-direction: column;
   align-items: stretch;
-}
-
-.table-top-controls {
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-
-.cell-container.table-scroll {
-  min-inline-size: 0;
 }
 
 footer.advancedSettings {
@@ -80,10 +66,6 @@ footer.advancedSettings {
   margin-top: 45px;
 }
 
-.page-scroll-container {
-  height: 100%;
-}
-
 .desktop-layout({
   .header-form {
     flex-wrap: nowrap;
@@ -94,13 +76,7 @@ footer.advancedSettings {
     align-items: center;
   }
 
-  .table-top-controls {
-    flex-wrap: nowrap;
-    justify-content: normal;
-  }
-
-  .table-row-form:has(> .cell-field tui-textfield),
-  .table-row-form:has(> .cell-field):not(:has(> .cell-field tui-textfield)) {
+  .table-row-form:has(> .cell-field) {
     flex-direction: row;
     align-items: center;
     justify-content: normal;
@@ -114,25 +90,10 @@ footer.advancedSettings {
     }
   }
 
-  .force-update-container {
-    padding-top: 15px;
-  }
-
-  .footer-buttons {
-    margin-top: 30px;
-    display: flex;
-    flex-direction: row-reverse;
-    gap: 20px;
-  }
-
   .table-top-controls {
     gap: 20px;
     display: flex;
     flex-direction: row-reverse;
     flex: 1;
-  }
-
-  app-network-scan-modal .table-scroll > .flex-table {
-    min-inline-size: 0;
   }
 });

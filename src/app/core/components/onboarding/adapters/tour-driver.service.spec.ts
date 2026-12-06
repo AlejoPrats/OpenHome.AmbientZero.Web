@@ -16,6 +16,8 @@ describe('TourDriverService', () => {
     | 'destroy'
     | 'getActiveIndex'
     | 'getActiveElement'
+    | 'getConfig'
+    | 'setConfig'
   >;
   let createDriver: ReturnType<typeof vi.fn<(config?: Config) => Driver>>;
   let options: TourDriverOptions;
@@ -31,6 +33,8 @@ describe('TourDriverService', () => {
       destroy: vi.fn(),
       getActiveIndex: vi.fn(() => 3),
       getActiveElement: vi.fn(),
+      getConfig: vi.fn(() => ({ animate: true })),
+      setConfig: vi.fn(),
     };
     createDriver = vi.fn(() => driver as Driver);
     options = {
@@ -41,6 +45,7 @@ describe('TourDriverService', () => {
           description: 'Description',
           side: 'right',
           canInteract: false,
+          keyboardControl: false,
           onRender: vi.fn(),
         },
       ],
@@ -176,6 +181,19 @@ describe('TourDriverService', () => {
       });
 
       expect(driver.refresh).toHaveBeenCalledTimes(1);
+    });
+
+    it('should apply the keyboard control of a step when it is highlighted', () => {
+      config().steps![0].onHighlightStarted!(undefined, config().steps![0], {
+        config: config(),
+        state: {},
+        driver: driver as Driver,
+      });
+
+      expect(driver.setConfig).toHaveBeenCalledExactlyOnceWith({
+        animate: true,
+        allowKeyboardControl: false,
+      });
     });
 
     it('should report the active step', () => {

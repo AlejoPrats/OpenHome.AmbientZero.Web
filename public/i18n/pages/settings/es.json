@@ -6,6 +6,8 @@
     "take-the-tour": "Hacer el recorrido",
     "save": "Guardar",
     "saved": "Configuración guardada correctamente",
+    "select-timezone": "Selecciona tu zona horaria",
+    "select-display-unit": "Selecciona tu unidad de temperatura preferida",
     "not-saved": "No se pudo guardar la configuración",
     "success": "Éxito",
     "error": "Error"
