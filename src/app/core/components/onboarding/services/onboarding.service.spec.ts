@@ -265,6 +265,19 @@ describe('OnboardingService', () => {
           expect(service.isRunning()).toBe(false);
         });
       });
+
+      describe('when the user presses Done on the last step', () => {
+        beforeEach(async () => {
+          const doneButtonChannel = new BroadcastChannel('tour_finished');
+          doneButtonChannel.postMessage('finished');
+          doneButtonChannel.close();
+          await vi.waitFor(() => expect(finishOnboardingTour).toHaveBeenCalled());
+        });
+
+        it('should end the tour', () => {
+          expect(service.isRunning()).toBe(false);
+        });
+      });
     });
   });
 });
