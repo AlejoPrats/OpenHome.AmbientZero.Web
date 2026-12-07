@@ -46,7 +46,7 @@ describe('OnboardingService', () => {
     | 'setDescription'
     | 'setPreviousLabel'
     | 'setNextLabel'
-    | 'setDoneLabel'
+    | 'isLast'
     | 'addButton'
     | 'replaceContent'
   >;
@@ -89,7 +89,7 @@ describe('OnboardingService', () => {
       setDescription: vi.fn(),
       setPreviousLabel: vi.fn(),
       setNextLabel: vi.fn(),
-      setDoneLabel: vi.fn(),
+      isLast: false,
       addButton: vi.fn(() => skipButton),
       replaceContent: vi.fn(() => host),
     };
@@ -260,9 +260,10 @@ describe('OnboardingService', () => {
       });
 
       it('should show the finish text on the last step', () => {
-        renderStep(2);
+        popover = { ...popover, isLast: true };
+        renderStep(0);
 
-        expect(popover.setDoneLabel).toHaveBeenCalledWith('en.finish');
+        expect(popover.setNextLabel).toHaveBeenCalledWith('en.finish');
       });
 
       describe('when the language changes during a step', () => {

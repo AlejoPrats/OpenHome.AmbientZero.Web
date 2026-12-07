@@ -1,7 +1,10 @@
 import type { PopoverDOM } from 'driver.js';
 
 export class TourPopover {
-  constructor(private readonly popover: PopoverDOM) {}
+  constructor(
+    private readonly popover: PopoverDOM,
+    readonly isLast: boolean,
+  ) {}
 
   setTheme(theme: 'light' | 'dark'): void {
     this.popover.wrapper.setAttribute('tuiTheme', theme);
@@ -12,11 +15,10 @@ export class TourPopover {
   }
 
   setNextLabel(label: string): void {
-    this.popover.nextButton.setAttribute('aria-label', label);
-  }
+    if (this.isLast) {
+      this.popover.nextButton.textContent = label;
+    }
 
-  setDoneLabel(label: string): void {
-    this.popover.nextButton.textContent = label;
     this.popover.nextButton.setAttribute('aria-label', label);
   }
 

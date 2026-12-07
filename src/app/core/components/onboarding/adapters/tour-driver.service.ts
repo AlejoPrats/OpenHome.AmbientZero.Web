@@ -84,8 +84,8 @@ export class TourDriverService {
         title: step.title,
         description: step.description,
         side: step.side,
-        onPopoverRender: (popover) => {
-          const tourPopover = new TourPopover(popover);
+        onPopoverRender: (popover, { driver }) => {
+          const tourPopover = new TourPopover(popover, driver.isLastStep());
           step.onRender(tourPopover);
           tourPopover.focusNextButton();
         },

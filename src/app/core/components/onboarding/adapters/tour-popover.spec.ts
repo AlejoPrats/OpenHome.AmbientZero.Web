@@ -19,7 +19,8 @@ describe('TourPopover', () => {
       closeButton: document.createElement('button'),
       footerButtons: document.createElement('span'),
     };
-    tourPopover = new TourPopover(popover);
+    popover.nextButton.textContent = '→';
+    tourPopover = new TourPopover(popover, false);
   });
 
   it('should apply the given theme', () => {
@@ -40,11 +41,25 @@ describe('TourPopover', () => {
     expect(popover.nextButton.getAttribute('aria-label')).toBe('Next');
   });
 
-  it('should show the done text on the next button', () => {
-    tourPopover.setDoneLabel('Finish');
+  it('should keep the arrow on the next button', () => {
+    tourPopover.setNextLabel('Next');
 
-    expect(popover.nextButton.textContent).toBe('Finish');
-    expect(popover.nextButton.getAttribute('aria-label')).toBe('Finish');
+    expect(popover.nextButton.textContent).toBe('→');
+  });
+
+  describe('on the last step', () => {
+    beforeEach(() => {
+      tourPopover = new TourPopover(popover, true);
+      tourPopover.setNextLabel('Finish');
+    });
+
+    it('should show the label on the next button', () => {
+      expect(popover.nextButton.textContent).toBe('Finish');
+    });
+
+    it('should name the next button with the label', () => {
+      expect(popover.nextButton.getAttribute('aria-label')).toBe('Finish');
+    });
   });
 
   it('should show the description as plain text', () => {

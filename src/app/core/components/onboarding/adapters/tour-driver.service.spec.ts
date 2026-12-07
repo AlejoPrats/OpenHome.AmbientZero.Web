@@ -18,6 +18,7 @@ describe('TourDriverService', () => {
     | 'getActiveElement'
     | 'getConfig'
     | 'setConfig'
+    | 'isLastStep'
   >;
   let createDriver: ReturnType<typeof vi.fn<(config?: Config) => Driver>>;
   let options: TourDriverOptions;
@@ -35,6 +36,7 @@ describe('TourDriverService', () => {
       getActiveElement: vi.fn(),
       getConfig: vi.fn(() => ({ animate: true })),
       setConfig: vi.fn(),
+      isLastStep: vi.fn(() => true),
     };
     createDriver = vi.fn(() => driver as Driver);
     options = {
@@ -124,6 +126,24 @@ describe('TourDriverService', () => {
       );
 
       expect(options.steps[0].onRender).toHaveBeenCalledWith(expect.any(TourPopover));
+    });
+
+    it('should tell a step whether it is the last one', () => {
+      config().steps![0].popover!.onPopoverRender!(
+        {
+          previousButton: document.createElement('button'),
+          nextButton: document.createElement('button'),
+        } as PopoverDOM,
+        {
+          config: config(),
+          state: {},
+          driver: driver as Driver,
+        },
+      );
+
+      expect(options.steps[0].onRender).toHaveBeenCalledWith(
+        expect.objectContaining({ isLast: true }),
+      );
     });
 
     it('should place the popover again once its element is highlighted', () => {

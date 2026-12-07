@@ -104,9 +104,7 @@ export class OnboardingService {
   private startTour() {
     this.tourDriver.start(
       {
-        steps: this.steps.map((step, index, steps) =>
-          this.toTourStep(step, index === steps.length - 1),
-        ),
+        steps: this.steps.map((step) => this.toTourStep(step)),
         onDestroyed: () => this.clearStep(),
       },
       this.localStorageService.getOnboardingStep(),
@@ -148,7 +146,7 @@ export class OnboardingService {
       .subscribe(() => this.tourDriver.resume(this.tourDriver.activeIndex()));
   }
 
-  private toTourStep(step: OnboardingStep, isLast: boolean): TourDriverStep {
+  private toTourStep(step: OnboardingStep): TourDriverStep {
     return {
       element: step.element,
       title: this.t(step.title),
@@ -156,7 +154,7 @@ export class OnboardingService {
       side: step.position ?? 'bottom',
       canInteract: step.canInteract ?? false,
       keyboardControl: !step.component,
-      onRender: (popover) => this.renderStep(step, popover, isLast),
+      onRender: (popover) => this.renderStep(step, popover),
     };
   }
 
@@ -171,7 +169,7 @@ export class OnboardingService {
     this.stepComponent = undefined;
   }
 
-  private renderStep(step: OnboardingStep, popover: TourPopover, isLast: boolean) {
+  private renderStep(step: OnboardingStep, popover: TourPopover) {
     this.clearStep();
 
     if (step.navigateTo) {
@@ -199,29 +197,23 @@ export class OnboardingService {
       this.mountComponent(step.component, popover.replaceContent());
     }
 
-    this.followLanguage(step, popover, isLast, skipButton);
+    this.followLanguage(step, popover, skipButton);
   }
 
   private followLanguage(
     step: OnboardingStep,
     popover: TourPopover,
-    isLast: boolean,
     skipButton?: HTMLButtonElement,
   ) {
     const description = step.component ? undefined : step.description;
-    const keys = [step.title, 'back', isLast ? 'finish' : 'next', 'skip-tour'];
+    const keys = [step.title, 'back', popover.isLast ? 'finish' : 'next', 'skip-tour'];
 
     this.stepTranslation = this.transloco
       .selectTranslate<string[]>(description ? [...keys, description] : keys, {}, 'onboarding')
       .subscribe(([title, back, next, skip, translatedDescription]) => {
         popover.setTitle(title);
         popover.setPreviousLabel(back);
-
-        if (isLast) {
-          popover.setDoneLabel(next);
-        } else {
-          popover.setNextLabel(next);
-        }
+        popover.setNextLabel(next);
 
         if (skipButton) {
           skipButton.textContent = skip;
