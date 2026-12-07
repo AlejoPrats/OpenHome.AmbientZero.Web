@@ -86,20 +86,8 @@ describe('TourDriverService', () => {
       expect(service.activeIndex()).toBe(0);
     });
 
-    it('should not load the tour library', () => {
+    it('should not download the tour library until the tour starts', () => {
       expect(loadDriver).not.toHaveBeenCalled();
-    });
-  });
-
-  describe('when the tour stops while the tour library loads', () => {
-    beforeEach(async () => {
-      const starting = service.start(options, 2);
-      service.stop();
-      await starting;
-    });
-
-    it('should not open the tour', () => {
-      expect(createDriver).not.toHaveBeenCalled();
     });
   });
 

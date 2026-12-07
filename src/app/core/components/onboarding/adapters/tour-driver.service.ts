@@ -27,13 +27,9 @@ export class TourDriverService {
   private readonly loadDriver = inject(DRIVER_LOADER);
   private readonly localstorageService = inject(LocalStorageService);
   private driver?: Driver;
-  private startRequest = 0;
 
   async start(options: TourDriverOptions, stepIndex: number): Promise<void> {
-    const request = ++this.startRequest;
     const createDriver = await this.loadDriver();
-    if (request !== this.startRequest) return;
-
     const channel = new BroadcastChannel(BROADCAST_CHANNEL.TOUR_FINISH_CHANNEL);
     this.driver = createDriver({
       animate: true,
@@ -64,7 +60,6 @@ export class TourDriverService {
   }
 
   stop(): void {
-    this.startRequest++;
     this.driver?.destroy();
   }
 
