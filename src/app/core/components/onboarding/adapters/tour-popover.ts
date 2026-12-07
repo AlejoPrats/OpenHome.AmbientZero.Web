@@ -31,7 +31,7 @@ export class TourPopover {
   }
 
   setDescription(description: string): void {
-    this.popover.description.textContent = description;
+    this.popover.description.innerHTML = description;
   }
 
   addButton(label: string, onClick: () => void): HTMLButtonElement {

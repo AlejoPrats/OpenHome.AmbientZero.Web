@@ -62,10 +62,10 @@ describe('TourPopover', () => {
     });
   });
 
-  it('should show the description as plain text', () => {
+  it('should show the formatting of the description', () => {
     tourPopover.setDescription('<b>Description</b>');
 
-    expect(popover.description.textContent).toBe('<b>Description</b>');
+    expect(popover.description.querySelector('b')?.textContent).toBe('Description');
   });
 
   it('should focus the next button once the popover is shown', async () => {
