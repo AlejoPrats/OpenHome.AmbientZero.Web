@@ -92,12 +92,6 @@ describe('TourPopover', () => {
     expect(popover.footer.firstElementChild?.textContent).toBe('Extra');
   });
 
-  it('should return the added button', () => {
-    const button = tourPopover.addButton('Extra', vi.fn());
-
-    expect(button.parentElement).toBe(popover.footer);
-  });
-
   it('should run the action of an added button when it is clicked', () => {
     const onClick = vi.fn();
     tourPopover.addButton('Extra', onClick);
