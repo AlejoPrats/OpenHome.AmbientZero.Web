@@ -34,6 +34,8 @@ import { ONBOARDING_SETUP_STEPS } from '../steps/onboarding_setup_steps';
 import { BROADCAST_CHANNEL } from 'app/core/constants/broadcast-channel.constants';
 import { ThemeService } from 'app/core/services/theme.service';
 
+const ELEMENT_WAIT_MS = 3000;
+
 @Injectable({ providedIn: 'root' })
 export class OnboardingService {
   private route = inject(Router);
@@ -119,7 +121,9 @@ export class OnboardingService {
       return of(undefined);
     }
 
-    return this.elementAdded(selector).pipe(timeout({ first: 5000, with: () => of(undefined) }));
+    return this.elementAdded(selector).pipe(
+      timeout({ first: ELEMENT_WAIT_MS, with: () => of(undefined) }),
+    );
   }
 
   private elementAdded(selector: string): Observable<void> {
@@ -141,7 +145,7 @@ export class OnboardingService {
     }
 
     this.elementWait = this.elementAdded(selector)
-      .pipe(timeout({ first: 5000, with: () => EMPTY }))
+      .pipe(timeout({ first: ELEMENT_WAIT_MS, with: () => EMPTY }))
       .subscribe(() => this.tourDriver.resume(this.tourDriver.activeIndex()));
   }
 

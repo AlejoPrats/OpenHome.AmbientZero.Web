@@ -180,7 +180,7 @@ describe('OnboardingService', () => {
       });
 
       it('should start the tour anyway when the element never shows up', async () => {
-        await vi.advanceTimersByTimeAsync(5000);
+        await vi.advanceTimersByTimeAsync(3000);
 
         expect(tourDriver.start).toHaveBeenCalledTimes(1);
       });
@@ -279,7 +279,7 @@ describe('OnboardingService', () => {
         });
 
         it('should keep the step where it is when the element never shows up', async () => {
-          await vi.advanceTimersByTimeAsync(5000);
+          await vi.advanceTimersByTimeAsync(3000);
           document.body.append(firstStepTarget);
           await vi.advanceTimersByTimeAsync(0);
 
