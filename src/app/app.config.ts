@@ -24,7 +24,7 @@ export const appConfig: ApplicationConfig = {
     provideTaigaLanguage(),
     provideHttpClient(withFetch(), withInterceptors(httpInterceptors)),
     provideEchartsCore({
-      echarts: () => import('echarts'),
+      echarts: () => import('./features/pages/temperature-chart/echarts/echarts-core'),
     }),
     provideTransloco({
       config: {
