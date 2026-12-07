@@ -19,9 +19,6 @@ export interface TourDriverStep {
 
 export interface TourDriverOptions {
   steps: TourDriverStep[];
-  nextLabel: string;
-  previousLabel: string;
-  doneLabel: string;
   onDestroyed: () => void;
 }
 
@@ -38,20 +35,13 @@ export class TourDriverService {
       allowClose: false,
       nextBtnText: '→',
       prevBtnText: '←',
-      doneBtnText: options.doneLabel,
       onDoneClick: () => {
         channel.postMessage('finished');
         channel.close();
       },
       onHighlighted: () => this.driver?.refresh(),
       onDestroyed: options.onDestroyed,
-      steps: options.steps.map((step, index, steps) =>
-        this.toDriveStep(
-          step,
-          options.previousLabel,
-          index === steps.length - 1 ? options.doneLabel : options.nextLabel,
-        ),
-      ),
+      steps: options.steps.map((step) => this.toDriveStep(step)),
     });
     this.driver.drive(stepIndex);
   }
@@ -85,7 +75,7 @@ export class TourDriverService {
     this.driver?.setConfig({ ...this.driver.getConfig(), allowKeyboardControl });
   }
 
-  private toDriveStep(step: TourDriverStep, previousLabel: string, nextLabel: string): DriveStep {
+  private toDriveStep(step: TourDriverStep): DriveStep {
     return {
       element: step.element,
       disableActiveInteraction: !step.canInteract,
@@ -94,10 +84,8 @@ export class TourDriverService {
         title: step.title,
         description: step.description,
         side: step.side,
-        onPopoverRender: (popover) => {
-          const tourPopover = new TourPopover(popover);
-          tourPopover.setPreviousLabel(previousLabel);
-          tourPopover.setNextLabel(nextLabel);
+        onPopoverRender: (popover, { driver }) => {
+          const tourPopover = new TourPopover(popover, driver.isLastStep());
           step.onRender(tourPopover);
           tourPopover.focusNextButton();
         },

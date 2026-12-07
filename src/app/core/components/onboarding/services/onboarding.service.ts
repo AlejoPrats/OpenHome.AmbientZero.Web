@@ -49,7 +49,7 @@ export class OnboardingService {
   private onboardingSetupService = inject(OnboardingSetupService);
   private appRef = inject(ApplicationRef);
   private theme = inject(ThemeService);
-  private titleTranslation?: Subscription;
+  private stepTranslation?: Subscription;
   private elementWait?: Subscription;
   private channel = new BroadcastChannel(BROADCAST_CHANNEL.TOUR_FINISH_CHANNEL);
   private stepComponent?: ComponentRef<unknown>;
@@ -105,9 +105,6 @@ export class OnboardingService {
     this.tourDriver.start(
       {
         steps: this.steps.map((step) => this.toTourStep(step)),
-        nextLabel: this.t('next'),
-        previousLabel: this.t('back'),
-        doneLabel: this.t('finish'),
         onDestroyed: () => this.clearStep(),
       },
       this.localStorageService.getOnboardingStep(),
@@ -166,7 +163,7 @@ export class OnboardingService {
   }
 
   private clearStep() {
-    this.titleTranslation?.unsubscribe();
+    this.stepTranslation?.unsubscribe();
     this.elementWait?.unsubscribe();
     this.stepComponent?.destroy();
     this.stepComponent = undefined;
@@ -174,9 +171,6 @@ export class OnboardingService {
 
   private renderStep(step: OnboardingStep, popover: TourPopover) {
     this.clearStep();
-    this.titleTranslation = this.transloco
-      .selectTranslate(step.title, {}, 'onboarding')
-      .subscribe((title) => popover.setTitle(title));
 
     if (step.navigateTo) {
       if (step.data) {
@@ -193,15 +187,42 @@ export class OnboardingService {
       this.tourDriver.clickActiveElement();
     }
 
-    if (!this.localStorageService.getOnboaringSetupStatus()) {
-      popover.addButton(this.t('skip-tour'), () => this.confirmSkip());
-    }
+    const skipButton = this.localStorageService.getOnboaringSetupStatus()
+      ? undefined
+      : popover.addButton(this.t('skip-tour'), () => this.confirmSkip());
 
     popover.setTheme(this.theme.resolvedTheme());
 
     if (step.component) {
       this.mountComponent(step.component, popover.replaceContent());
     }
+
+    this.followLanguage(step, popover, skipButton);
+  }
+
+  private followLanguage(
+    step: OnboardingStep,
+    popover: TourPopover,
+    skipButton?: HTMLButtonElement,
+  ) {
+    const description = step.component ? undefined : step.description;
+    const keys = [step.title, 'back', popover.isLast ? 'finish' : 'next', 'skip-tour'];
+
+    this.stepTranslation = this.transloco
+      .selectTranslate<string[]>(description ? [...keys, description] : keys, {}, 'onboarding')
+      .subscribe(([title, back, next, skip, translatedDescription]) => {
+        popover.setTitle(title);
+        popover.setPreviousLabel(back);
+        popover.setNextLabel(next);
+
+        if (skipButton) {
+          skipButton.textContent = skip;
+        }
+
+        if (description) {
+          popover.setDescription(translatedDescription);
+        }
+      });
   }
 
   private confirmSkip() {

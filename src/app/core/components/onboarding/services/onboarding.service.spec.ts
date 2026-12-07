@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { Translation, TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 import { TuiResponsiveDialogService } from '@taiga-ui/addon-mobile';
-import { EMPTY, of, Subject } from 'rxjs';
+import { BehaviorSubject, EMPTY, map, of, Subject } from 'rxjs';
 
 import { LocalStorageService } from 'app/core/services/local-storage.service';
 import { ThemeService } from 'app/core/services/theme.service';
@@ -39,9 +39,21 @@ describe('OnboardingService', () => {
     activeIndex: ReturnType<typeof vi.fn>;
     clickActiveElement: ReturnType<typeof vi.fn>;
   };
-  let popover: Pick<TourPopover, 'setTheme' | 'setTitle' | 'addButton' | 'replaceContent'>;
+  let popover: Pick<
+    TourPopover,
+    | 'setTheme'
+    | 'setTitle'
+    | 'setDescription'
+    | 'setPreviousLabel'
+    | 'setNextLabel'
+    | 'isLast'
+    | 'addButton'
+    | 'replaceContent'
+  >;
   let host: HTMLElement;
   let firstStepTarget: HTMLElement;
+  let skipButton: HTMLButtonElement;
+  let language: BehaviorSubject<string>;
 
   const startedOptions = () => tourDriver.start.mock.lastCall![0];
   const renderStep = (index: number) =>
@@ -69,10 +81,16 @@ describe('OnboardingService', () => {
       clickActiveElement: vi.fn(),
     };
     host = document.createElement('div');
+    skipButton = document.createElement('button');
+    language = new BehaviorSubject('en');
     popover = {
       setTheme: vi.fn(),
       setTitle: vi.fn(),
-      addButton: vi.fn(),
+      setDescription: vi.fn(),
+      setPreviousLabel: vi.fn(),
+      setNextLabel: vi.fn(),
+      isLast: false,
+      addButton: vi.fn(() => skipButton),
       replaceContent: vi.fn(() => host),
     };
 
@@ -88,7 +106,14 @@ describe('OnboardingService', () => {
     });
     const transloco = TestBed.inject(TranslocoService);
     selectTranslation = vi.spyOn(transloco, 'selectTranslation').mockReturnValue(tourTranslations);
-    vi.spyOn(transloco, 'selectTranslate').mockImplementation((key) => of(`translated.${key}`));
+    vi.spyOn(transloco, 'selectTranslate').mockImplementation(
+      (key) =>
+        language.pipe(
+          map((lang) =>
+            Array.isArray(key) ? key.map((item) => `${lang}.${item}`) : `${lang}.${key}`,
+          ),
+        ) as never,
+    );
     localStorageService = TestBed.inject(LocalStorageService);
     service = TestBed.inject(OnboardingService);
   });
@@ -212,7 +237,67 @@ describe('OnboardingService', () => {
       it('should show the translated title of a step', () => {
         renderStep(0);
 
-        expect(popover.setTitle).toHaveBeenCalledWith('translated.help-nav');
+        expect(popover.setTitle).toHaveBeenCalledWith('en.help-nav');
+      });
+
+      it('should show the translated description of a step', () => {
+        renderStep(0);
+
+        expect(popover.setDescription).toHaveBeenCalledWith('en.help-nav-desc');
+      });
+
+      it('should keep the component of a step in place of its description', () => {
+        renderStep(2);
+
+        expect(popover.setDescription).not.toHaveBeenCalled();
+      });
+
+      it('should name the back and next buttons of a step', () => {
+        renderStep(0);
+
+        expect(popover.setPreviousLabel).toHaveBeenCalledWith('en.back');
+        expect(popover.setNextLabel).toHaveBeenCalledWith('en.next');
+      });
+
+      it('should show the finish text on the last step', () => {
+        popover = { ...popover, isLast: true };
+        renderStep(0);
+
+        expect(popover.setNextLabel).toHaveBeenCalledWith('en.finish');
+      });
+
+      describe('when the language changes during a step', () => {
+        beforeEach(() => {
+          localStorageService.setOnboardingSetupStatus(false);
+          renderStep(0);
+          language.next('es');
+        });
+
+        it('should show the title in the new language', () => {
+          expect(popover.setTitle).toHaveBeenLastCalledWith('es.help-nav');
+        });
+
+        it('should show the description in the new language', () => {
+          expect(popover.setDescription).toHaveBeenLastCalledWith('es.help-nav-desc');
+        });
+
+        it('should name the back and next buttons in the new language', () => {
+          expect(popover.setPreviousLabel).toHaveBeenLastCalledWith('es.back');
+          expect(popover.setNextLabel).toHaveBeenLastCalledWith('es.next');
+        });
+
+        it('should label the skip button in the new language', () => {
+          expect(skipButton.textContent).toBe('es.skip-tour');
+        });
+      });
+
+      it('should stop following the language once the tour closes', () => {
+        renderStep(0);
+        startedOptions().onDestroyed();
+
+        language.next('es');
+
+        expect(popover.setTitle).not.toHaveBeenCalledWith('es.help-nav');
       });
 
       it('should show a step in the app theme', () => {

@@ -1,7 +1,10 @@
 import type { PopoverDOM } from 'driver.js';
 
 export class TourPopover {
-  constructor(private readonly popover: PopoverDOM) {}
+  constructor(
+    private readonly popover: PopoverDOM,
+    readonly isLast: boolean,
+  ) {}
 
   setTheme(theme: 'light' | 'dark'): void {
     this.popover.wrapper.setAttribute('tuiTheme', theme);
@@ -12,6 +15,10 @@ export class TourPopover {
   }
 
   setNextLabel(label: string): void {
+    if (this.isLast) {
+      this.popover.nextButton.textContent = label;
+    }
+
     this.popover.nextButton.setAttribute('aria-label', label);
   }
 
@@ -23,12 +30,17 @@ export class TourPopover {
     this.popover.title.textContent = title;
   }
 
-  addButton(label: string, onClick: () => void): void {
+  setDescription(description: string): void {
+    this.popover.description.innerHTML = description;
+  }
+
+  addButton(label: string, onClick: () => void): HTMLButtonElement {
     const button = document.createElement('button');
     button.textContent = label;
     button.className = 'onboarding-popover-footer-button';
     button.onclick = onClick;
     this.popover.footer.prepend(button);
+    return button;
   }
 
   replaceContent(): HTMLElement {
