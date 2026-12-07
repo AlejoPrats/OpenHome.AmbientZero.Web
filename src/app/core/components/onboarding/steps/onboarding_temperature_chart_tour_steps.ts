@@ -3,6 +3,7 @@ import { OnboardingStep } from '../models/onboarding-step';
 
 export const ONBOARDING_TEMPERATURE_CHART_TOUR_STEPS: OnboardingStep[] = [
   {
+    element: '#nav-temperature-chart',
     title: 'temperature-chart',
     description: 'temperature-chart-desc',
     navigateTo: '/chart',

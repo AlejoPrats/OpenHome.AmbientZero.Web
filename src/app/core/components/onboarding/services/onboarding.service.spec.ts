@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { Translation, TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 import { TuiResponsiveDialogService } from '@taiga-ui/addon-mobile';
-import { of, Subject } from 'rxjs';
+import { EMPTY, of, Subject } from 'rxjs';
 
 import { LocalStorageService } from 'app/core/services/local-storage.service';
 import { ThemeService } from 'app/core/services/theme.service';
@@ -27,6 +27,7 @@ describe('OnboardingService', () => {
   let tourTranslations: Subject<Translation>;
   let selectTranslation: ReturnType<typeof vi.spyOn>;
   let navigate: ReturnType<typeof vi.fn>;
+  let navigateByUrl: ReturnType<typeof vi.fn>;
   let finishOnboardingTour: ReturnType<typeof vi.fn>;
   let openDialog: ReturnType<typeof vi.fn>;
   let tourDriver: {
@@ -40,6 +41,7 @@ describe('OnboardingService', () => {
   };
   let popover: Pick<TourPopover, 'setTheme' | 'setTitle' | 'addButton' | 'replaceContent'>;
   let host: HTMLElement;
+  let firstStepTarget: HTMLElement;
 
   const startedOptions = () => tourDriver.start.mock.lastCall![0];
   const renderStep = (index: number) =>
@@ -54,6 +56,7 @@ describe('OnboardingService', () => {
     });
     tourTranslations = new Subject<Translation>();
     navigate = vi.fn();
+    navigateByUrl = vi.fn();
     finishOnboardingTour = vi.fn(() => of(undefined));
     openDialog = vi.fn(() => of(false));
     tourDriver = {
@@ -76,7 +79,7 @@ describe('OnboardingService', () => {
     TestBed.configureTestingModule({
       imports: [TranslocoTestingModule.forRoot({ langs: { en: {}, es: {} } })],
       providers: [
-        { provide: Router, useValue: { navigate } },
+        { provide: Router, useValue: { navigate, navigateByUrl, url: '/advancedSettings' } },
         { provide: TourDriverService, useValue: tourDriver },
         { provide: OnboardingSetupService, useValue: { finishOnboardingTour } },
         { provide: TuiResponsiveDialogService, useValue: { open: openDialog } },
@@ -91,6 +94,8 @@ describe('OnboardingService', () => {
   });
 
   afterEach(() => {
+    firstStepTarget?.remove();
+    vi.useRealTimers();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
     localStorage.clear();
@@ -116,6 +121,9 @@ describe('OnboardingService', () => {
 
   describe('start', () => {
     beforeEach(() => {
+      firstStepTarget = document.createElement('a');
+      firstStepTarget.id = 'nav-help';
+      document.body.append(firstStepTarget);
       service.addStepCollection([
         {
           element: '#nav-help',
@@ -147,6 +155,34 @@ describe('OnboardingService', () => {
 
       it('should not start the tour yet', () => {
         expect(tourDriver.start).not.toHaveBeenCalled();
+      });
+    });
+
+    describe('when the element of the first step is not on the page yet', () => {
+      beforeEach(() => {
+        vi.useFakeTimers({
+          toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'],
+        });
+        firstStepTarget.remove();
+        service.start();
+        tourTranslations.next({ next: 'Next' });
+      });
+
+      it('should not start the tour yet', () => {
+        expect(tourDriver.start).not.toHaveBeenCalled();
+      });
+
+      it('should start the tour once the element shows up', async () => {
+        document.body.append(firstStepTarget);
+        await vi.advanceTimersByTimeAsync(0);
+
+        expect(tourDriver.start).toHaveBeenCalledTimes(1);
+      });
+
+      it('should start the tour anyway when the element never shows up', async () => {
+        await vi.advanceTimersByTimeAsync(3000);
+
+        expect(tourDriver.start).toHaveBeenCalledTimes(1);
       });
     });
 
@@ -226,6 +262,39 @@ describe('OnboardingService', () => {
         expect(onStepDestroyed).toHaveBeenCalledTimes(1);
       });
 
+      describe('when the element of a step is not on its page yet', () => {
+        beforeEach(() => {
+          vi.useFakeTimers({
+            toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'],
+          });
+          firstStepTarget.remove();
+          renderStep(0);
+        });
+
+        it('should show the step again at its element once it shows up', async () => {
+          document.body.append(firstStepTarget);
+          await vi.advanceTimersByTimeAsync(0);
+
+          expect(tourDriver.resume).toHaveBeenCalledExactlyOnceWith(2);
+        });
+
+        it('should keep the step where it is when the element never shows up', async () => {
+          await vi.advanceTimersByTimeAsync(3000);
+          document.body.append(firstStepTarget);
+          await vi.advanceTimersByTimeAsync(0);
+
+          expect(tourDriver.resume).not.toHaveBeenCalled();
+        });
+
+        it('should stop waiting for the element once another step shows', async () => {
+          renderStep(1);
+          document.body.append(firstStepTarget);
+          await vi.advanceTimersByTimeAsync(0);
+
+          expect(tourDriver.resume).not.toHaveBeenCalled();
+        });
+      });
+
       it('should not offer to skip the tour during the setup', () => {
         localStorageService.setOnboardingSetupStatus(true);
 
@@ -255,6 +324,15 @@ describe('OnboardingService', () => {
           expect(service.isRunning()).toBe(true);
         });
 
+        it('should resume the same step when the dialog is closed without an answer', () => {
+          openDialog.mockReturnValue(EMPTY);
+
+          pressSkip();
+
+          expect(tourDriver.resume).toHaveBeenCalledWith(2);
+          expect(finishOnboardingTour).not.toHaveBeenCalled();
+        });
+
         it('should finish the tour when the answer is yes', () => {
           openDialog.mockReturnValue(of(true));
 
@@ -263,6 +341,16 @@ describe('OnboardingService', () => {
           expect(finishOnboardingTour).toHaveBeenCalledTimes(1);
           expect(localStorageService.getOnboaringTourStatus()).toBe(false);
           expect(service.isRunning()).toBe(false);
+        });
+
+        it('should reload the page without the sample data when the answer is yes', () => {
+          openDialog.mockReturnValue(of(true));
+
+          pressSkip();
+
+          expect(navigateByUrl).toHaveBeenCalledWith('/advancedSettings', {
+            onSameUrlNavigation: 'reload',
+          });
         });
       });
 
@@ -276,6 +364,16 @@ describe('OnboardingService', () => {
 
         it('should end the tour', () => {
           expect(service.isRunning()).toBe(false);
+        });
+
+        it('should stop using the sample data', () => {
+          expect(localStorageService.getOnboardingTourDataMode()).toBe(false);
+        });
+
+        it('should reload the page without the sample data', () => {
+          expect(navigateByUrl).toHaveBeenCalledWith('/advancedSettings', {
+            onSameUrlNavigation: 'reload',
+          });
         });
       });
     });

@@ -1,6 +1,7 @@
 import {
   ApplicationRef,
   ComponentRef,
+  DOCUMENT,
   createComponent,
   EnvironmentInjector,
   inject,
@@ -9,7 +10,18 @@ import {
   Type,
 } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
-import { filter, Subscription, switchMap, take, tap } from 'rxjs';
+import {
+  defaultIfEmpty,
+  EMPTY,
+  filter,
+  Observable,
+  of,
+  Subscription,
+  switchMap,
+  take,
+  tap,
+  timeout,
+} from 'rxjs';
 import { OnboardingStep } from '../models/onboarding-step';
 import { Router } from '@angular/router';
 import { LocalStorageService } from 'app/core/services/local-storage.service';
@@ -22,9 +34,12 @@ import { ONBOARDING_SETUP_STEPS } from '../steps/onboarding_setup_steps';
 import { BROADCAST_CHANNEL } from 'app/core/constants/broadcast-channel.constants';
 import { ThemeService } from 'app/core/services/theme.service';
 
+const ELEMENT_WAIT_MS = 3000;
+
 @Injectable({ providedIn: 'root' })
 export class OnboardingService {
   private route = inject(Router);
+  private document = inject(DOCUMENT);
   private injector = inject(EnvironmentInjector);
   private transloco = inject(TranslocoService);
   private localStorageService = inject(LocalStorageService);
@@ -35,6 +50,7 @@ export class OnboardingService {
   private appRef = inject(ApplicationRef);
   private theme = inject(ThemeService);
   private titleTranslation?: Subscription;
+  private elementWait?: Subscription;
   private channel = new BroadcastChannel(BROADCAST_CHANNEL.TOUR_FINISH_CHANNEL);
   private stepComponent?: ComponentRef<unknown>;
   private readonly running = signal(false);
@@ -60,7 +76,12 @@ export class OnboardingService {
     this.running.set(true);
     this.transloco
       .selectTranslation(`onboarding/${this.transloco.getActiveLang()}`)
-      .pipe(take(1))
+      .pipe(
+        take(1),
+        switchMap(() =>
+          this.elementShown(this.steps[this.localStorageService.getOnboardingStep()]),
+        ),
+      )
       .subscribe(() => requestAnimationFrame(() => this.startTour()));
   }
 
@@ -93,6 +114,41 @@ export class OnboardingService {
     );
   }
 
+  private elementShown(step?: OnboardingStep): Observable<unknown> {
+    const selector = step?.element;
+
+    if (!selector || this.document.querySelector(selector)) {
+      return of(undefined);
+    }
+
+    return this.elementAdded(selector).pipe(
+      timeout({ first: ELEMENT_WAIT_MS, with: () => of(undefined) }),
+    );
+  }
+
+  private elementAdded(selector: string): Observable<void> {
+    return new Observable<void>((subscriber) => {
+      const observer = new MutationObserver(() => {
+        if (this.document.querySelector(selector)) {
+          subscriber.next();
+          subscriber.complete();
+        }
+      });
+      observer.observe(this.document.body, { childList: true, subtree: true });
+      return () => observer.disconnect();
+    });
+  }
+
+  private showAtElementOnceAdded(selector?: string) {
+    if (!selector || this.document.querySelector(selector)) {
+      return;
+    }
+
+    this.elementWait = this.elementAdded(selector)
+      .pipe(timeout({ first: ELEMENT_WAIT_MS, with: () => EMPTY }))
+      .subscribe(() => this.tourDriver.resume(this.tourDriver.activeIndex()));
+  }
+
   private toTourStep(step: OnboardingStep): TourDriverStep {
     return {
       element: step.element,
@@ -111,6 +167,7 @@ export class OnboardingService {
 
   private clearStep() {
     this.titleTranslation?.unsubscribe();
+    this.elementWait?.unsubscribe();
     this.stepComponent?.destroy();
     this.stepComponent = undefined;
   }
@@ -129,6 +186,8 @@ export class OnboardingService {
 
       this.route.navigate([step.navigateTo]);
     }
+
+    this.showAtElementOnceAdded(step.element);
 
     if (step.shouldClick) {
       this.tourDriver.clickActiveElement();
@@ -162,6 +221,7 @@ export class OnboardingService {
         data: confirmDialog,
       })
       .pipe(
+        defaultIfEmpty(false),
         tap((confirmed) => {
           if (!confirmed) {
             this.tourDriver.resume(this.localStorageService.getOnboardingStep());
@@ -173,6 +233,7 @@ export class OnboardingService {
       .subscribe(() => {
         this.localStorageService.finishTourAndCleanStorage();
         this.running.set(false);
+        this.reloadPage();
       });
   }
 
@@ -193,5 +254,10 @@ export class OnboardingService {
     this.running.set(false);
     this.onboardingSetupService.finishOnboardingTour().subscribe();
     this.tourDriver.stop();
+    this.reloadPage();
+  }
+
+  private reloadPage() {
+    this.route.navigateByUrl(this.route.url, { onSameUrlNavigation: 'reload' });
   }
 }

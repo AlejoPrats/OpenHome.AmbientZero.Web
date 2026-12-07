@@ -26,6 +26,7 @@ export const routes: Routes = [
             (m) => m.TemperatureChartComponent,
           ),
         resolve: { temperatureReadings: temperatureChartResolver },
+        runGuardsAndResolvers: 'always',
         data: { protectionLevel: ProtectionMode.All },
       },
       {
@@ -35,6 +36,7 @@ export const routes: Routes = [
             (m) => m.SensorListComponent,
           ),
         resolve: { sensors: sensorsResolver },
+        runGuardsAndResolvers: 'always',
         data: { protectionLevel: ProtectionMode.All },
       },
       {
@@ -54,6 +56,7 @@ export const routes: Routes = [
           timeZones: systemTimeZonesResolver,
           applicationSettings: applicationSettingsResolver,
         },
+        runGuardsAndResolvers: 'always',
         data: { protectionLevel: ProtectionMode.Settings },
       },
       {
@@ -66,6 +69,7 @@ export const routes: Routes = [
           advancedSettings: advancedSettingsResolver,
           systemStatus: systemStatusResolver,
         },
+        runGuardsAndResolvers: 'always',
         data: { protectionLevel: ProtectionMode.Always },
       },
       {

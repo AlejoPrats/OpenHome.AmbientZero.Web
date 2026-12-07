@@ -7,18 +7,29 @@ import { routes } from './app.routes';
 @Component({ template: '' })
 class StubPageComponent {}
 
-const toStubRoute = ({ path, children, redirectTo }: Route): Route =>
-  redirectTo !== undefined
-    ? { path, redirectTo }
-    : { path, component: StubPageComponent, children: children?.map(toStubRoute) };
+const toStubRoute =
+  (resolvedPages: string[]) =>
+  ({ path, children, redirectTo, resolve, runGuardsAndResolvers }: Route): Route =>
+    redirectTo !== undefined
+      ? { path, redirectTo }
+      : {
+          path,
+          component: StubPageComponent,
+          runGuardsAndResolvers,
+          resolve: resolve && { page: () => resolvedPages.push(path!) },
+          children: children?.map(toStubRoute(resolvedPages)),
+        };
 
 describe('routes', () => {
   let harness: RouterTestingHarness;
   let router: Router;
+  let resolvedPages: string[];
 
   beforeEach(async () => {
+    resolvedPages = [];
+
     TestBed.configureTestingModule({
-      providers: [provideRouter(routes.map(toStubRoute))],
+      providers: [provideRouter(routes.map(toStubRoute(resolvedPages)))],
     });
 
     harness = await RouterTestingHarness.create();
@@ -39,4 +50,21 @@ describe('routes', () => {
       expect(router.url).toBe(expectedUrl);
     },
   );
+
+  describe.each`
+    page
+    ${'chart'}
+    ${'list'}
+    ${'settings'}
+    ${'advancedSettings'}
+  `('when $page is reloaded while open', ({ page }: { page: string }) => {
+    beforeEach(async () => {
+      await harness.navigateByUrl(`/${page}`);
+      await router.navigateByUrl(`/${page}`, { onSameUrlNavigation: 'reload' });
+    });
+
+    it('should load its data again', () => {
+      expect(resolvedPages.filter((resolvedPage) => resolvedPage === page)).toHaveLength(2);
+    });
+  });
 });

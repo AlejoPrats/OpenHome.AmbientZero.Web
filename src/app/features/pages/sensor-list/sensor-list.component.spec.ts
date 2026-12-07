@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter } from '@angular/router';
 import { TuiResponsiveDialogService } from '@taiga-ui/addon-mobile';
 import { POLYMORPHEUS_CONTEXT } from '@taiga-ui/polymorpheus';
-import { of, throwError } from 'rxjs';
+import { BehaviorSubject, of, throwError } from 'rxjs';
 import { Mock, vi } from 'vitest';
 import { SensorListComponent } from './sensor-list.component';
 import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
@@ -19,6 +19,7 @@ describe('SensorList', () => {
   let online: boolean;
   let sensor: SensorInformationResponse;
   let confirmDelete: Mock<() => ReturnType<TuiResponsiveDialogService['open']>>;
+  let routeData: BehaviorSubject<{ sensors: SensorInformationResponse[] }>;
   let deleteSensor: Mock<(sensorId: number) => ReturnType<SensorService['deleteSensor']>>;
 
   const setVisibility = (state: DocumentVisibilityState) => {
@@ -66,6 +67,7 @@ describe('SensorList', () => {
         disableEndTime: '00:00',
       },
     };
+    routeData = new BehaviorSubject({ sensors: [sensor] });
     confirmDelete = vi.fn(() => of(false));
     deleteSensor = vi.fn(() => of(undefined));
 
@@ -80,7 +82,7 @@ describe('SensorList', () => {
           },
         },
         provideRouter([]),
-        { provide: ActivatedRoute, useValue: { data: of({ sensors: [sensor] }) } },
+        { provide: ActivatedRoute, useValue: { data: routeData } },
         { provide: TuiResponsiveDialogService, useValue: { open: confirmDelete } },
         { provide: SensorService, useValue: { getAllSensors, deleteSensor } },
       ],
@@ -100,6 +102,13 @@ describe('SensorList', () => {
   describe('on initialize', () => {
     it('should create', () => {
       expect(component).toBeTruthy();
+    });
+
+    it('should show the sensors loaded again for the page', () => {
+      routeData.next({ sensors: [{ ...sensor, deviceVirtualName: 'Kitchen' }] });
+      fixture.detectChanges();
+
+      expect(getSensorNames()).toEqual(['Kitchen']);
     });
 
     it('should not reload sensors before the refresh interval', () => {

@@ -7,39 +7,27 @@ import { OnboardingStep } from '../models/onboarding-step';
 
 export const ONBOARDING_SETUP_STEPS: OnboardingStep[] = [
   {
-    element: '#settings-button',
     title: 'setup-welcome',
     description: 'setup-welcome-desc',
-    position: 'left',
   },
   {
-    element: '#navbar-home',
     title: 'select-language',
-    position: 'bottom',
     component: OnboardingLanguageSelectorComponent,
   },
   {
-    element: '#navbar-home',
     title: 'select-timezone',
-    position: 'bottom',
     component: OnboardingTimezoneSelectorComponent,
   },
   {
-    element: '#navbar-home',
     title: 'select-unit',
-    position: 'bottom',
     component: OnboardingUnitSelectorComponent,
   },
   {
-    element: '#navbar-home',
     title: 'set-admin-password',
-    position: 'bottom',
     component: OnboardingAdminPasswordComponent,
   },
   {
-    element: '#navbar-home',
     title: 'finish',
-    position: 'bottom',
     component: OnboardingSetupEndComponent,
   },
 ];

@@ -3,6 +3,7 @@ import { OnboardingStep } from '../models/onboarding-step';
 
 export const ONBOARDING_SENSORS_TOUR_STEPS: OnboardingStep[] = [
   {
+    element: '#nav-sensors',
     title: 'sensors',
     description: 'sensors-desc',
     navigateTo: '/list',
