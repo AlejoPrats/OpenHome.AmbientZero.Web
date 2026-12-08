@@ -1,8 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { TuiDialogService } from '@taiga-ui/core';
-import { switchMap, take } from 'rxjs';
-import { LoginModalComponent } from '../components/login-modal/login-modal.component';
+import { combineLatest, switchMap, take } from 'rxjs';
 import { PolymorpheusComponent } from '@taiga-ui/polymorpheus';
 
 @Injectable({
@@ -19,11 +18,12 @@ export class LoginService {
     }
 
     this.modalPromise = new Promise<boolean>((resolve) => {
-      this.transloco
-        .selectTranslate<string>('login-title')
+      combineLatest([
+        this.transloco.selectTranslate<string>('login-title').pipe(take(1)),
+        import('../components/login-modal/login-modal.component'),
+      ])
         .pipe(
-          take(1),
-          switchMap((label) =>
+          switchMap(([label, { LoginModalComponent }]) =>
             this.dialog.open<boolean>(new PolymorpheusComponent(LoginModalComponent), {
               label,
               closable: false,
