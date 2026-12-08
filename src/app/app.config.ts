@@ -6,7 +6,6 @@ import {
   isDevMode,
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { provideEchartsCore } from 'ngx-echarts';
 
 import { routes } from './app.routes';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
@@ -14,6 +13,7 @@ import { httpInterceptors } from './core/interceptors/http-interceptors';
 import { provideTransloco } from '@jsverse/transloco';
 import { TranslocoHttpLoader } from './transloco-loader';
 import { provideTaigaLanguage } from './core/providers/taiga-language.provider';
+import { provideEcharts } from './core/providers/echarts.provider';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -23,9 +23,7 @@ export const appConfig: ApplicationConfig = {
     provideTaiga(),
     provideTaigaLanguage(),
     provideHttpClient(withFetch(), withInterceptors(httpInterceptors)),
-    provideEchartsCore({
-      echarts: () => import('./features/pages/temperature-chart/echarts/echarts-core'),
-    }),
+    provideEcharts(),
     provideTransloco({
       config: {
         availableLangs: ['en', 'es', 'fr', 'zh'],
