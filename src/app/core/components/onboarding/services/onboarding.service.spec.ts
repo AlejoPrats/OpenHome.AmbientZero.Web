@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, signal, WritableSignal } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { Translation, TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
@@ -23,7 +23,7 @@ class StepComponent {
 
 describe('OnboardingService', () => {
   let service: OnboardingService;
-  let isOnboardingRunning: WritableSignal<boolean>;
+  let setRunning: ReturnType<typeof vi.fn>;
   let localStorageService: LocalStorageService;
   let tourTranslations: Subject<Translation>;
   let selectTranslation: ReturnType<typeof vi.spyOn>;
@@ -71,7 +71,7 @@ describe('OnboardingService', () => {
     navigate = vi.fn();
     navigateByUrl = vi.fn();
     finishOnboardingTour = vi.fn(() => of(undefined));
-    isOnboardingRunning = signal(false);
+    setRunning = vi.fn();
     openDialog = vi.fn(() => of(false));
     tourDriver = {
       start: vi.fn(),
@@ -103,11 +103,7 @@ describe('OnboardingService', () => {
         { provide: TourDriverService, useValue: tourDriver },
         {
           provide: OnboardingSetupService,
-          useValue: {
-            finishOnboardingTour,
-            isRunning: isOnboardingRunning.asReadonly(),
-            setRunning: (value: boolean) => isOnboardingRunning.set(value),
-          },
+          useValue: { finishOnboardingTour, setRunning },
         },
         { provide: TuiResponsiveDialogService, useValue: { open: openDialog } },
         { provide: ThemeService, useValue: { resolvedTheme: () => 'dark' } },
@@ -171,7 +167,7 @@ describe('OnboardingService', () => {
     });
 
     it('should not be running before it starts', () => {
-      expect(isOnboardingRunning()).toBe(false);
+      expect(setRunning).not.toHaveBeenCalled();
     });
 
     describe('while the translations load', () => {
@@ -184,7 +180,7 @@ describe('OnboardingService', () => {
       });
 
       it('should be running', () => {
-        expect(isOnboardingRunning()).toBe(true);
+        expect(setRunning).toHaveBeenLastCalledWith(true);
       });
 
       it('should not start the tour yet', () => {
@@ -415,7 +411,7 @@ describe('OnboardingService', () => {
 
           expect(tourDriver.resume).toHaveBeenCalledWith(2);
           expect(finishOnboardingTour).not.toHaveBeenCalled();
-          expect(isOnboardingRunning()).toBe(true);
+          expect(setRunning).not.toHaveBeenCalledWith(false);
         });
 
         it('should resume the same step when the dialog is closed without an answer', () => {
@@ -434,7 +430,7 @@ describe('OnboardingService', () => {
 
           expect(finishOnboardingTour).toHaveBeenCalledTimes(1);
           expect(localStorageService.getOnboaringTourStatus()).toBe(false);
-          expect(isOnboardingRunning()).toBe(false);
+          expect(setRunning).toHaveBeenLastCalledWith(false);
         });
 
         it('should reload the page without the sample data when the answer is yes', () => {
@@ -457,7 +453,7 @@ describe('OnboardingService', () => {
         });
 
         it('should end the tour', () => {
-          expect(isOnboardingRunning()).toBe(false);
+          expect(setRunning).toHaveBeenLastCalledWith(false);
         });
 
         it('should stop using the sample data', () => {
