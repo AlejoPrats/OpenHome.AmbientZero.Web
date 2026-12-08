@@ -96,6 +96,10 @@ describe('TourDriverService', () => {
       await service.start(options, 2);
     });
 
+    it('should download the tour library', () => {
+      expect(loadDriver).toHaveBeenCalledTimes(1);
+    });
+
     it('should open the requested step', () => {
       expect(driver.drive).toHaveBeenCalledWith(2);
     });
