@@ -5,4 +5,4 @@ import { CanvasRenderer } from 'echarts/renderers';
 
 use([LineChart, GridComponent, LegendScrollComponent, TooltipComponent, CanvasRenderer]);
 
-export * from 'echarts/core';
+export { init } from 'echarts/core';

@@ -1,12 +1,13 @@
+import { use } from 'echarts/core';
 import { SVGRenderer } from 'echarts/renderers';
-import * as echarts from './echarts.config';
+import { init } from './echarts.config';
 
 describe('echarts config', () => {
   let svg: string;
 
   beforeEach(() => {
-    echarts.use(SVGRenderer);
-    const chart = echarts.init(null, null, { renderer: 'svg', ssr: true, width: 400, height: 300 });
+    use(SVGRenderer);
+    const chart = init(null, null, { renderer: 'svg', ssr: true, width: 400, height: 300 });
     chart.setOption({
       tooltip: { trigger: 'axis' },
       legend: { data: ['Kitchen'], type: 'scroll', bottom: 0 },
