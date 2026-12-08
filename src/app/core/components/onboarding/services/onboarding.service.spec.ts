@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component, DestroyRef, inject, signal, WritableSignal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { Translation, TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
@@ -11,7 +11,6 @@ import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.ser
 import { TourDriverOptions, TourDriverService } from '../adapters/tour-driver.service';
 import { TourPopover } from '../adapters/tour-popover';
 import { OnboardingService } from './onboarding.service';
-import { OnboardingRunningState } from './onboarding-running.state';
 
 const onStepDestroyed = vi.fn();
 
@@ -24,7 +23,7 @@ class StepComponent {
 
 describe('OnboardingService', () => {
   let service: OnboardingService;
-  let state: OnboardingRunningState;
+  let isOnboardingRunning: WritableSignal<boolean>;
   let localStorageService: LocalStorageService;
   let tourTranslations: Subject<Translation>;
   let selectTranslation: ReturnType<typeof vi.spyOn>;
@@ -72,6 +71,7 @@ describe('OnboardingService', () => {
     navigate = vi.fn();
     navigateByUrl = vi.fn();
     finishOnboardingTour = vi.fn(() => of(undefined));
+    isOnboardingRunning = signal(false);
     openDialog = vi.fn(() => of(false));
     tourDriver = {
       start: vi.fn(),
@@ -101,7 +101,14 @@ describe('OnboardingService', () => {
       providers: [
         { provide: Router, useValue: { navigate, navigateByUrl, url: '/advancedSettings' } },
         { provide: TourDriverService, useValue: tourDriver },
-        { provide: OnboardingSetupService, useValue: { finishOnboardingTour } },
+        {
+          provide: OnboardingSetupService,
+          useValue: {
+            finishOnboardingTour,
+            isRunning: isOnboardingRunning.asReadonly(),
+            setRunning: (value: boolean) => isOnboardingRunning.set(value),
+          },
+        },
         { provide: TuiResponsiveDialogService, useValue: { open: openDialog } },
         { provide: ThemeService, useValue: { resolvedTheme: () => 'dark' } },
       ],
@@ -118,7 +125,6 @@ describe('OnboardingService', () => {
     );
     localStorageService = TestBed.inject(LocalStorageService);
     service = TestBed.inject(OnboardingService);
-    state = TestBed.inject(OnboardingRunningState);
   });
 
   afterEach(() => {
@@ -165,7 +171,7 @@ describe('OnboardingService', () => {
     });
 
     it('should not be running before it starts', () => {
-      expect(state.isRunning()).toBe(false);
+      expect(isOnboardingRunning()).toBe(false);
     });
 
     describe('while the translations load', () => {
@@ -178,7 +184,7 @@ describe('OnboardingService', () => {
       });
 
       it('should be running', () => {
-        expect(state.isRunning()).toBe(true);
+        expect(isOnboardingRunning()).toBe(true);
       });
 
       it('should not start the tour yet', () => {
@@ -409,7 +415,7 @@ describe('OnboardingService', () => {
 
           expect(tourDriver.resume).toHaveBeenCalledWith(2);
           expect(finishOnboardingTour).not.toHaveBeenCalled();
-          expect(state.isRunning()).toBe(true);
+          expect(isOnboardingRunning()).toBe(true);
         });
 
         it('should resume the same step when the dialog is closed without an answer', () => {
@@ -428,7 +434,7 @@ describe('OnboardingService', () => {
 
           expect(finishOnboardingTour).toHaveBeenCalledTimes(1);
           expect(localStorageService.getOnboaringTourStatus()).toBe(false);
-          expect(state.isRunning()).toBe(false);
+          expect(isOnboardingRunning()).toBe(false);
         });
 
         it('should reload the page without the sample data when the answer is yes', () => {
@@ -451,7 +457,7 @@ describe('OnboardingService', () => {
         });
 
         it('should end the tour', () => {
-          expect(state.isRunning()).toBe(false);
+          expect(isOnboardingRunning()).toBe(false);
         });
 
         it('should stop using the sample data', () => {

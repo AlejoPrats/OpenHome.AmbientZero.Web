@@ -32,7 +32,6 @@ import { TourPopover } from '../adapters/tour-popover';
 import { ONBOARDING_SETUP_STEPS } from '../steps/onboarding_setup_steps';
 import { BROADCAST_CHANNEL } from 'app/core/constants/broadcast-channel.constants';
 import { ThemeService } from 'app/core/services/theme.service';
-import { OnboardingRunningState } from './onboarding-running.state';
 
 const ELEMENT_WAIT_MS = 3000;
 
@@ -53,7 +52,6 @@ export class OnboardingService {
   private elementWait?: Subscription;
   private channel = new BroadcastChannel(BROADCAST_CHANNEL.TOUR_FINISH_CHANNEL);
   private stepComponent?: ComponentRef<unknown>;
-  private readonly state = inject(OnboardingRunningState);
 
   constructor() {
     this.channel.onmessage = (event) => {
@@ -72,7 +70,7 @@ export class OnboardingService {
   }
 
   start() {
-    this.state.setRunning(true);
+    this.onboardingSetupService.setRunning(true);
     this.transloco
       .selectTranslation(`onboarding/${this.transloco.getActiveLang()}`)
       .pipe(
@@ -252,7 +250,7 @@ export class OnboardingService {
       )
       .subscribe(() => {
         this.localStorageService.finishTourAndCleanStorage();
-        this.state.setRunning(false);
+        this.onboardingSetupService.setRunning(false);
         this.reloadPage();
       });
   }
@@ -271,7 +269,7 @@ export class OnboardingService {
     this.clearSteps();
     this.localStorageService.setOnboardingTourStatus(false);
     this.localStorageService.setOnboardingTourDataMode(false);
-    this.state.setRunning(false);
+    this.onboardingSetupService.setRunning(false);
     this.onboardingSetupService.finishOnboardingTour().subscribe();
     this.tourDriver.stop();
     this.reloadPage();

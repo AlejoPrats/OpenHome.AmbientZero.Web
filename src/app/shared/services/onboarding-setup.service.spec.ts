@@ -47,6 +47,23 @@ describe('OnboardingSetupService', () => {
     expect(service).toBeTruthy();
   });
 
+  it('should not report onboarding as running at first', () => {
+    expect(service.isRunning()).toBe(false);
+  });
+
+  it.each`
+    running
+    ${true}
+    ${false}
+  `(
+    'should report onboarding running as $running once set',
+    ({ running }: { running: boolean }) => {
+      service.setRunning(running);
+
+      expect(service.isRunning()).toBe(running);
+    },
+  );
+
   it('should store the status the server returns', async () => {
     const status = firstValueFrom(service.loadOnboardingStatus());
 

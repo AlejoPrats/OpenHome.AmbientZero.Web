@@ -1,5 +1,5 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { catchError, defer, map, Observable, of, shareReplay, tap } from 'rxjs';
 import { OnboardingValidationResult } from '../interfaces/onboarding-validation-result';
 import { LocalStorageService } from 'app/core/services/local-storage.service';
@@ -15,6 +15,12 @@ export class OnboardingSetupService {
     tap((result) => this.storeStatus(result)),
     shareReplay(1),
   );
+  private readonly running = signal(false);
+  readonly isRunning = this.running.asReadonly();
+
+  setRunning(running: boolean): void {
+    this.running.set(running);
+  }
 
   loadOnboardingStatus(): Observable<OnboardingValidationResult> {
     return this.serverStatus.pipe(
