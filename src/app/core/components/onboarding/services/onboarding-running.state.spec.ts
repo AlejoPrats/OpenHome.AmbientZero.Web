@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 
-import { OnboardingStateService } from './onboarding-state.service';
+import { OnboardingRunningState } from './onboarding-running.state';
 
-describe('OnboardingStateService', () => {
-  let service: OnboardingStateService;
+describe('OnboardingRunningState', () => {
+  let service: OnboardingRunningState;
 
   beforeEach(() => {
-    service = TestBed.inject(OnboardingStateService);
+    service = TestBed.inject(OnboardingRunningState);
   });
 
   it('should be created', () => {

@@ -1,7 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
-export class OnboardingStateService {
+export class OnboardingRunningState {
   private readonly running = signal(false);
   readonly isRunning = this.running.asReadonly();
 

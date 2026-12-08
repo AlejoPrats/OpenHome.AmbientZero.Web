@@ -3,7 +3,7 @@ import { EnvironmentInjector, inject, runInInjectionContext } from '@angular/cor
 import { map, of, switchMap } from 'rxjs';
 import { OnboardingValidationResult } from 'app/shared/interfaces/onboarding-validation-result';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
-import { OnboardingStateService } from '../services/onboarding-state.service';
+import { OnboardingRunningState } from '../services/onboarding-running.state';
 
 const launchOnboarding = (injector: EnvironmentInjector, status: OnboardingValidationResult) =>
   import('./onboarding-launcher').then((launcher) =>
@@ -11,7 +11,7 @@ const launchOnboarding = (injector: EnvironmentInjector, status: OnboardingValid
   );
 
 export const onboardingGuard: CanActivateFn = () => {
-  if (inject(OnboardingStateService).isRunning()) {
+  if (inject(OnboardingRunningState).isRunning()) {
     return true;
   }
 

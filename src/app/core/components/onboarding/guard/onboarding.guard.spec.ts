@@ -4,7 +4,7 @@ import { firstValueFrom, Observable, Subject } from 'rxjs';
 import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.service';
 import { OnboardingValidationResult } from 'app/shared/interfaces/onboarding-validation-result';
 import { OnboardingService } from '../services/onboarding.service';
-import { OnboardingStateService } from '../services/onboarding-state.service';
+import { OnboardingRunningState } from '../services/onboarding-running.state';
 import { ONBOARDING_SETUP_STEPS } from '../steps/onboarding_setup_steps';
 import { ONBOARDING_COMPLETE_TOUR_STEPS } from '../steps/onboarding_complete_tour_steps';
 import { onboardingGuard } from './onboarding.guard';
@@ -32,7 +32,7 @@ describe('onboardingGuard', () => {
 
     TestBed.configureTestingModule({
       providers: [
-        { provide: OnboardingStateService, useValue: { isRunning } },
+        { provide: OnboardingRunningState, useValue: { isRunning } },
         {
           provide: OnboardingService,
           useValue: { start, addStepCollection, hasSteps: vi.fn(() => false) },

@@ -11,7 +11,7 @@ import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.ser
 import { TourDriverOptions, TourDriverService } from '../adapters/tour-driver.service';
 import { TourPopover } from '../adapters/tour-popover';
 import { OnboardingService } from './onboarding.service';
-import { OnboardingStateService } from './onboarding-state.service';
+import { OnboardingRunningState } from './onboarding-running.state';
 
 const onStepDestroyed = vi.fn();
 
@@ -24,7 +24,7 @@ class StepComponent {
 
 describe('OnboardingService', () => {
   let service: OnboardingService;
-  let state: OnboardingStateService;
+  let state: OnboardingRunningState;
   let localStorageService: LocalStorageService;
   let tourTranslations: Subject<Translation>;
   let selectTranslation: ReturnType<typeof vi.spyOn>;
@@ -118,7 +118,7 @@ describe('OnboardingService', () => {
     );
     localStorageService = TestBed.inject(LocalStorageService);
     service = TestBed.inject(OnboardingService);
-    state = TestBed.inject(OnboardingStateService);
+    state = TestBed.inject(OnboardingRunningState);
   });
 
   afterEach(() => {

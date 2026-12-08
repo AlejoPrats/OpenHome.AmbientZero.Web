@@ -32,7 +32,7 @@ import { TourPopover } from '../adapters/tour-popover';
 import { ONBOARDING_SETUP_STEPS } from '../steps/onboarding_setup_steps';
 import { BROADCAST_CHANNEL } from 'app/core/constants/broadcast-channel.constants';
 import { ThemeService } from 'app/core/services/theme.service';
-import { OnboardingStateService } from './onboarding-state.service';
+import { OnboardingRunningState } from './onboarding-running.state';
 
 const ELEMENT_WAIT_MS = 3000;
 
@@ -53,7 +53,7 @@ export class OnboardingService {
   private elementWait?: Subscription;
   private channel = new BroadcastChannel(BROADCAST_CHANNEL.TOUR_FINISH_CHANNEL);
   private stepComponent?: ComponentRef<unknown>;
-  private readonly state = inject(OnboardingStateService);
+  private readonly state = inject(OnboardingRunningState);
 
   constructor() {
     this.channel.onmessage = (event) => {
