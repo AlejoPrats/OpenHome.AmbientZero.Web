@@ -54,7 +54,6 @@ export class OnboardingService {
   private channel = new BroadcastChannel(BROADCAST_CHANNEL.TOUR_FINISH_CHANNEL);
   private stepComponent?: ComponentRef<unknown>;
   private readonly state = inject(OnboardingStateService);
-  readonly isRunning = this.state.isRunning;
 
   constructor() {
     this.channel.onmessage = (event) => {

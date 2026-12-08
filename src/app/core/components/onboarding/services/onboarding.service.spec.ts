@@ -11,6 +11,7 @@ import { OnboardingSetupService } from 'app/shared/services/onboarding-setup.ser
 import { TourDriverOptions, TourDriverService } from '../adapters/tour-driver.service';
 import { TourPopover } from '../adapters/tour-popover';
 import { OnboardingService } from './onboarding.service';
+import { OnboardingStateService } from './onboarding-state.service';
 
 const onStepDestroyed = vi.fn();
 
@@ -23,6 +24,7 @@ class StepComponent {
 
 describe('OnboardingService', () => {
   let service: OnboardingService;
+  let state: OnboardingStateService;
   let localStorageService: LocalStorageService;
   let tourTranslations: Subject<Translation>;
   let selectTranslation: ReturnType<typeof vi.spyOn>;
@@ -116,6 +118,7 @@ describe('OnboardingService', () => {
     );
     localStorageService = TestBed.inject(LocalStorageService);
     service = TestBed.inject(OnboardingService);
+    state = TestBed.inject(OnboardingStateService);
   });
 
   afterEach(() => {
@@ -162,7 +165,7 @@ describe('OnboardingService', () => {
     });
 
     it('should not be running before it starts', () => {
-      expect(service.isRunning()).toBe(false);
+      expect(state.isRunning()).toBe(false);
     });
 
     describe('while the translations load', () => {
@@ -175,7 +178,7 @@ describe('OnboardingService', () => {
       });
 
       it('should be running', () => {
-        expect(service.isRunning()).toBe(true);
+        expect(state.isRunning()).toBe(true);
       });
 
       it('should not start the tour yet', () => {
@@ -406,7 +409,7 @@ describe('OnboardingService', () => {
 
           expect(tourDriver.resume).toHaveBeenCalledWith(2);
           expect(finishOnboardingTour).not.toHaveBeenCalled();
-          expect(service.isRunning()).toBe(true);
+          expect(state.isRunning()).toBe(true);
         });
 
         it('should resume the same step when the dialog is closed without an answer', () => {
@@ -425,7 +428,7 @@ describe('OnboardingService', () => {
 
           expect(finishOnboardingTour).toHaveBeenCalledTimes(1);
           expect(localStorageService.getOnboaringTourStatus()).toBe(false);
-          expect(service.isRunning()).toBe(false);
+          expect(state.isRunning()).toBe(false);
         });
 
         it('should reload the page without the sample data when the answer is yes', () => {
@@ -448,7 +451,7 @@ describe('OnboardingService', () => {
         });
 
         it('should end the tour', () => {
-          expect(service.isRunning()).toBe(false);
+          expect(state.isRunning()).toBe(false);
         });
 
         it('should stop using the sample data', () => {
