@@ -33,11 +33,11 @@ describe('onboardingGuard', () => {
       providers: [
         {
           provide: OnboardingService,
-          useValue: { isRunning, start, addStepCollection, hasSteps: vi.fn(() => false) },
+          useValue: { start, addStepCollection, hasSteps: vi.fn(() => false) },
         },
         {
           provide: OnboardingSetupService,
-          useValue: { loadOnboardingStatus },
+          useValue: { isRunning, loadOnboardingStatus },
         },
       ],
     });

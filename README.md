@@ -137,7 +137,7 @@ src/
 | `pnpm watch`        | Incremental dev build                                |
 
 Production builds enforce the Angular budgets in `angular.json`: the initial bundle warns at
-500 kB and fails at 1 MB, while individual component styles warn at 4 kB and fail at 8 kB.
+650 kB and fails at 1 MB, while individual component styles warn at 5 kB and fail at 8 kB.
 
 ### Code conventions
 

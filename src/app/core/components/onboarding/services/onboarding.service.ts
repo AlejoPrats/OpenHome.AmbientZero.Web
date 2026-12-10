@@ -6,7 +6,6 @@ import {
   EnvironmentInjector,
   inject,
   Injectable,
-  signal,
   Type,
 } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
@@ -53,8 +52,6 @@ export class OnboardingService {
   private elementWait?: Subscription;
   private channel = new BroadcastChannel(BROADCAST_CHANNEL.TOUR_FINISH_CHANNEL);
   private stepComponent?: ComponentRef<unknown>;
-  private readonly running = signal(false);
-  readonly isRunning = this.running.asReadonly();
 
   constructor() {
     this.channel.onmessage = (event) => {
@@ -73,7 +70,7 @@ export class OnboardingService {
   }
 
   start() {
-    this.running.set(true);
+    this.onboardingSetupService.setRunning(true);
     this.transloco
       .selectTranslation(`onboarding/${this.transloco.getActiveLang()}`)
       .pipe(
@@ -253,7 +250,7 @@ export class OnboardingService {
       )
       .subscribe(() => {
         this.localStorageService.finishTourAndCleanStorage();
-        this.running.set(false);
+        this.onboardingSetupService.setRunning(false);
         this.reloadPage();
       });
   }
@@ -272,7 +269,7 @@ export class OnboardingService {
     this.clearSteps();
     this.localStorageService.setOnboardingTourStatus(false);
     this.localStorageService.setOnboardingTourDataMode(false);
-    this.running.set(false);
+    this.onboardingSetupService.setRunning(false);
     this.onboardingSetupService.finishOnboardingTour().subscribe();
     this.tourDriver.stop();
     this.reloadPage();

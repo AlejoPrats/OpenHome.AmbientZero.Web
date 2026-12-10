@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy, inject, computed } from '@angular/core';
 import { LoadingService } from '../../../core/services/loading.service';
-import { TuiProgress } from '@taiga-ui/kit';
+import { TuiProgress } from '@taiga-ui/kit/components/progress';
 import { TuiButton } from '@taiga-ui/core';
 import { DurationPipe } from 'app/core/pipes/duration.pipe';
 import { CounterService } from 'app/core/services/counter.service';

@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import type { Driver, DriveStep } from 'driver.js';
-import { DRIVER_FACTORY } from './driver-factory.token';
+import { DRIVER_LOADER } from './driver-loader.token';
 import { TourPopover } from './tour-popover';
 import { BROADCAST_CHANNEL } from 'app/core/constants/broadcast-channel.constants';
 import { LocalStorageService } from 'app/core/services/local-storage.service';
@@ -24,13 +24,14 @@ export interface TourDriverOptions {
 
 @Injectable({ providedIn: 'root' })
 export class TourDriverService {
-  private readonly createDriver = inject(DRIVER_FACTORY);
+  private readonly loadDriver = inject(DRIVER_LOADER);
   private readonly localstorageService = inject(LocalStorageService);
   private driver?: Driver;
 
-  start(options: TourDriverOptions, stepIndex: number): void {
+  async start(options: TourDriverOptions, stepIndex: number): Promise<void> {
+    const createDriver = await this.loadDriver();
     const channel = new BroadcastChannel(BROADCAST_CHANNEL.TOUR_FINISH_CHANNEL);
-    this.driver = this.createDriver({
+    this.driver = createDriver({
       animate: true,
       allowClose: false,
       nextBtnText: '→',

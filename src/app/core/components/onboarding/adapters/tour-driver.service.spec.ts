@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Config, Driver, PopoverDOM } from 'driver.js';
 
-import { DRIVER_FACTORY } from './driver-factory.token';
+import { DRIVER_LOADER } from './driver-loader.token';
 import { TourDriverOptions, TourDriverService } from './tour-driver.service';
 import { TourPopover } from './tour-popover';
 
@@ -21,6 +21,7 @@ describe('TourDriverService', () => {
     | 'isLastStep'
   >;
   let createDriver: ReturnType<typeof vi.fn<(config?: Config) => Driver>>;
+  let loadDriver: ReturnType<typeof vi.fn<() => Promise<(config?: Config) => Driver>>>;
   let options: TourDriverOptions;
 
   const config = () => createDriver.mock.lastCall![0]!;
@@ -39,6 +40,7 @@ describe('TourDriverService', () => {
       isLastStep: vi.fn(() => true),
     };
     createDriver = vi.fn(() => driver as Driver);
+    loadDriver = vi.fn(() => Promise.resolve(createDriver));
     options = {
       steps: [
         {
@@ -55,7 +57,7 @@ describe('TourDriverService', () => {
     };
 
     TestBed.configureTestingModule({
-      providers: [{ provide: DRIVER_FACTORY, useValue: createDriver }],
+      providers: [{ provide: DRIVER_LOADER, useValue: loadDriver }],
     });
     service = TestBed.inject(TourDriverService);
   });
@@ -83,11 +85,19 @@ describe('TourDriverService', () => {
     it('should be at the first step', () => {
       expect(service.activeIndex()).toBe(0);
     });
+
+    it('should not download the tour library until the tour starts', () => {
+      expect(loadDriver).not.toHaveBeenCalled();
+    });
   });
 
   describe('when the tour starts', () => {
-    beforeEach(() => {
-      service.start(options, 2);
+    beforeEach(async () => {
+      await service.start(options, 2);
+    });
+
+    it('should download the tour library', () => {
+      expect(loadDriver).toHaveBeenCalledTimes(1);
     });
 
     it('should open the requested step', () => {
