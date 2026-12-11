@@ -122,6 +122,10 @@ describe('TourDriverService', () => {
       ]);
     });
 
+    it('should leave a step with an element free to sit next to it', () => {
+      expect(config().steps![0].popover!.popoverClass).toBeUndefined();
+    });
+
     it('should let each step render its popover', () => {
       config().steps![0].popover!.onPopoverRender!(
         {
@@ -220,6 +224,17 @@ describe('TourDriverService', () => {
 
     it('should not fail when the step has no element to highlight', () => {
       expect(() => service.clickActiveElement()).not.toThrow();
+    });
+  });
+
+  describe('when a step has no element to point at', () => {
+    beforeEach(async () => {
+      options.steps[0].element = undefined;
+      await service.start(options, 0);
+    });
+
+    it('should keep its popover in the centre of the screen', () => {
+      expect(config().steps![0].popover!.popoverClass).toBe('tour-popover-centered');
     });
   });
 });

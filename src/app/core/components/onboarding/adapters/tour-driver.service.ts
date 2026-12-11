@@ -85,6 +85,7 @@ export class TourDriverService {
         title: step.title,
         description: step.description,
         side: step.side,
+        popoverClass: step.element ? undefined : 'tour-popover-centered',
         onPopoverRender: (popover, { driver }) => {
           const tourPopover = new TourPopover(popover, driver.isLastStep());
           step.onRender(tourPopover);

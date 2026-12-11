@@ -6,6 +6,11 @@
   box-shadow: var(--tui-shadow-popup);
 }
 
+.driver-active .driver-popover.tour-popover-centered {
+  inset: 50% auto auto 50% !important;
+  transform: translate(-50%, -50%);
+}
+
 .driver-active .driver-popover:not(:has(#driver-angular-host)) {
   width: max-content;
   max-width: calc(100vw - 2rem);
