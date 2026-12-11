@@ -1,0 +1,66 @@
+<ng-container *transloco="let t; prefix: 'pagesNetworkSettings'">
+    @if(data(); as accessPointSettings)
+    {
+    <div id="advanced-settings-ap-section" class="flex-table-form">
+        <div class="table-row-form header-form">
+            <div>
+                {{ t('title') }}
+            </div>
+        </div>
+        <div class="table-row-form">
+            <div class="cell-title">
+                {{ t('name') }}
+            </div>
+            <div class="cell-field">
+                <tui-textfield>
+                    <label tuiLabel>{{ t('access-point-name') }}</label>
+                    <input tuiInput [(ngModel)]="accessPointSettings.accessPointName" />
+                </tui-textfield>
+            </div>
+        </div>
+        <div class="table-row-form">
+            <div class="cell-title">
+                {{ t('password') }}
+            </div>
+            <div class="cell-field">
+                <tui-textfield iconStart="@tui.search">
+                    <label tuiLabel>{{ t('access-point-password') }}</label>
+                    <input tuiInput [disabled]="accessPointSettings.accessPointSecurity === 0"
+                        [(ngModel)]="accessPointSettings.accessPointPassword" />
+                </tui-textfield>
+                <app-password-strength [style.display]="accessPointSettings.accessPointSecurity === 0 ? 'none' : 'block'"
+                    [passwordInput]="accessPointSettings.accessPointPassword" [minPasswordLength]="8" />
+            </div>
+        </div>
+        <div class="table-row-form">
+            <div class="cell-title">
+                {{ t('channel') }}
+            </div>
+            <div class="cell-field">
+                <tui-textfield tuiChevron>
+                    <input tuiComboBox [(ngModel)]="selectedChannel" />
+                    <tui-data-list-wrapper *tuiDropdown [items]="channels" />
+                    <tui-icon icon="@tui.radar" class="radar-button" [tuiHint]="t('scan-noise')" (click)="scanNetworkNoise()"></tui-icon>
+                </tui-textfield>
+            </div>
+        </div>
+        <div class="table-row-form">
+            <div class="cell-title">
+                {{ t('authentication-method') }}
+            </div>
+            <div class="cell-field">
+                <tui-textfield tuiChevron tuiDropdownMobile [stringify]="t">
+                    <input [placeholder]="t('access-point-security')" tuiComboBox [(ngModel)]="selectedSecurity" />
+                    <tui-data-list-wrapper *tuiDropdown [items]="ApSecurityList" />
+                </tui-textfield>
+            </div>
+        </div>
+
+    </div>
+    }
+    <footer class="advancedSettings">
+        <button iconStart="@tui.save" size="m" tuiButton (click)="saveNetworkSettings()">
+            {{ t('save') }}
+        </button>
+    </footer>
+</ng-container>

@@ -1,0 +1,55 @@
+<ng-container *transloco="let t; prefix: 'pagesSecuritySettings'">
+    @if(data(); as securitySettings)
+    {
+    <span id="advanced-settings-system-password-section">
+        <div class="flex-table-form">
+            <div class="table-row-form header-form">
+                <div>{{ t('system-passwords') }}</div>
+            </div>
+            <div class="table-row-form">
+                <div class="cell-title">
+                    {{ t('admin-password') }}
+                </div>
+                <div class="cell-field">
+                    <button size="s" tuiButton>
+                        {{ t('change-admin-password') }}
+                    </button>
+                </div>
+            </div>
+            <div class="table-row-form">
+                <div class="cell-title">
+                    {{ t('ssh-password') }}
+                </div>
+                <div class="cell-field">
+                    <tui-textfield>
+                        <input tuiInput type="password" [(ngModel)]="securitySettings.sshPassword" [readOnly]="true" />
+                        <tui-icon tuiPassword />
+                        <tui-icon tuiCopy />
+                    </tui-textfield>
+                </div>
+            </div>
+        </div>
+    </span>
+    <span id="advanced-settings-application-security-section">
+        <div class="flex-table-form">
+            <div class="table-row-form header-form">
+                <div>{{ t('application-security') }}</div>
+            </div>
+            <div class="table-row-form">
+                <div class="cell-title">{{ t('application-protection') }}</div>
+                <div class="cell-field">
+                    <tui-textfield tuiChevron tuiDropdownMobile [stringify]="t">
+                        <input [placeholder]="t('select-protection')" tuiComboBox [(ngModel)]="selectedSecurity" />
+                        <tui-data-list-wrapper *tuiDropdown [items]="ApSecurityList" />
+                    </tui-textfield>
+                </div>
+            </div>
+        </div>
+    </span>
+    }
+    <footer class="advancedSettings">
+        <button iconStart="@tui.save" size="m" tuiButton>
+            {{ t('save') }}
+        </button>
+    </footer>
+</ng-container>

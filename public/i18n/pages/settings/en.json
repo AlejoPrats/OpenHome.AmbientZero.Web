@@ -1,0 +1,14 @@
+{
+    "basic-settings": "Basic Settings",
+    "timezone": "Timezone",
+    "display-unit": "Display Unit",
+    "tour": "Tour",
+    "take-the-tour": "Take the tour",
+    "save": "Save",
+    "saved": "Settings Saved Successfully",
+    "select-timezone": "Select your timezone",
+    "select-display-unit": "Select your preferred display unit",
+    "not-saved": "Failed To Save Settings",
+    "success": "Success",
+    "error": "Error"
+}

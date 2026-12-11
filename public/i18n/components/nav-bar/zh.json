@@ -1,0 +1,11 @@
+{
+    "update-from-server": "从服务器更新",
+    "update-from-file": "从文件更新",
+    "general": "常规",
+    "network": "网络",
+    "security": "安全",
+    "users": "用户",
+    "dashboard": "仪表板",
+    "system": "系统",
+    "coming-soon": "即将推出"
+}
