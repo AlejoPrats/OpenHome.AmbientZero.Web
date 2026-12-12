@@ -11,7 +11,7 @@
     "test:watch": "ng test",
     "lint": "ng lint",
     "typecheck": "tsc -b --noEmit && tsc -p e2e --noEmit",
-    "quality:gate": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "quality:gate": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm e2e",
     "e2e": "playwright test -c e2e",
     "e2e:ui": "playwright test -c e2e --ui",
     "e2e:report": "playwright show-report playwright-report"
