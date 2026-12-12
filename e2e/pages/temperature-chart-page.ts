@@ -32,9 +32,9 @@ export class TemperatureChartPage {
     await this.dateField.fill(value);
   }
 
-  async pickDay(day: number): Promise<void> {
+  async pickDate(date: Date): Promise<void> {
     await this.dateField.click();
-    await this.calendar.getByText(String(day), { exact: true }).click();
+    await this.calendar.getByText(String(date.getDate()), { exact: true }).click();
   }
 
   async pickToday(): Promise<void> {

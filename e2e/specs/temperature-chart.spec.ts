@@ -78,7 +78,7 @@ test.describe('Temperature chart', () => {
     const chartPage = new TemperatureChartPage(page);
     const pickedDate = new Date(today.getFullYear(), today.getMonth(), 15);
 
-    await chartPage.pickDay(15);
+    await chartPage.pickDate(pickedDate);
 
     await expect(chartPage.dateField).toHaveValue(fieldDate(pickedDate));
     await expect
