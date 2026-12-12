@@ -15,6 +15,9 @@ import { VersionResponse } from 'app/shared/interfaces/version-response';
 export const ProtectionLevel = { Open: 0, Settings: 1, All: 2 } as const;
 
 export class ApiMocks {
+  static readonly backupFileName = 'AmbientZero_Backup.sql';
+  static readonly backupFileContent = '-- AmbientZero backup';
+
   static onboarding(
     overrides: Partial<OnboardingValidationResult> = {},
   ): OnboardingValidationResult {
@@ -103,10 +106,6 @@ export class ApiMocks {
       ...overrides,
     };
   }
-
-  static readonly backupFileName = 'AmbientZero_Backup.sql';
-
-  static readonly backupFileContent = '-- AmbientZero backup';
 
   static loginToken(): string {
     const expiresAt = Math.floor(Date.now() / 1000) + 60 * 60;
