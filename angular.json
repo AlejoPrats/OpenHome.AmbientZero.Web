@@ -108,6 +108,7 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
+            "include": ["src/**/*.spec.ts"],
             "setupFiles": ["src/test-setup.ts"]
           }
         },
@@ -116,7 +117,8 @@
           "options": {
             "lintFilePatterns": [
               "src/**/*.ts",
-              "src/**/*.html"
+              "src/**/*.html",
+              "e2e/**/*.ts"
             ]
           }
         }
