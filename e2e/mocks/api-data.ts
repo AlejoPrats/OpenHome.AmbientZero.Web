@@ -1,14 +1,16 @@
-import {
-  AdvancedSettingsResponse,
-  ApplicationBasicSettings,
-  ChartResponse,
-  DeviceStatusResult,
-  OnboardingValidationResult,
-  ProgressResult,
-  SensorInformationResponse,
-  TimeZone,
-  VersionResponse,
-} from './api-types';
+import { APPLICATION_ADVANCED_SETTINGS_FIXTURE } from 'app/core/components/onboarding/fixtures/application_advanced_settings_fixture';
+import { APPLICATION_BASIC_SETTINGS_FIXTURE } from 'app/core/components/onboarding/fixtures/application_basic_settings_fixture';
+import { SENSOR_INFORMATION_FIXTURE } from 'app/core/components/onboarding/fixtures/sensor-information-fixture';
+import { TEMPERATURE_CHART_FIXTURE } from 'app/core/components/onboarding/fixtures/temperature-chart-fixture';
+import { AdvancedSettingsResponse } from 'app/shared/interfaces/advanced-settings-response';
+import { ApplicationBasicSettings } from 'app/shared/interfaces/application-basic-settings';
+import { ChartResponse } from 'app/shared/interfaces/chart-response';
+import { DeviceStatusResult } from 'app/shared/interfaces/device-status-result';
+import { OnboardingValidationResult } from 'app/shared/interfaces/onboarding-validation-result';
+import { ProgressResult } from 'app/shared/interfaces/progress-result';
+import { SensorInformationResponse } from 'app/shared/interfaces/sensor-information-response';
+import { TimeZone } from 'app/shared/interfaces/time-zone';
+import { VersionResponse } from 'app/shared/interfaces/version-response';
 
 export const ProtectionLevel = { Open: 0, Settings: 1, All: 2 } as const;
 
@@ -19,54 +21,39 @@ export class ApiMocks {
     return { isSetupPending: false, isApplicationTourPending: false, ...overrides };
   }
 
+  static sensors(): SensorInformationResponse[] {
+    return structuredClone(SENSOR_INFORMATION_FIXTURE);
+  }
+
   static sensor(overrides: Partial<SensorInformationResponse> = {}): SensorInformationResponse {
-    return {
-      id: 1,
-      deviceId: '00000000-0000-0000-0000-000000000001',
-      deviceVirtualName: 'Test Sensor 1',
-      rawADCReading: 40500,
-      batteryPercentage: 97,
-      isSignaling: false,
-      lastReadingTime: new Date('2026-10-25T12:00:00'),
-      lastReadingValue: 21.5,
-      temperatureTendency: 'Rising',
-      isMigrated: false,
-      version: '1.4.0',
-      sensorSetting: {
-        isLightEnabled: true,
-        color: null,
-        isScheduled: false,
-        disableStartTime: '',
-        disableEndTime: '',
-      },
-      ...overrides,
-    };
+    const [sensor] = ApiMocks.sensors();
+    return { ...sensor, ...overrides };
+  }
+
+  static sensorList(): SensorInformationResponse[] {
+    const [named, unnamed] = ApiMocks.sensors();
+    return [named, { ...unnamed, deviceVirtualName: null }];
   }
 
   static chart(day: string): ChartResponse {
-    const readings = Array.from({ length: 6 }, (_, index) => ({
-      id: index + 1,
-      date: new Date(`${day}T${String(index * 4).padStart(2, '0')}:00:00`),
-      temperature: 20 + index,
-    }));
+    const chart = structuredClone(TEMPERATURE_CHART_FIXTURE);
+    const onDay = (date: Date) => new Date(`${day}T${date.toTimeString().slice(0, 8)}`);
     return {
-      minTemperature: 20,
-      maxTemperature: 25,
-      measurements: [
-        {
-          deviceId: '00000000-0000-0000-0000-000000000001',
-          sensorVirtualName: 'Test Sensor 1',
-          color: null,
-          temperatureReadings: readings,
-        },
-      ],
+      ...chart,
+      measurements: chart.measurements.map((measurement) => ({
+        ...measurement,
+        temperatureReadings: measurement.temperatureReadings.map((reading) => ({
+          ...reading,
+          date: onDay(reading.date),
+        })),
+      })),
     };
   }
 
   static basicSettings(
     overrides: Partial<ApplicationBasicSettings> = {},
   ): ApplicationBasicSettings {
-    return { timeZone: 'Etc/GMT-1', displayUnit: 1, ...overrides };
+    return { ...APPLICATION_BASIC_SETTINGS_FIXTURE, ...overrides };
   }
 
   static timeZones(): TimeZone[] {
@@ -77,23 +64,7 @@ export class ApiMocks {
   }
 
   static advancedSettings(): AdvancedSettingsResponse {
-    return {
-      generalSettings: {
-        checkForUpdatesEnabled: true,
-        automaticUpdatesEnabled: false,
-        maxBatteryValue: 40960,
-        minBatteryValue: 18624,
-        lastBackupDate: '10/31/2026 10:00:00 AM',
-      },
-      accessPointSettings: {
-        accessPointName: 'test-access-point',
-        accessPointSecurity: 0,
-      },
-      applicationSecurity: {
-        applicationSecurity: ProtectionLevel.Settings,
-        sshPassword: 'test-ssh-password',
-      },
-    };
+    return structuredClone(APPLICATION_ADVANCED_SETTINGS_FIXTURE);
   }
 
   static versions(): VersionResponse[] {

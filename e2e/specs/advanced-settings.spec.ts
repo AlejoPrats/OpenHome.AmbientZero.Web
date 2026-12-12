@@ -4,6 +4,9 @@ import { AdvancedSettingsPage } from '../pages/advanced-settings-page';
 import { LoginModal } from '../pages/login-modal';
 import { SiteLayout } from '../pages/site-layout';
 
+const groupedDigits = (value: number) =>
+  new RegExp(`^${value.toLocaleString('en-US').replace(',', '\\s')}$`);
+
 test.describe('Advanced settings', () => {
   test.beforeEach(async ({ page }) => {
     const layout = new SiteLayout(page);
@@ -40,11 +43,12 @@ test.describe('Advanced settings', () => {
   });
 
   test.describe('General tab', () => {
-    test('should show the saved battery range', async ({ page }) => {
+    test('should show the saved battery range', async ({ api, page }) => {
       const advancedSettings = new AdvancedSettingsPage(page);
+      const { maxBatteryValue, minBatteryValue } = api.advancedSettings.generalSettings;
 
-      await expect(advancedSettings.maxBatteryField).toHaveValue(/^40\s960$/);
-      await expect(advancedSettings.minBatteryField).toHaveValue(/^18\s624$/);
+      await expect(advancedSettings.maxBatteryField).toHaveValue(groupedDigits(maxBatteryValue));
+      await expect(advancedSettings.minBatteryField).toHaveValue(groupedDigits(minBatteryValue));
     });
 
     test('should save the update options', async ({ api, page }) => {
@@ -136,10 +140,12 @@ test.describe('Advanced settings', () => {
       await advancedSettings.openTab('Network');
     });
 
-    test('should show the access point settings', async ({ page }) => {
+    test('should show the access point settings', async ({ api, page }) => {
       const advancedSettings = new AdvancedSettingsPage(page);
 
-      await expect(advancedSettings.accessPointNameField).toHaveValue('test-access-point');
+      await expect(advancedSettings.accessPointNameField).toHaveValue(
+        api.advancedSettings.accessPointSettings.accessPointName,
+      );
       await expect(advancedSettings.accessPointSecurityField).toHaveValue('Open');
     });
 

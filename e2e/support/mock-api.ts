@@ -1,5 +1,8 @@
-import { OnboardingValidationResult, SensorInformationResponse } from '../mocks/api-types';
 import { Page, Request, Route } from '@playwright/test';
+import { AdvancedSettingsResponse } from 'app/shared/interfaces/advanced-settings-response';
+import { ApplicationBasicSettings } from 'app/shared/interfaces/application-basic-settings';
+import { OnboardingValidationResult } from 'app/shared/interfaces/onboarding-validation-result';
+import { SensorInformationResponse } from 'app/shared/interfaces/sensor-information-response';
 
 import { ApiMocks, ProtectionLevel } from '../mocks/api-data';
 
@@ -16,16 +19,9 @@ export class MockApi {
   readonly calls: ApiCall[] = [];
   protectionLevel: number = ProtectionLevel.Open;
   onboarding: OnboardingValidationResult = ApiMocks.onboarding();
-  sensors: SensorInformationResponse[] = [
-    ApiMocks.sensor(),
-    ApiMocks.sensor({
-      id: 2,
-      deviceId: '00000000-0000-0000-0000-000000000002',
-      deviceVirtualName: null,
-      batteryPercentage: 100,
-      lastReadingValue: 27.3,
-    }),
-  ];
+  sensors: SensorInformationResponse[] = ApiMocks.sensorList();
+  basicSettings: ApplicationBasicSettings = ApiMocks.basicSettings();
+  advancedSettings: AdvancedSettingsResponse = ApiMocks.advancedSettings();
   loginSucceeds = true;
 
   private readonly overrides = new Map<string, Handler>();
@@ -92,13 +88,13 @@ export class MockApi {
         case '/AmbientTemperature':
           return { json: ApiMocks.chart(this.chartDay(query.get('dateTime'))) };
         case '/ApplicationSettings/GetApplicationSettings':
-          return { json: ApiMocks.basicSettings() };
+          return { json: this.basicSettings };
         case '/System/GetTimeZones':
           return { json: ApiMocks.timeZones() };
         case '/System/GetSystemInformation':
           return { json: ApiMocks.systemInformation() };
         case '/AdvancedApplicationSettings/GetAdvancedSettings':
-          return { json: ApiMocks.advancedSettings() };
+          return { json: this.advancedSettings };
         case '/Backup/GenerateBackup':
           return 200;
         case '/system/GetProgress':

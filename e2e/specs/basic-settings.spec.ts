@@ -23,22 +23,22 @@ test.describe('Basic settings', () => {
     await expect(settings.unitField).toHaveAccessibleName('Select a Unit');
   });
 
-  test('should show the saved time zone', async ({ page }) => {
+  test('should show the saved time zone', async ({ api, page }) => {
     const settings = new BasicSettingsPage(page);
 
-    await expect(settings.timeZoneField).toHaveValue('Etc/GMT-1');
+    await expect(settings.timeZoneField).toHaveValue(api.basicSettings.timeZone);
   });
 
   test('should save a new time zone', async ({ api, page }) => {
     const settings = new BasicSettingsPage(page);
-    await settings.selectTimeZone('UTC');
+    await settings.selectTimeZone('Etc/GMT-1');
 
     await settings.save();
 
     await expect(page.getByText('Settings Saved Successfully')).toBeVisible();
     expect(
       JSON.parse(api.callsTo('PUT', '/ApplicationSettings/SaveApplicationSettings')[0].body!),
-    ).toMatchObject({ timeZone: 'UTC' });
+    ).toMatchObject({ timeZone: 'Etc/GMT-1' });
   });
 
   test('should save a new display unit', async ({ api, page }) => {

@@ -1,10 +1,16 @@
+import { SensorInformationResponse } from 'app/shared/interfaces/sensor-information-response';
+
 import { expect, test } from '../support/test';
 import { SensorDetailPage } from '../pages/sensor-detail-page';
 import { SensorListPage } from '../pages/sensor-list-page';
 import { SiteLayout } from '../pages/site-layout';
 
 test.describe('Sensor list', () => {
-  test.beforeEach(async ({ page }) => {
+  let sensor: SensorInformationResponse;
+  let unnamedSensor: SensorInformationResponse;
+
+  test.beforeEach(async ({ api, page }) => {
+    [sensor, unnamedSensor] = api.sensors;
     const layout = new SiteLayout(page);
     const sensorList = new SensorListPage(page);
     await page.goto('/');
@@ -12,10 +18,10 @@ test.describe('Sensor list', () => {
     await expect(sensorList.heading).toBeVisible();
   });
 
-  test('should list every sensor', async ({ page }) => {
+  test('should list every sensor', async ({ api, page }) => {
     const sensorList = new SensorListPage(page);
 
-    await expect(sensorList.rows).toHaveCount(2);
+    await expect(sensorList.rows).toHaveCount(api.sensors.length);
   });
 
   test('should fit the sensor table without a horizontal scroll on desktop', async ({ page }) => {
@@ -31,19 +37,23 @@ test.describe('Sensor list', () => {
   test('should show the custom name of a named sensor', async ({ page }) => {
     const sensorList = new SensorListPage(page);
 
-    await expect(sensorList.row('Test Sensor 1')).toContainText('21.5');
+    await expect(sensorList.row(sensor.deviceVirtualName!)).toContainText(
+      String(sensor.lastReadingValue),
+    );
   });
 
   test('should show the device ID of a sensor without a name', async ({ page }) => {
     const sensorList = new SensorListPage(page);
 
-    await expect(sensorList.row('00000000-0000-0000-0000-000000000002')).toBeVisible();
+    await expect(sensorList.row(unnamedSensor.deviceId)).toBeVisible();
   });
 
   test('should show the battery as a percentage', async ({ page }) => {
     const sensorList = new SensorListPage(page);
 
-    await expect(sensorList.row('Test Sensor 1')).toContainText('97%');
+    await expect(sensorList.row(sensor.deviceVirtualName!)).toContainText(
+      `${sensor.batteryPercentage}%`,
+    );
   });
 
   test('should show raw battery readings when chosen', async ({ page }) => {
@@ -51,7 +61,9 @@ test.describe('Sensor list', () => {
 
     await sensorList.showRawBatteryReadings();
 
-    await expect(sensorList.row('Test Sensor 1')).toContainText('40500');
+    await expect(sensorList.row(sensor.deviceVirtualName!)).toContainText(
+      String(sensor.rawADCReading),
+    );
   });
 
   test('should offer an option to show hidden sensors', async ({ page }) => {
@@ -62,42 +74,42 @@ test.describe('Sensor list', () => {
     await expect(sensorList.hiddenSensorsOption).toBeVisible();
   });
 
-  test('should hide a sensor', async ({ page }) => {
+  test('should hide a sensor', async ({ api, page }) => {
     const sensorList = new SensorListPage(page);
 
-    await sensorList.hide('Test Sensor 1');
+    await sensorList.hide(sensor.deviceVirtualName!);
 
-    await expect(sensorList.row('Test Sensor 1')).toBeHidden();
-    await expect(sensorList.rows).toHaveCount(1);
+    await expect(sensorList.row(sensor.deviceVirtualName!)).toBeHidden();
+    await expect(sensorList.rows).toHaveCount(api.sensors.length - 1);
   });
 
   test('should keep a hidden sensor hidden after a reload', async ({ page }) => {
     const layout = new SiteLayout(page);
     const sensorList = new SensorListPage(page);
-    await sensorList.hide('Test Sensor 1');
-    await expect(sensorList.row('Test Sensor 1')).toBeHidden();
+    await sensorList.hide(sensor.deviceVirtualName!);
+    await expect(sensorList.row(sensor.deviceVirtualName!)).toBeHidden();
 
     await page.goto('/');
     await layout.goToSection('Sensors');
 
     await expect(sensorList.heading).toBeVisible();
-    await expect(sensorList.row('Test Sensor 1')).toBeHidden();
+    await expect(sensorList.row(sensor.deviceVirtualName!)).toBeHidden();
   });
 
   test('should open the sensor detail from the edit action', async ({ page }) => {
     const sensorList = new SensorListPage(page);
     const sensorDetail = new SensorDetailPage(page);
 
-    await sensorList.edit('Test Sensor 1');
+    await sensorList.edit(sensor.deviceVirtualName!);
 
     await expect(page).toHaveURL(/\/sensorDetail\/1$/);
-    await expect(sensorDetail.deviceName('Test Sensor 1')).toBeVisible();
+    await expect(sensorDetail.deviceName(sensor.deviceVirtualName!)).toBeVisible();
   });
 
   test.describe('when deleting a sensor', () => {
     test.beforeEach(async ({ page }) => {
       const sensorList = new SensorListPage(page);
-      await sensorList.delete('Test Sensor 1');
+      await sensorList.delete(sensor.deviceVirtualName!);
     });
 
     test('should ask for confirmation', async ({ page }) => {
@@ -120,7 +132,7 @@ test.describe('Sensor list', () => {
 
       await sensorList.answerDeleteConfirmation(true);
 
-      await expect(sensorList.row('Test Sensor 1')).toBeHidden({ timeout: 3_000 });
+      await expect(sensorList.row(sensor.deviceVirtualName!)).toBeHidden({ timeout: 3_000 });
     });
 
     test('should keep the sensor when cancelled', async ({ api, page }) => {
@@ -135,14 +147,17 @@ test.describe('Sensor list', () => {
 });
 
 test.describe('Sensor detail', () => {
-  test.beforeEach(async ({ page }) => {
+  let sensor: SensorInformationResponse;
+
+  test.beforeEach(async ({ api, page }) => {
+    [sensor] = api.sensors;
     const layout = new SiteLayout(page);
     const sensorList = new SensorListPage(page);
     const sensorDetail = new SensorDetailPage(page);
     await page.goto('/');
     await layout.goToSection('Sensors');
-    await sensorList.edit('Test Sensor 1');
-    await expect(sensorDetail.deviceName('Test Sensor 1')).toBeVisible();
+    await sensorList.edit(sensor.deviceVirtualName!);
+    await expect(sensorDetail.deviceName(sensor.deviceVirtualName!)).toBeVisible();
   });
 
   test('should rename the sensor', async ({ api, page }) => {

@@ -1,3 +1,5 @@
+import { SensorInformationResponse } from 'app/shared/interfaces/sensor-information-response';
+
 import { ApiMocks } from '../mocks/api-data';
 import { expect, test } from '../support/test';
 import { Tour } from '../pages/tour';
@@ -102,7 +104,13 @@ test.describe('Onboarding tour', () => {
   });
 
   test.describe('when the tour is skipped on a page with sample data', () => {
+    let realSensor: SensorInformationResponse;
+    let sampleSensor: SensorInformationResponse;
+
     test.beforeEach(async ({ api, page }) => {
+      realSensor = ApiMocks.sensor({ deviceVirtualName: 'Living room' });
+      [, sampleSensor] = ApiMocks.sensors();
+      api.sensors = [realSensor];
       api.onboarding = ApiMocks.onboarding({ isApplicationTourPending: true });
       await page.addInitScript(() => {
         localStorage.setItem('onboarding_setup_pending', 'false');
@@ -114,12 +122,12 @@ test.describe('Onboarding tour', () => {
     test('should show the real sensors', async ({ page }) => {
       const tour = new Tour(page);
       const sensorList = new SensorListPage(page);
-      await expect(sensorList.row('Sensor 2')).toBeVisible();
+      await expect(sensorList.row(sampleSensor.deviceVirtualName!)).toBeVisible();
 
       await tour.skip(true);
 
-      await expect(sensorList.row('Test Sensor 1')).toBeVisible();
-      await expect(sensorList.row('Sensor 2')).toBeHidden();
+      await expect(sensorList.row(realSensor.deviceVirtualName!)).toBeVisible();
+      await expect(sensorList.row(sampleSensor.deviceVirtualName!)).toBeHidden();
     });
   });
 
