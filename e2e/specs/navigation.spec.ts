@@ -1,5 +1,5 @@
 import { expect, test } from '../support/test';
-import { SiteLayout } from '../pages/site-layout';
+import { Section, SiteLayout } from '../pages/site-layout';
 import { BasicSettingsPage } from '../pages/basic-settings-page';
 import { SensorListPage } from '../pages/sensor-list-page';
 import { TemperatureChartPage } from '../pages/temperature-chart-page';
@@ -9,17 +9,20 @@ test.describe('Navigation', () => {
     await page.goto('/');
   });
 
-  test('should show the main sections in the navigation', async ({ page }) => {
-    const layout = new SiteLayout(page);
-    for (const name of [
-      'Temperature Chart',
-      'Sensors',
-      'Basic Settings',
-      'Advanced Settings',
-    ] as const) {
-      await expect(layout.sectionLink(name)).toBeVisible();
-    }
-  });
+  const sections: Section[] = [
+    'Temperature Chart',
+    'Sensors',
+    'Basic Settings',
+    'Advanced Settings',
+  ];
+
+  for (const section of sections) {
+    test(`should show ${section} in the navigation`, async ({ page }) => {
+      const layout = new SiteLayout(page);
+
+      await expect(layout.sectionLink(section)).toBeVisible();
+    });
+  }
 
   test('should open the temperature chart', async ({ page }) => {
     const layout = new SiteLayout(page);
