@@ -53,7 +53,7 @@ export class MockApi {
 
     if (method === 'GET' && path === '/Backup/DownloadBackup') {
       return route.fulfill({
-        body: ApiMocks.backupFile(),
+        body: ApiMocks.backupFileContent,
         headers: { 'Content-Disposition': `attachment; filename=${ApiMocks.backupFileName}` },
       });
     }

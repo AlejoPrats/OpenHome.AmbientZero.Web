@@ -106,9 +106,7 @@ export class ApiMocks {
 
   static readonly backupFileName = 'AmbientZero_Backup.sql';
 
-  static backupFile(): string {
-    return '-- AmbientZero backup';
-  }
+  static readonly backupFileContent = '-- AmbientZero backup';
 
   static loginToken(): string {
     const expiresAt = Math.floor(Date.now() / 1000) + 60 * 60;
