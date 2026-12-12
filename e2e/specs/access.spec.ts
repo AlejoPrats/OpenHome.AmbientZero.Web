@@ -1,5 +1,6 @@
 import { ProtectionLevel } from '../mocks/api-data';
 import { expect, test } from '../support/test';
+import { AdvancedSettingsPage } from '../pages/advanced-settings-page';
 import { LoginModal } from '../pages/login-modal';
 import { SiteLayout } from '../pages/site-layout';
 import { BasicSettingsPage } from '../pages/basic-settings-page';
@@ -102,7 +103,12 @@ test.describe('Access and login', () => {
     test('should let the user log in again when the session expires', async ({ api, page }) => {
       const layout = new SiteLayout(page);
       const loginModal = new LoginModal(page);
+      const advancedSettings = new AdvancedSettingsPage(page);
       const sensorList = new SensorListPage(page);
+      await layout.goToSection('Advanced Settings');
+      await loginModal.login();
+      await expect(advancedSettings.tab('General')).toBeVisible();
+      await expect(loginModal.dialog).toBeHidden();
       api.override('GET', '/Sensor/GetSensorData', (route) => {
         api.removeOverride('GET', '/Sensor/GetSensorData');
         return route.fulfill({ status: 401, body: '' });
