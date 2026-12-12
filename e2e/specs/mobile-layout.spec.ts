@@ -6,27 +6,41 @@ import { TemperatureChartPage } from '../pages/temperature-chart-page';
 test.describe('Mobile layout', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('should keep the chart date controls on screen', async ({ page }) => {
+  test.beforeEach(async ({ page }) => {
     const layout = new SiteLayout(page);
-    const chartPage = new TemperatureChartPage(page);
     await page.goto('/');
     await layout.openMenu();
-    await layout.goToSection('Temperature Chart');
-
-    await expect(chartPage.previousDayButton).toBeInViewport({ ratio: 1 });
-    await expect(chartPage.dateField).toBeInViewport({ ratio: 1 });
-    await expect(chartPage.nextDayButton).toBeInViewport({ ratio: 1 });
   });
 
-  test('should scroll the sensor table instead of squeezing it', async ({ page }) => {
-    const layout = new SiteLayout(page);
-    const sensorList = new SensorListPage(page);
-    await page.goto('/');
-    await layout.openMenu();
-    await layout.goToSection('Sensors');
-    await expect(sensorList.rows.first()).toBeVisible();
+  test.describe('Temperature chart', () => {
+    test.beforeEach(async ({ page }) => {
+      const layout = new SiteLayout(page);
+      await layout.goToSection('Temperature Chart');
+    });
 
-    const nameCell = sensorList.rows.first().locator('#sensor-name');
-    expect((await nameCell.boundingBox())!.width).toBeGreaterThan(80);
+    test('should keep the date controls on screen', async ({ page }) => {
+      const chartPage = new TemperatureChartPage(page);
+
+      await expect(chartPage.previousDayButton).toBeInViewport({ ratio: 1 });
+      await expect(chartPage.dateField).toBeInViewport({ ratio: 1 });
+      await expect(chartPage.nextDayButton).toBeInViewport({ ratio: 1 });
+    });
+  });
+
+  test.describe('Sensor list', () => {
+    test.beforeEach(async ({ page }) => {
+      const layout = new SiteLayout(page);
+      const sensorList = new SensorListPage(page);
+      await layout.goToSection('Sensors');
+      await expect(sensorList.rows.first()).toBeVisible();
+    });
+
+    test('should scroll the table instead of squeezing it', async ({ page }) => {
+      const sensorList = new SensorListPage(page);
+
+      const nameCell = sensorList.rows.first().locator('#sensor-name');
+
+      expect((await nameCell.boundingBox())!.width).toBeGreaterThan(80);
+    });
   });
 });
