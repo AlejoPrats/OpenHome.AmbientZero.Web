@@ -21,19 +21,15 @@ export class SiteLayout {
   }
 
   async goToSection(name: Section): Promise<void> {
-    await this.openMenuIfCollapsed();
     await this.sectionLink(name).click();
+  }
+
+  async openMenu(): Promise<void> {
+    await this.menuToggle.click();
   }
 
   async selectTheme(theme: Theme): Promise<void> {
     await this.userMenuToggle.click();
     await this.page.getByRole('button', { name: `${theme} theme`, exact: true }).click();
-  }
-
-  private async openMenuIfCollapsed(): Promise<void> {
-    await this.menuToggle.waitFor({ state: 'attached' });
-    if (await this.menuToggle.isVisible()) {
-      await this.menuToggle.click();
-    }
   }
 }

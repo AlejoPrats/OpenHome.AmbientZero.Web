@@ -10,6 +10,7 @@ test.describe('Mobile layout', () => {
     const layout = new SiteLayout(page);
     const chartPage = new TemperatureChartPage(page);
     await page.goto('/');
+    await layout.openMenu();
     await layout.goToSection('Temperature Chart');
 
     await expect(chartPage.previousDayButton).toBeInViewport({ ratio: 1 });
@@ -21,6 +22,7 @@ test.describe('Mobile layout', () => {
     const layout = new SiteLayout(page);
     const sensorList = new SensorListPage(page);
     await page.goto('/');
+    await layout.openMenu();
     await layout.goToSection('Sensors');
     await expect(sensorList.rows.first()).toBeVisible();
 
