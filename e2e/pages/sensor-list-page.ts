@@ -47,9 +47,7 @@ export class SensorListPage {
     await this.row(name).locator('#sensor-delete').click();
   }
 
-  async answerDeleteConfirmation(confirm: boolean): Promise<void> {
-    await this.deleteConfirmation
-      .getByRole('button', { name: confirm ? 'Yes' : 'No', exact: true })
-      .click();
+  async answerDeleteConfirmation(answer: 'Yes' | 'No'): Promise<void> {
+    await this.deleteConfirmation.getByRole('button', { name: answer, exact: true }).click();
   }
 }

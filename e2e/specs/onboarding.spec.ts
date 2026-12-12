@@ -50,7 +50,7 @@ test.describe('Onboarding tour', () => {
 
     test('should end the tour after confirming skip', async ({ api, page }) => {
       const tour = new Tour(page);
-      await tour.skip(true);
+      await tour.skip('Yes');
 
       await expect(tour.popover).toBeHidden();
       await expect
@@ -65,7 +65,7 @@ test.describe('Onboarding tour', () => {
       await expect(tour.title).not.toHaveText(firstTitle);
       const currentTitle = await tour.title.innerText();
 
-      await tour.skip(false);
+      await tour.skip('No');
 
       await expect(tour.title).toHaveText(currentTitle);
     });
@@ -74,7 +74,7 @@ test.describe('Onboarding tour', () => {
       const layout = new SiteLayout(page);
       const tour = new Tour(page);
       const tourFinished = page.waitForResponse('**/api/Onboarding/FinishOnboardingTour');
-      await tour.skip(true);
+      await tour.skip('Yes');
       await tourFinished;
       await expect(tour.popover).toBeHidden();
 
@@ -124,7 +124,7 @@ test.describe('Onboarding tour', () => {
       const sensorList = new SensorListPage(page);
       await expect(sensorList.row(sampleSensor.deviceVirtualName!)).toBeVisible();
 
-      await tour.skip(true);
+      await tour.skip('Yes');
 
       await expect(sensorList.row(realSensor.deviceVirtualName!)).toBeVisible();
       await expect(sensorList.row(sampleSensor.deviceVirtualName!)).toBeHidden();

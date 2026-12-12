@@ -17,8 +17,8 @@ export class Tour {
     this.skipConfirmation = page.getByRole('dialog').filter({ hasText: 'Skip Tour?' });
   }
 
-  async skip(confirm: boolean): Promise<void> {
+  async skip(answer: 'Yes' | 'No'): Promise<void> {
     await this.skipButton.click();
-    await this.skipConfirmation.getByRole('button', { name: confirm ? 'Yes' : 'No' }).click();
+    await this.skipConfirmation.getByRole('button', { name: answer }).click();
   }
 }

@@ -121,7 +121,7 @@ test.describe('Sensor list', () => {
     test('should delete the sensor after confirming', async ({ api, page }) => {
       const sensorList = new SensorListPage(page);
 
-      await sensorList.answerDeleteConfirmation(true);
+      await sensorList.answerDeleteConfirmation('Yes');
 
       await expect.poll(() => api.callsTo('DELETE', '/Sensor/DeleteSensor').length).toBe(1);
       expect(api.callsTo('DELETE', '/Sensor/DeleteSensor')[0].query.get('sensorId')).toBe('1');
@@ -130,7 +130,7 @@ test.describe('Sensor list', () => {
     test('should remove the deleted sensor from the list', async ({ page }) => {
       const sensorList = new SensorListPage(page);
 
-      await sensorList.answerDeleteConfirmation(true);
+      await sensorList.answerDeleteConfirmation('Yes');
 
       await expect(sensorList.row(sensor.deviceVirtualName!)).toBeHidden({ timeout: 3_000 });
     });
@@ -138,7 +138,7 @@ test.describe('Sensor list', () => {
     test('should keep the sensor when cancelled', async ({ api, page }) => {
       const sensorList = new SensorListPage(page);
 
-      await sensorList.answerDeleteConfirmation(false);
+      await sensorList.answerDeleteConfirmation('No');
       await expect(sensorList.deleteConfirmation).toBeHidden();
 
       expect(api.callsTo('DELETE', '/Sensor/DeleteSensor')).toHaveLength(0);
