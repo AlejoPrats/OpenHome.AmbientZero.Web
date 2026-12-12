@@ -14,7 +14,6 @@ export class AdvancedSettingsPage {
   readonly automaticUpdatesSwitch: Locator;
   readonly maxBatteryField: Locator;
   readonly minBatteryField: Locator;
-  readonly checkForUpdatesButton: Locator;
   readonly exportButton: Locator;
   readonly importButton: Locator;
   readonly accessPointNameField: Locator;
@@ -30,7 +29,6 @@ export class AdvancedSettingsPage {
     this.automaticUpdatesSwitch = main.getByRole('switch').nth(1);
     this.maxBatteryField = main.getByRole('textbox', { name: 'Max' });
     this.minBatteryField = main.getByRole('textbox', { name: 'Min' });
-    this.checkForUpdatesButton = main.getByRole('button', { name: 'Check For Updates' });
     this.exportButton = main.getByRole('button', { name: 'Export' });
     this.importButton = main.getByRole('button', { name: 'Import' });
     this.accessPointNameField = main.getByRole('textbox', { name: 'Access Point Name' });

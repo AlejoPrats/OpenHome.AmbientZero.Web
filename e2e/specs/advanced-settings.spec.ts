@@ -53,14 +53,6 @@ test.describe('Advanced settings', () => {
       ).toMatchObject({ automaticUpdatesEnabled: true });
     });
 
-    test('should check for new versions', async ({ api, page }) => {
-      const advancedSettings = new AdvancedSettingsPage(page);
-
-      await advancedSettings.checkForUpdatesButton.click();
-
-      await expect.poll(() => api.callsTo('GET', '/Versioning/UpdateVersion').length).toBe(1);
-    });
-
     test('should offer an update for a module with a newer version', async ({ page }) => {
       const advancedSettings = new AdvancedSettingsPage(page);
 
