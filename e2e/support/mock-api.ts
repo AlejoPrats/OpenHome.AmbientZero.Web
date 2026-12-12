@@ -36,6 +36,10 @@ export class MockApi {
     this.overrides.set(`${method} ${path}`, handler);
   }
 
+  removeOverride(method: string, path: string): void {
+    this.overrides.delete(`${method} ${path}`);
+  }
+
   callsTo(method: string, path: string): ApiCall[] {
     return this.calls.filter((call) => call.method === method && call.path === path);
   }

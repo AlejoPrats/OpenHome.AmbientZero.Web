@@ -103,13 +103,9 @@ test.describe('Access and login', () => {
       const layout = new SiteLayout(page);
       const loginModal = new LoginModal(page);
       const sensorList = new SensorListPage(page);
-      let sessionExpired = true;
       api.override('GET', '/Sensor/GetSensorData', (route) => {
-        if (sessionExpired) {
-          sessionExpired = false;
-          return route.fulfill({ status: 401, body: '' });
-        }
-        return route.fulfill({ json: api.sensors });
+        api.removeOverride('GET', '/Sensor/GetSensorData');
+        return route.fulfill({ status: 401, body: '' });
       });
 
       await layout.goToSection('Sensors');
