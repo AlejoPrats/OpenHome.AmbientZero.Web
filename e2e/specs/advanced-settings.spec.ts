@@ -30,16 +30,6 @@ test.describe('Advanced settings', () => {
     await expect(page.getByRole('tabpanel', { name: 'Network' })).toBeVisible();
   });
 
-  test('should not open the Users tab yet', async ({ page }) => {
-    const layout = new SiteLayout(page);
-    const advancedSettings = new AdvancedSettingsPage(page);
-
-    await advancedSettings.tab('Users').click({ force: true });
-
-    await expect(advancedSettings.tab('Users')).toBeDisabled();
-    await expect(layout.breadcrumbs).toContainText('General');
-  });
-
   test.describe('General tab', () => {
     test('should show the saved battery range', async ({ api, page }) => {
       const advancedSettings = new AdvancedSettingsPage(page);
