@@ -146,7 +146,7 @@ test.describe('Access and login', () => {
     });
   });
 
-  test('should open a page from a direct link on the first visit', async ({ page }) => {
+  test('should open the sensor list from a direct link', async ({ page }) => {
     const sensorList = new SensorListPage(page);
     await page.goto('/list');
 
