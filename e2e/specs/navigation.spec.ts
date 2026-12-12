@@ -1,3 +1,5 @@
+import { Locator, Page } from '@playwright/test';
+
 import { expect, test } from '../support/test';
 import { Section, SiteLayout } from '../pages/site-layout';
 import { BasicSettingsPage } from '../pages/basic-settings-page';
@@ -24,37 +26,29 @@ test.describe('Navigation', () => {
     });
   }
 
-  test('should open the temperature chart', async ({ page }) => {
-    const layout = new SiteLayout(page);
-    const chartPage = new TemperatureChartPage(page);
-    await layout.goToSection('Temperature Chart');
+  const destinations: { section: Section; path: RegExp; heading: (page: Page) => Locator }[] = [
+    {
+      section: 'Temperature Chart',
+      path: /\/chart$/,
+      heading: (page) => new TemperatureChartPage(page).heading,
+    },
+    { section: 'Sensors', path: /\/list$/, heading: (page) => new SensorListPage(page).heading },
+    {
+      section: 'Basic Settings',
+      path: /\/settings$/,
+      heading: (page) => new BasicSettingsPage(page).heading,
+    },
+  ];
 
-    await expect(page).toHaveURL(/\/chart$/);
-    await expect(chartPage.heading).toBeVisible();
-  });
+  for (const { section, path, heading } of destinations) {
+    test(`should open ${section}`, async ({ page }) => {
+      const layout = new SiteLayout(page);
 
-  test('should open the sensor list', async ({ page }) => {
-    const layout = new SiteLayout(page);
-    const sensorList = new SensorListPage(page);
-    await layout.goToSection('Sensors');
+      await layout.goToSection(section);
 
-    await expect(page).toHaveURL(/\/list$/);
-    await expect(sensorList.heading).toBeVisible();
-  });
-
-  test('should open the basic settings', async ({ page }) => {
-    const layout = new SiteLayout(page);
-    const settings = new BasicSettingsPage(page);
-    await layout.goToSection('Basic Settings');
-
-    await expect(page).toHaveURL(/\/settings$/);
-    await expect(settings.heading).toBeVisible();
-  });
-
-  test('should show the current page in the breadcrumbs', async ({ page }) => {
-    const layout = new SiteLayout(page);
-    await layout.goToSection('Sensors');
-
-    await expect(layout.breadcrumbs.getByText('Sensors', { exact: true })).toBeVisible();
-  });
+      await expect(page).toHaveURL(path);
+      await expect(heading(page)).toBeVisible();
+      await expect(layout.breadcrumbs.getByText(section, { exact: true })).toBeVisible();
+    });
+  }
 });
