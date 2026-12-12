@@ -15,13 +15,11 @@ test.describe('Advanced settings', () => {
     await page.goto('/');
     await layout.goToSection('Advanced Settings');
     await loginModal.login();
+    await expect(loginModal.dialog).toBeHidden();
     await expect(advancedSettings.saveButton).toBeVisible();
   });
 
   test('should switch tabs from the keyboard', async ({ page }) => {
-    const loginModal = new LoginModal(page);
-    await expect(loginModal.dialog).toBeHidden();
-
     await page.getByRole('tab', { name: 'General' }).press('ArrowRight');
     await page.keyboard.press('Enter');
 
