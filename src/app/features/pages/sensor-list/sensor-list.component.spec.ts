@@ -90,10 +90,8 @@ describe('SensorList', () => {
         SensorListComponent,
         getTranslationModuleMock({
           'sensor-list': {
-            'no-sensor-message': 'There Are No Sensors Registered In The Node',
             'edit-sensor': 'Edit {{name}}',
             'hide-sensor': 'Hide {{name}}',
-            'unhide-sensor': 'Show {{name}}',
             'merge-sensor': 'Merge {{name}}',
             'delete-sensor': 'Delete {{name}}',
           },
@@ -184,7 +182,7 @@ describe('SensorList', () => {
       showSensors([]);
 
       expect(getPage().querySelector('table tbody')!.textContent).toContain(
-        'There Are No Sensors Registered In The Node',
+        'sensor-list.no-sensor-message',
       );
       expect(getSensorRows()).toEqual([]);
     });
