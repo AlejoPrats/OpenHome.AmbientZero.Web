@@ -68,39 +68,41 @@
                     <td>{{ sensor.isSignaling }}</td>
                     <td class="tendency">{{t(`sensor-list.${sensor.temperatureTendency ?? 'Stable'}`)}}</td>
                     <td class="actions">
-                        <a appearance="flat-grayscale" iconStart="@tui.pencil" size="s" tuiIconButton
-                            data-tour="sensor-edit" [routerLink]="['/sensorDetail', sensor.id]">
-                            {{t('sensor-list.edit-sensor', { name })}}
-                        </a>
-                        <app-icon aria-hidden="true" data-tour="sensor-chart" [name]="IconName.Chart"
-                            size="medium" />
-                        @if(hiddenSensors().includes(sensor.deviceId))
-                        {
-                        <button appearance="flat-grayscale" iconStart="@tui.eye" size="s" tuiIconButton type="button"
-                            data-tour="sensor-hide" (click)="unHideSensor(sensor.deviceId)">
-                            {{t('sensor-list.unhide-sensor', { name })}}
-                        </button>
-                        }
-                        @else
-                        {
-                        <button appearance="flat-grayscale" iconStart="@tui.eye-off" size="s" tuiIconButton type="button"
-                            data-tour="sensor-hide" (click)="hideSensor(sensor.deviceId)">
-                            {{t('sensor-list.hide-sensor', { name })}}
-                        </button>
-                        }
-                        <app-icon aria-hidden="true" data-tour="sensor-cog" [name]="IconName.Cog"
-                            size="medium" />
-                        @if(sensor.isMigrated || forceMerge)
-                        {
-                        <button appearance="flat-grayscale" iconStart="@tui.combine" size="s" tuiIconButton type="button"
-                            (click)="openMergeDialog(sensor.deviceId, name)">
-                            {{t('sensor-list.merge-sensor', { name })}}
-                        </button>
-                        }
-                        <button appearance="flat-grayscale" iconStart="@tui.trash" size="s" tuiIconButton type="button"
-                            data-tour="sensor-delete" (click)="openDeleteDialog(sensor.id)">
-                            {{t('sensor-list.delete-sensor', { name })}}
-                        </button>
+                        <div class="action-list">
+                            <a appearance="flat-grayscale" iconStart="@tui.pencil" size="s" tuiIconButton
+                                data-tour="sensor-edit" [routerLink]="['/sensorDetail', sensor.id]">
+                                {{t('sensor-list.edit-sensor', { name })}}
+                            </a>
+                            <app-icon aria-hidden="true" data-tour="sensor-chart" [name]="IconName.Chart"
+                                size="medium" />
+                            @if(hiddenSensors().includes(sensor.deviceId))
+                            {
+                            <button appearance="flat-grayscale" iconStart="@tui.eye" size="s" tuiIconButton type="button"
+                                data-tour="sensor-hide" (click)="unHideSensor(sensor.deviceId)">
+                                {{t('sensor-list.unhide-sensor', { name })}}
+                            </button>
+                            }
+                            @else
+                            {
+                            <button appearance="flat-grayscale" iconStart="@tui.eye-off" size="s" tuiIconButton type="button"
+                                data-tour="sensor-hide" (click)="hideSensor(sensor.deviceId)">
+                                {{t('sensor-list.hide-sensor', { name })}}
+                            </button>
+                            }
+                            <app-icon aria-hidden="true" data-tour="sensor-cog" [name]="IconName.Cog"
+                                size="medium" />
+                            @if(sensor.isMigrated || forceMerge)
+                            {
+                            <button appearance="flat-grayscale" iconStart="@tui.combine" size="s" tuiIconButton type="button"
+                                (click)="openMergeDialog(sensor.deviceId, name)">
+                                {{t('sensor-list.merge-sensor', { name })}}
+                            </button>
+                            }
+                            <button appearance="flat-grayscale" iconStart="@tui.trash" size="s" tuiIconButton type="button"
+                                data-tour="sensor-delete" (click)="openDeleteDialog(sensor.id)">
+                                {{t('sensor-list.delete-sensor', { name })}}
+                            </button>
+                        </div>
                     </td>
                 </tr>
                 }
