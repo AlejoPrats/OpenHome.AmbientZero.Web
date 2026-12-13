@@ -5,7 +5,7 @@ import { POLYMORPHEUS_CONTEXT } from '@taiga-ui/polymorpheus';
 import { BehaviorSubject, of, throwError } from 'rxjs';
 import { Mock, vi } from 'vitest';
 import { SensorListComponent } from './sensor-list.component';
-import { TranslocoTestingModule } from '@jsverse/transloco';
+import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
 import { SensorService } from '../../../shared/services/sensor.service';
 import { SensorInformationResponse } from '../../../shared/interfaces/sensor-information-response';
 
@@ -88,22 +88,16 @@ describe('SensorList', () => {
     await TestBed.configureTestingModule({
       imports: [
         SensorListComponent,
-        TranslocoTestingModule.forRoot({
-          langs: {
-            en: {
-              'sensor-list': {
-                'sensor-name': 'Sensor Name',
-                'no-sensor-message': 'There Are No Sensors Registered In The Node',
-                'edit-sensor': 'Edit {{name}}',
-                'hide-sensor': 'Hide {{name}}',
-                'unhide-sensor': 'Show {{name}}',
-                'merge-sensor': 'Merge {{name}}',
-                'delete-sensor': 'Delete {{name}}',
-              },
-            },
+        getTranslationModuleMock({
+          'sensor-list': {
+            'sensor-name': 'Sensor Name',
+            'no-sensor-message': 'There Are No Sensors Registered In The Node',
+            'edit-sensor': 'Edit {{name}}',
+            'hide-sensor': 'Hide {{name}}',
+            'unhide-sensor': 'Show {{name}}',
+            'merge-sensor': 'Merge {{name}}',
+            'delete-sensor': 'Delete {{name}}',
           },
-          preloadLangs: true,
-          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
         }),
       ],
       providers: [
