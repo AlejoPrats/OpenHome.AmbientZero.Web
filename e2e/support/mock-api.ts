@@ -46,6 +46,14 @@ export class MockApi {
     return this.calls.filter((call) => call.method === method && call.path === path);
   }
 
+  lastBodyOf(method: string, path: string): unknown {
+    const body = this.callsTo(method, path).at(-1)?.body;
+    if (!body) {
+      throw new Error(`No ${method} ${path} request with a body was made`);
+    }
+    return JSON.parse(body);
+  }
+
   private async handle(route: Route, request: Request): Promise<void> {
     const url = new URL(request.url());
     const path = url.pathname.replace(/^\/api/, '');

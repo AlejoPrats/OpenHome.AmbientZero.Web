@@ -47,9 +47,7 @@ test.describe('Advanced settings', () => {
 
       await expect(page.getByText('General Settings Saved Successfully')).toBeVisible();
       expect(
-        JSON.parse(
-          api.callsTo('PATCH', '/AdvancedApplicationSettings/UpdateGeneralSettings')[0].body!,
-        ),
+        api.lastBodyOf('PATCH', '/AdvancedApplicationSettings/UpdateGeneralSettings'),
       ).toMatchObject({ automaticUpdatesEnabled: true });
     });
 
@@ -71,7 +69,7 @@ test.describe('Advanced settings', () => {
       await advancedSettings.updateModuleButton('API').click();
 
       await expect(page.getByText('Module Updated Successfully')).toBeVisible();
-      expect(JSON.parse(api.callsTo('POST', '/Versioning/UpdateModule')[0].body!)).toMatchObject({
+      expect(api.lastBodyOf('POST', '/Versioning/UpdateModule')).toMatchObject({
         moduleId: 'module-1',
         isForcedUpdate: false,
       });
@@ -143,9 +141,7 @@ test.describe('Advanced settings', () => {
 
       await expect(page.getByText('Network Settings Saved Successfully')).toBeVisible();
       expect(
-        JSON.parse(
-          api.callsTo('PATCH', '/AdvancedApplicationSettings/UpdateNetworkSettings')[0].body!,
-        ),
+        api.lastBodyOf('PATCH', '/AdvancedApplicationSettings/UpdateNetworkSettings'),
       ).toMatchObject({ ssid: 'renamed-access-point', apSecurity: 0 });
     });
   });

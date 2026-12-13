@@ -36,9 +36,9 @@ test.describe('Basic settings', () => {
     await settings.save();
 
     await expect(page.getByText('Settings Saved Successfully')).toBeVisible();
-    expect(
-      JSON.parse(api.callsTo('PUT', '/ApplicationSettings/SaveApplicationSettings')[0].body!),
-    ).toMatchObject({ timeZone: 'Etc/GMT-1' });
+    expect(api.lastBodyOf('PUT', '/ApplicationSettings/SaveApplicationSettings')).toMatchObject({
+      timeZone: 'Etc/GMT-1',
+    });
   });
 
   test('should save a new display unit', async ({ api, page }) => {
@@ -48,9 +48,9 @@ test.describe('Basic settings', () => {
     await settings.save();
 
     await expect(page.getByText('Settings Saved Successfully')).toBeVisible();
-    expect(
-      JSON.parse(api.callsTo('PUT', '/ApplicationSettings/SaveApplicationSettings')[0].body!),
-    ).toMatchObject({ displayUnit: 2 });
+    expect(api.lastBodyOf('PUT', '/ApplicationSettings/SaveApplicationSettings')).toMatchObject({
+      displayUnit: 2,
+    });
   });
 
   test('should show an error when saving fails', async ({ api, page }) => {

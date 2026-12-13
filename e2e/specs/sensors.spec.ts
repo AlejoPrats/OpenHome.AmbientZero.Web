@@ -166,7 +166,7 @@ test.describe('Sensor detail', () => {
     await sensorDetail.rename('Renamed Sensor');
 
     await expect(sensorDetail.deviceName('Renamed Sensor')).toBeVisible();
-    expect(JSON.parse(api.callsTo('PATCH', '/Sensor/UpdateSensorName')[0].body!)).toMatchObject({
+    expect(api.lastBodyOf('PATCH', '/Sensor/UpdateSensorName')).toMatchObject({
       virtualName: 'Renamed Sensor',
     });
   });
