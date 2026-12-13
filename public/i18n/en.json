@@ -1,3 +1,6 @@
 {
-    "login-title": "Please Enter Your Credentials"
+    "login-title": "Please Enter Your Credentials",
+    "demo-label": "Demo",
+    "demo-description": "Sample data, saved only in this browser. Any username and password signs in.",
+    "demo-reset": "Reset demo"
 }

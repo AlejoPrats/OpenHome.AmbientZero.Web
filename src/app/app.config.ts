@@ -14,6 +14,7 @@ import { provideTransloco } from '@jsverse/transloco';
 import { TranslocoHttpLoader } from './transloco-loader';
 import { provideTaigaLanguage } from './core/providers/taiga-language.provider';
 import { provideEcharts } from './core/providers/echarts.provider';
+import { demoInterceptors, demoProviders } from './core/demo/demo';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -22,7 +23,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideTaiga(),
     provideTaigaLanguage(),
-    provideHttpClient(withFetch(), withInterceptors(httpInterceptors)),
+    provideHttpClient(withFetch(), withInterceptors([...httpInterceptors, ...demoInterceptors])),
     provideEcharts(),
     provideTransloco({
       config: {
@@ -35,5 +36,6 @@ export const appConfig: ApplicationConfig = {
       },
       loader: TranslocoHttpLoader,
     }),
+    ...demoProviders,
   ],
 };

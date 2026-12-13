@@ -1,3 +1,6 @@
 {
-    "login-title": "Introduce tus credenciales"
+    "login-title": "Introduce tus credenciales",
+    "demo-label": "Demo",
+    "demo-description": "Datos de ejemplo, guardados solo en este navegador. Cualquier usuario y contraseña sirve para entrar.",
+    "demo-reset": "Reiniciar demo"
 }

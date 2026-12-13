@@ -60,6 +60,23 @@ pnpm build
 The output lands in `dist/open-home.ambient-zero.web/browser/`.  
 Copy that directory's contents to the document root of your HTTP server.
 
+### Build the demo
+
+```bash
+pnpm build:demo
+```
+
+The demo is a separate build that runs without the API or a database, for testers or a demo
+page on a website. Every API call is answered in the browser by the same mock backend the
+end-to-end tests use, and changes are kept in that browser's local storage. Any username and
+password signs in, the first visit starts with the onboarding, and a Demo banner offers to reset
+the sample data.
+
+The output lands in `dist/demo/browser/`. Copy its contents to a `/demo` folder on any static web
+server; no rewrite rules are needed, because the demo uses hash URLs such as `/demo/#/list`. The
+production build is unchanged: the demo code is only swapped in by the `demo` configuration in
+`angular.json`, and CI fails if any of it reaches the production bundle.
+
 ### Configure the API proxy (development only)
 
 The file `proxy.conf.json` routes `/api/*` to the backend. Edit the `target` to point at your AmbientZero API instance:
@@ -128,11 +145,14 @@ src/
 | Command             | Description                                          |
 | ------------------- | ---------------------------------------------------- |
 | `pnpm start`        | Dev server at `http://localhost:4200` with API proxy |
+| `pnpm start:demo`   | Demo dev server at `http://localhost:4300/demo/`     |
 | `pnpm build`        | Production build                                     |
+| `pnpm build:demo`   | Demo build with a mocked API, for `/demo`            |
 | `pnpm test`         | Unit tests via Vitest (Angular build runner)         |
 | `pnpm lint`         | ESLint + Prettier checks                             |
 | `pnpm typecheck`    | Type-check the application, unit and e2e tests       |
 | `pnpm e2e`          | End-to-end tests in Chromium against a mocked API    |
+| `pnpm e2e:demo`     | Build the demo and run its smoke tests               |
 | `pnpm e2e:ui`       | End-to-end tests in Playwright's interactive UI      |
 | `pnpm e2e:report`   | Open the last end-to-end HTML report                 |
 | `pnpm quality:gate` | Run every local CI quality check                     |
