@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Dependencies
         uses: ./.github/actions/setup-deps
       - name: Run lint
@@ -26,7 +26,7 @@ jobs:
     needs: lint
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Dependencies
         uses: ./.github/actions/setup-deps
       - name: Run type checks
@@ -37,7 +37,7 @@ jobs:
     needs: typecheck
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Dependencies
         uses: ./.github/actions/setup-deps
       - name: Run tests
@@ -48,7 +48,7 @@ jobs:
     needs: test
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Dependencies
         uses: ./.github/actions/setup-deps
       - name: Run build
@@ -59,7 +59,7 @@ jobs:
     needs: typecheck
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Dependencies
         uses: ./.github/actions/setup-deps
       - name: Install Playwright browser
@@ -68,7 +68,7 @@ jobs:
         run: pnpm e2e
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report
           path: playwright-report/

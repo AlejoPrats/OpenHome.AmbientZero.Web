@@ -14,7 +14,7 @@ jobs:
       branch: ${{ steps.check_step.outputs.branch }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -30,9 +30,9 @@ jobs:
     needs: check-branch-tag
     if: needs.check-branch-tag.outputs.branch == 'origin/main'
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Adding Node.js
-      uses: actions/setup-node@v2
+      uses: actions/setup-node@v7
       with:
         node-version-file: .nvmrc
     - name: Install Dependencies
@@ -56,12 +56,11 @@ jobs:
         zip  -r '../../../zip/${{ steps.date.outputs.date }}_${{steps.version.outputs.Version}}.zip' ./*
         }
     - name: 📂 Upload File  
-      uses: wangyucode/sftp-upload-action@v2.0.2
+      uses: wangyucode/sftp-upload-action@v3
       with:
         host: ${{ secrets.FTP_SERVER }}                  
         username: ${{ secrets.FTP_USER }}
         password: ${{ secrets.FTP_PASSWORD }}
-        compress: true                             
         forceUpload: true                          
         localDir: './zip'                              
         remoteDir: ${{ secrets.FTP_FILE_PATH }}   
