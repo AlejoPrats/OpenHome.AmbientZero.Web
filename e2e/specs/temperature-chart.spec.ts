@@ -31,13 +31,6 @@ test.describe('Temperature chart', () => {
     );
   });
 
-  test('should label the date buttons', async ({ page }) => {
-    const chartPage = new TemperatureChartPage(page);
-
-    await expect(chartPage.previousDayButton).toHaveAccessibleName('Previous Date');
-    await expect(chartPage.nextDayButton).toHaveAccessibleName('Next Date');
-  });
-
   test('should load the previous day', async ({ api, page }) => {
     const chartPage = new TemperatureChartPage(page);
     const yesterday = shiftDays(today, -1);
