@@ -11,6 +11,18 @@ const backgroundColor = (page: Page) =>
       .trim(),
   );
 
+const transparent = 0;
+const opaque = 255;
+
+const chartBackgroundAlpha = (page: Page) =>
+  new TemperatureChartPage(page).chart.evaluate((canvas: HTMLCanvasElement) => {
+    const context = canvas.getContext('2d')!;
+    const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    const drawn = pixels.some((value, index) => index % 4 === 3 && value > 0);
+    const [, , , alpha] = context.getImageData(5, 5, 1, 1).data;
+    return drawn ? alpha : undefined;
+  });
+
 test.describe('Theme', () => {
   test.describe('when no theme was picked', () => {
     test('should follow a dark operating system theme', async ({ page }) => {
@@ -49,22 +61,35 @@ test.describe('Theme', () => {
     await expect.poll(() => backgroundColor(page)).toBe('#222');
   });
 
-  test('should draw the chart in light colors when the system theme is light', async ({ page }) => {
-    const layout = new SiteLayout(page);
-    const chartPage = new TemperatureChartPage(page);
-    await page.emulateMedia({ colorScheme: 'light' });
-    await page.goto('/');
-    await layout.goToSection('Temperature Chart');
+  test.describe('Temperature chart', () => {
+    const systemThemes = [
+      { colorScheme: 'light', background: transparent },
+      { colorScheme: 'dark', background: opaque },
+    ] as const;
 
-    const backgroundAlphaOnceDrawn = () =>
-      chartPage.chart.evaluate((canvas: HTMLCanvasElement) => {
-        const context = canvas.getContext('2d')!;
-        const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
-        const drawn = pixels.some((value, index) => index % 4 === 3 && value > 0);
-        const [, , , alpha] = context.getImageData(5, 5, 1, 1).data;
-        return drawn ? alpha : undefined;
+    for (const { colorScheme, background } of systemThemes) {
+      test(`should follow a ${colorScheme} operating system theme when no theme was picked`, async ({
+        page,
+      }) => {
+        const layout = new SiteLayout(page);
+        await page.emulateMedia({ colorScheme });
+        await page.goto('/');
+
+        await layout.goToSection('Temperature Chart');
+
+        await expect.poll(() => chartBackgroundAlpha(page)).toBe(background);
       });
+    }
 
-    await expect.poll(backgroundAlphaOnceDrawn).toBe(0);
+    test('should draw in dark colors when the dark theme is picked', async ({ page }) => {
+      const layout = new SiteLayout(page);
+      await page.emulateMedia({ colorScheme: 'light' });
+      await page.goto('/');
+      await layout.selectTheme('Dark');
+
+      await layout.goToSection('Temperature Chart');
+
+      await expect.poll(() => chartBackgroundAlpha(page)).toBe(opaque);
+    });
   });
 });
