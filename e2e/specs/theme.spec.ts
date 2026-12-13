@@ -81,15 +81,24 @@ test.describe('Theme', () => {
       });
     }
 
-    test('should draw in dark colors when the dark theme is picked', async ({ page }) => {
-      const layout = new SiteLayout(page);
-      await page.emulateMedia({ colorScheme: 'light' });
-      await page.goto('/');
-      await layout.selectTheme('Dark');
+    const pickedThemes = [
+      { theme: 'Light', colorScheme: 'dark', background: transparent },
+      { theme: 'Dark', colorScheme: 'light', background: opaque },
+    ] as const;
 
-      await layout.goToSection('Temperature Chart');
+    for (const { theme, colorScheme, background } of pickedThemes) {
+      test(`should follow the ${theme} theme picked over a ${colorScheme} operating system theme`, async ({
+        page,
+      }) => {
+        const layout = new SiteLayout(page);
+        await page.emulateMedia({ colorScheme });
+        await page.goto('/');
+        await layout.selectTheme(theme);
 
-      await expect.poll(() => chartBackgroundAlpha(page)).toBe(opaque);
-    });
+        await layout.goToSection('Temperature Chart');
+
+        await expect.poll(() => chartBackgroundAlpha(page)).toBe(background);
+      });
+    }
   });
 });
