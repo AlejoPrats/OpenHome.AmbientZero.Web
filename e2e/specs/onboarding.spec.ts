@@ -70,12 +70,13 @@ test.describe('Onboarding tour', () => {
       await expect(tour.title).toHaveText(currentTitle);
     });
 
-    test('should not start again after skipping and reloading', async ({ page }) => {
+    test('should not start again after skipping and reloading', async ({ api, page }) => {
       const layout = new SiteLayout(page);
       const tour = new Tour(page);
-      const tourFinished = page.waitForResponse('**/api/Onboarding/FinishOnboardingTour');
       await tour.skip('Yes');
-      await tourFinished;
+      await expect
+        .poll(() => api.callsTo('PATCH', '/Onboarding/FinishOnboardingTour').length)
+        .toBe(1);
       await expect(tour.popover).toBeHidden();
 
       await page.reload();
