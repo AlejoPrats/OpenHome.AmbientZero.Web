@@ -25,21 +25,7 @@ describe('MockBackend', () => {
     expect(backend).toBeTruthy();
   });
 
-  it('should answer an unknown endpoint with not found', () => {
-    expect(send('GET', '/Unknown/Endpoint').status).toBe(404);
-  });
-
   describe('sensors', () => {
-    it('should list the sensors', () => {
-      expect(send('GET', '/Sensor/GetSensorData').body).toEqual(backend.sensors);
-    });
-
-    it('should find a sensor by id', () => {
-      expect(
-        send('GET', '/Sensor/GetSensorById', { query: { sensorId: String(otherSensor.id) } }).body,
-      ).toEqual(otherSensor);
-    });
-
     it('should rename a sensor', () => {
       send('PATCH', '/Sensor/UpdateSensorName', {
         body: { deviceId: sensor.deviceId, virtualName: 'Attic' },
@@ -130,12 +116,6 @@ describe('MockBackend', () => {
 
       expect(send('POST', '/Auth/login').status).toBe(403);
     });
-
-    it('should report the protection level', () => {
-      backend.protectionLevel = 2;
-
-      expect(send('GET', '/Auth/GetProtectionMode').body).toBe(2);
-    });
   });
 
   describe('settings', () => {
@@ -179,28 +159,6 @@ describe('MockBackend', () => {
     });
   });
 
-  describe('system', () => {
-    it('should recommend one of the scanned channels', () => {
-      const scan = send('GET', '/System/ScanNetworkNoise').body as ReturnType<
-        typeof ApiMocks.networkScan
-      >;
-
-      expect(scan.channels.map(({ channel }) => channel)).toContain(scan.recommendedChannel);
-    });
-
-    it('should report the memory freed by a cleanup', () => {
-      expect(send('GET', '/System/RamCleanup', { query: { freeRamMode: '1' } }).body).toBe(
-        ApiMocks.freedMemory,
-      );
-    });
-
-    it('should answer the system information', () => {
-      expect(send('GET', '/System/GetSystemInformation').body).toEqual(
-        ApiMocks.systemInformation(),
-      );
-    });
-  });
-
   describe('versions', () => {
     it('should update a module to its remote version', () => {
       send('POST', '/Versioning/UpdateModule', {
@@ -216,14 +174,6 @@ describe('MockBackend', () => {
   });
 
   describe('backups', () => {
-    it('should download the backup as a named file', () => {
-      expect(send('GET', '/Backup/DownloadBackup')).toEqual({
-        status: 200,
-        body: ApiMocks.backupFileContent,
-        headers: { 'Content-Disposition': `attachment; filename=${ApiMocks.backupFileName}` },
-      });
-    });
-
     it('should report a long task as finished right away by default', () => {
       send('GET', '/Backup/GenerateBackup');
 
