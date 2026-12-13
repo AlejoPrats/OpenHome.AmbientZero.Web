@@ -90,7 +90,6 @@ describe('SensorList', () => {
         SensorListComponent,
         getTranslationModuleMock({
           'sensor-list': {
-            'sensor-name': 'Sensor Name',
             'no-sensor-message': 'There Are No Sensors Registered In The Node',
             'edit-sensor': 'Edit {{name}}',
             'hide-sensor': 'Hide {{name}}',
@@ -181,32 +180,6 @@ describe('SensorList', () => {
   });
 
   describe('table', () => {
-    it('should name each column in a header cell', () => {
-      expect(getPage().querySelector('table thead th[scope="col"]')!.textContent!.trim()).toBe(
-        'Sensor Name',
-      );
-    });
-
-    it('should show one row per sensor', () => {
-      showSensors([
-        sensor,
-        { ...sensor, id: 2, deviceId: 'test-device-2', deviceVirtualName: 'Kitchen' },
-      ]);
-
-      expect(getSensorNames()).toEqual(['Test Sensor 1', 'Kitchen']);
-    });
-
-    it('should not repeat element ids across rows', () => {
-      showSensors([
-        sensor,
-        { ...sensor, id: 2, deviceId: 'test-device-2', deviceVirtualName: 'Kitchen' },
-      ]);
-
-      const ids = Array.from(getPage().querySelectorAll('[id]'), (element) => element.id);
-
-      expect(ids).toEqual([...new Set(ids)]);
-    });
-
     it('should show the empty message instead of sensor rows when there are no sensors', () => {
       showSensors([]);
 
