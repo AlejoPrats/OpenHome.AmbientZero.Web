@@ -31,29 +31,32 @@ test.describe('Temperature chart', () => {
     );
   });
 
-  test('should load the previous day', async ({ api, page }) => {
-    const chartPage = new TemperatureChartPage(page);
-    const yesterday = shiftDays(today, -1);
+  const dayButtons = [
+    {
+      direction: 'previous',
+      days: -1,
+      press: (chartPage: TemperatureChartPage) => chartPage.goToPreviousDay(),
+    },
+    {
+      direction: 'next',
+      days: 1,
+      press: (chartPage: TemperatureChartPage) => chartPage.goToNextDay(),
+    },
+  ];
 
-    await chartPage.goToPreviousDay();
+  for (const { direction, days, press } of dayButtons) {
+    test(`should load the ${direction} day`, async ({ api, page }) => {
+      const chartPage = new TemperatureChartPage(page);
+      const shownDate = shiftDays(today, days);
 
-    await expect(chartPage.dateField).toHaveValue(fieldDate(yesterday));
-    await expect
-      .poll(() => api.callsTo('GET', '/AmbientTemperature').at(-1)?.query.get('dateTime'))
-      .toBe(requestDate(yesterday));
-  });
+      await press(chartPage);
 
-  test('should load the next day', async ({ api, page }) => {
-    const chartPage = new TemperatureChartPage(page);
-    const tomorrow = shiftDays(today, 1);
-
-    await chartPage.goToNextDay();
-
-    await expect(chartPage.dateField).toHaveValue(fieldDate(tomorrow));
-    await expect
-      .poll(() => api.callsTo('GET', '/AmbientTemperature').at(-1)?.query.get('dateTime'))
-      .toBe(requestDate(tomorrow));
-  });
+      await expect(chartPage.dateField).toHaveValue(fieldDate(shownDate));
+      await expect
+        .poll(() => api.callsTo('GET', '/AmbientTemperature').at(-1)?.query.get('dateTime'))
+        .toBe(requestDate(shownDate));
+    });
+  }
 
   test('should load a date typed in the date field', async ({ api, page }) => {
     const chartPage = new TemperatureChartPage(page);
