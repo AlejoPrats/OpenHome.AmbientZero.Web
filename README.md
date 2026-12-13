@@ -175,17 +175,19 @@ pnpm exec playwright install chromium
 pnpm e2e
 ```
 
-| Folder         | Holds                                                     |
-| -------------- | --------------------------------------------------------- |
-| `e2e/specs/`   | One spec per feature                                      |
-| `e2e/pages/`   | Page objects for the layout and each view                 |
-| `e2e/support/` | The `test` fixture and the mocked API                     |
-| `e2e/mocks/`   | Mock responses built on the onboarding tour's sample data |
+| Folder         | Holds                                                                            |
+| -------------- | -------------------------------------------------------------------------------- |
+| `e2e/specs/`   | One spec per feature                                                             |
+| `e2e/pages/`   | Page objects for the layout and each view                                        |
+| `e2e/support/` | The `test` fixture and the Playwright adapter for the mocked API                 |
+| `src/mocks/`   | The shared mock backend and its data, built on the onboarding tour's sample data |
 
-- The mocked API serves copies of the onboarding fixtures in
+- The mocked API answers every request from `src/mocks/mock-backend.ts`, which keeps changes in
+  memory the way the real API saves them. It serves copies of the onboarding fixtures in
   `src/app/core/components/onboarding/fixtures`. Specs read expected values from the mock instead
   of repeating them, so changing a fixture does not break the suite.
-- Data only the tests need lives in `e2e/mocks/`; never change a fixture for a test.
+- Data the onboarding fixtures don't cover lives in `src/mocks/api-data.ts`; never change a fixture
+  for a test. The app never imports `src/mocks/`, so none of it reaches the production bundle.
 
 ### Linting
 

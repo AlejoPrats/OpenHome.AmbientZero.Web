@@ -3,10 +3,7 @@ import { AdvancedSettingsResponse } from 'app/shared/interfaces/advanced-setting
 import { ApplicationBasicSettings } from 'app/shared/interfaces/application-basic-settings';
 import { OnboardingValidationResult } from 'app/shared/interfaces/onboarding-validation-result';
 import { SensorInformationResponse } from 'app/shared/interfaces/sensor-information-response';
-
-import { ApiMocks, ProtectionLevel } from '../mocks/api-data';
-
-type MockResponse = { json: unknown } | { status: number };
+import { MockBackend } from 'mocks/mock-backend';
 
 type Handler = (route: Route, request: Request) => Promise<void>;
 
@@ -19,16 +16,58 @@ export interface ApiCall {
 
 export class MockApi {
   readonly calls: ApiCall[] = [];
-  protectionLevel: number = ProtectionLevel.Open;
-  onboarding: OnboardingValidationResult = ApiMocks.onboarding();
-  sensors: SensorInformationResponse[] = ApiMocks.sensorList();
-  basicSettings: ApplicationBasicSettings = ApiMocks.basicSettings();
-  advancedSettings: AdvancedSettingsResponse = ApiMocks.advancedSettings();
-  loginSucceeds = true;
-
+  private readonly backend = new MockBackend();
   private readonly overrides = new Map<string, Handler>();
 
   constructor(private readonly page: Page) {}
+
+  get protectionLevel(): number {
+    return this.backend.protectionLevel;
+  }
+
+  set protectionLevel(value: number) {
+    this.backend.protectionLevel = value;
+  }
+
+  get onboarding(): OnboardingValidationResult {
+    return this.backend.onboarding;
+  }
+
+  set onboarding(value: OnboardingValidationResult) {
+    this.backend.onboarding = value;
+  }
+
+  get sensors(): SensorInformationResponse[] {
+    return this.backend.sensors;
+  }
+
+  set sensors(value: SensorInformationResponse[]) {
+    this.backend.sensors = value;
+  }
+
+  get basicSettings(): ApplicationBasicSettings {
+    return this.backend.basicSettings;
+  }
+
+  set basicSettings(value: ApplicationBasicSettings) {
+    this.backend.basicSettings = value;
+  }
+
+  get advancedSettings(): AdvancedSettingsResponse {
+    return this.backend.advancedSettings;
+  }
+
+  set advancedSettings(value: AdvancedSettingsResponse) {
+    this.backend.advancedSettings = value;
+  }
+
+  get loginSucceeds(): boolean {
+    return this.backend.loginSucceeds;
+  }
+
+  set loginSucceeds(value: boolean) {
+    this.backend.loginSucceeds = value;
+  }
 
   async install(): Promise<void> {
     await this.page.route('**/api/**', (route, request) => this.handle(route, request));
@@ -58,79 +97,42 @@ export class MockApi {
     const url = new URL(request.url());
     const path = url.pathname.replace(/^\/api/, '');
     const method = request.method();
-    this.calls.push({ method, path, query: url.searchParams, body: request.postData() });
+    const body = request.postData();
+    this.calls.push({ method, path, query: url.searchParams, body });
 
     const override = this.overrides.get(`${method} ${path}`);
     if (override) {
       return override(route, request);
     }
 
-    if (method === 'GET' && path === '/Backup/DownloadBackup') {
+    const response = this.backend.handle({
+      method,
+      path,
+      query: url.searchParams,
+      body: parseBody(body),
+    });
+
+    if (response.headers) {
       return route.fulfill({
-        body: ApiMocks.backupFileContent,
-        headers: { 'Content-Disposition': `attachment; filename=${ApiMocks.backupFileName}` },
+        status: response.status,
+        body: String(response.body),
+        headers: response.headers,
       });
     }
-
-    const response = this.defaultResponse(method, path, url.searchParams);
-    if ('status' in response) {
+    if (response.body === undefined) {
       return route.fulfill({ status: response.status, body: '' });
     }
-    return route.fulfill({ json: response.json });
+    return route.fulfill({ status: response.status, json: response.body });
   }
+}
 
-  private defaultResponse(method: string, path: string, query: URLSearchParams): MockResponse {
-    if (method === 'GET') {
-      switch (path) {
-        case '/Onboarding/ValidateOnboarding':
-          return { json: this.onboarding };
-        case '/Auth/GetProtectionMode':
-          return { json: this.protectionLevel };
-        case '/Sensor/GetSensorData':
-          return { json: this.sensors };
-        case '/Sensor/GetSensorById':
-          return {
-            json: this.sensors.find((sensor) => sensor.id === Number(query.get('sensorId'))),
-          };
-        case '/AmbientTemperature':
-          return { json: ApiMocks.chart(this.chartDay(query.get('dateTime'))) };
-        case '/ApplicationSettings/GetApplicationSettings':
-          return { json: this.basicSettings };
-        case '/System/GetTimeZones':
-          return { json: ApiMocks.timeZones() };
-        case '/System/GetSystemInformation':
-          return { json: ApiMocks.systemInformation() };
-        case '/AdvancedApplicationSettings/GetAdvancedSettings':
-          return { json: this.advancedSettings };
-        case '/Backup/GenerateBackup':
-          return { status: 200 };
-        case '/system/GetProgress':
-          return { json: ApiMocks.progress() };
-        case '/Versioning/GetVersions':
-        case '/Versioning/UpdateVersion':
-          return { json: ApiMocks.versions() };
-      }
-      return { status: 404 };
-    }
-
-    if (method === 'PATCH' && path === '/Onboarding/FinishOnboardingSetup') {
-      this.onboarding = { ...this.onboarding, isSetupPending: false };
-    }
-
-    if (method === 'PATCH' && path === '/Onboarding/FinishOnboardingTour') {
-      this.onboarding = { ...this.onboarding, isApplicationTourPending: false };
-    }
-
-    if (method === 'POST' && path === '/Auth/login') {
-      return this.loginSucceeds ? { json: { token: ApiMocks.loginToken() } } : { status: 403 };
-    }
-
-    return { status: 200 };
+function parseBody(body: string | null): unknown {
+  if (!body) {
+    return null;
   }
-
-  private chartDay(dateTime: string | null): string {
-    const date = dateTime ? new Date(dateTime) : new Date();
-    const pad = (value: number) => String(value).padStart(2, '0');
-    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  try {
+    return JSON.parse(body);
+  } catch {
+    return body;
   }
 }

@@ -11,12 +11,14 @@ import { ProgressResult } from 'app/shared/interfaces/progress-result';
 import { SensorInformationResponse } from 'app/shared/interfaces/sensor-information-response';
 import { TimeZone } from 'app/shared/interfaces/time-zone';
 import { VersionResponse } from 'app/shared/interfaces/version-response';
+import { WirelessNoiseScanResult } from 'app/shared/interfaces/wireless-noise-scan-result';
 
 export const ProtectionLevel = { Open: 0, Settings: 1, All: 2 } as const;
 
 export class ApiMocks {
   static readonly backupFileName = 'AmbientZero_Backup.sql';
   static readonly backupFileContent = '-- AmbientZero backup';
+  static readonly freedMemory = 128;
 
   static onboarding(
     overrides: Partial<OnboardingValidationResult> = {},
@@ -87,6 +89,19 @@ export class ApiMocks {
         lastUpdated: new Date('2026-10-15T10:00:00'),
       },
     ];
+  }
+
+  static networkScan(): WirelessNoiseScanResult {
+    return {
+      activeUplinkChannel: 6,
+      currentAccessPointChannel: 6,
+      recommendedChannel: 11,
+      channels: [
+        { channel: 1, rawNoise: -82 },
+        { channel: 6, rawNoise: -74 },
+        { channel: 11, rawNoise: -91 },
+      ],
+    };
   }
 
   static systemInformation(): DeviceStatusResult {
