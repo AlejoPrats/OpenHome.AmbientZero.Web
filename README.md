@@ -131,7 +131,10 @@ src/
 | `pnpm build`        | Production build                                     |
 | `pnpm test`         | Unit tests via Vitest (Angular build runner)         |
 | `pnpm lint`         | ESLint + Prettier checks                             |
-| `pnpm typecheck`    | Type-check application and unit-test projects        |
+| `pnpm typecheck`    | Type-check the application, unit and e2e tests       |
+| `pnpm e2e`          | End-to-end tests in Chromium against a mocked API    |
+| `pnpm e2e:ui`       | End-to-end tests in Playwright's interactive UI      |
+| `pnpm e2e:report`   | Open the last end-to-end HTML report                 |
 | `pnpm quality:gate` | Run every local CI quality check                     |
 | `pnpm build:stats`  | Production build with bundle statistics              |
 | `pnpm watch`        | Incremental dev build                                |
@@ -162,6 +165,28 @@ pnpm test
 - Use `vi.spyOn` / `vi.fn()`.
 - Use Angular `TestBed` for components, services, and resolvers.
 
+### End-to-end tests
+
+End-to-end tests use **Playwright** and live in `e2e/`. They start the dev server (or reuse one already
+running on port 4200) and answer every `/api` call from a mock, so no backend is needed.
+
+```bash
+pnpm exec playwright install chromium
+pnpm e2e
+```
+
+| Folder         | Holds                                                     |
+| -------------- | --------------------------------------------------------- |
+| `e2e/specs/`   | One spec per feature                                      |
+| `e2e/pages/`   | Page objects for the layout and each view                 |
+| `e2e/support/` | The `test` fixture and the mocked API                     |
+| `e2e/mocks/`   | Mock responses built on the onboarding tour's sample data |
+
+- The mocked API serves copies of the onboarding fixtures in
+  `src/app/core/components/onboarding/fixtures`. Specs read expected values from the mock instead
+  of repeating them, so changing a fixture does not break the suite.
+- Data only the tests need lives in `e2e/mocks/`; never change a fixture for a test.
+
 ### Linting
 
 ```bash
@@ -178,7 +203,7 @@ pnpm lint --fix
 
 1. Create a feature branch: `git checkout -b feat/my-feature`
 2. Make your changes, keeping commits atomic and descriptive.
-3. Ensure `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build` pass.
+3. Ensure `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, and `pnpm e2e` pass.
 4. Push and open a PR against `main`.
 5. Fill in the PR description (what changed and why).
 

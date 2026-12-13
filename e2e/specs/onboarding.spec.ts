@@ -1,0 +1,176 @@
+import { SensorInformationResponse } from 'app/shared/interfaces/sensor-information-response';
+
+import { ApiMocks } from '../mocks/api-data';
+import { expect, test } from '../support/test';
+import { Tour } from '../pages/tour';
+import { SiteLayout } from '../pages/site-layout';
+import { SensorListPage } from '../pages/sensor-list-page';
+
+test.describe('Onboarding tour', () => {
+  test('should not start when the tour is already done', async ({ page }) => {
+    const layout = new SiteLayout(page);
+    const tour = new Tour(page);
+    await page.goto('/');
+
+    await expect(layout.sectionLink('Sensors')).toBeVisible();
+    await expect(tour.popover).toBeHidden();
+  });
+
+  test.describe('when the tour is pending', () => {
+    test.beforeEach(async ({ api, page }) => {
+      api.onboarding = ApiMocks.onboarding({ isApplicationTourPending: true });
+      await page.goto('/');
+    });
+
+    test('should start the tour on the first visit', async ({ page }) => {
+      const tour = new Tour(page);
+      await expect(tour.popover).toBeVisible();
+    });
+
+    test('should point the first step at its sidebar link', async ({ page }) => {
+      const layout = new SiteLayout(page);
+
+      await expect(layout.sectionLink('Temperature Chart')).toHaveClass(/driver-active-element/);
+    });
+
+    test('should show readable step titles', async ({ page }) => {
+      const tour = new Tour(page);
+
+      await expect(tour.title).toHaveText('Temperature Chart');
+    });
+
+    test('should move to the next step', async ({ page }) => {
+      const tour = new Tour(page);
+      const firstTitle = await tour.title.innerText();
+
+      await tour.nextButton.click();
+
+      await expect(tour.title).not.toHaveText(firstTitle);
+    });
+
+    test('should end the tour after confirming skip', async ({ api, page }) => {
+      const tour = new Tour(page);
+      await tour.skip('Yes');
+
+      await expect(tour.popover).toBeHidden();
+      await expect
+        .poll(() => api.callsTo('PATCH', '/Onboarding/FinishOnboardingTour').length)
+        .toBe(1);
+    });
+
+    test('should keep the tour on the same step when skip is cancelled', async ({ page }) => {
+      const tour = new Tour(page);
+      const firstTitle = await tour.title.innerText();
+      await tour.nextButton.click();
+      await expect(tour.title).not.toHaveText(firstTitle);
+      const currentTitle = await tour.title.innerText();
+
+      await tour.skip('No');
+
+      await expect(tour.title).toHaveText(currentTitle);
+    });
+
+    test('should not start again after skipping and reloading', async ({ api, page }) => {
+      const layout = new SiteLayout(page);
+      const tour = new Tour(page);
+      await tour.skip('Yes');
+      await expect
+        .poll(() => api.callsTo('PATCH', '/Onboarding/FinishOnboardingTour').length)
+        .toBe(1);
+      await expect(tour.popover).toBeHidden();
+
+      await page.reload();
+
+      await expect(layout.sectionLink('Sensors')).toBeVisible();
+      await expect(tour.popover).toBeHidden();
+    });
+  });
+
+  test.describe('when a previous tab was closed in the middle of the tour', () => {
+    test.beforeEach(async ({ api, page }) => {
+      api.onboarding = ApiMocks.onboarding({ isApplicationTourPending: true });
+      await page.addInitScript(() => {
+        localStorage.setItem('onboarding_setup_pending', 'false');
+        localStorage.setItem('onboarding_running', 'true');
+        localStorage.setItem('onboarding_step', '1');
+      });
+      await page.goto('/');
+    });
+
+    test('should continue the tour at the saved step', async ({ page }) => {
+      const tour = new Tour(page);
+
+      await expect(tour.title).toHaveText('Sensors');
+    });
+  });
+
+  test.describe('when the tour is skipped on a page with sample data', () => {
+    let realSensor: SensorInformationResponse;
+    let sampleSensor: SensorInformationResponse;
+
+    test.beforeEach(async ({ api, page }) => {
+      realSensor = ApiMocks.sensor({ deviceVirtualName: 'Living room' });
+      [, sampleSensor] = ApiMocks.sensors();
+      api.sensors = [realSensor];
+      api.onboarding = ApiMocks.onboarding({ isApplicationTourPending: true });
+      await page.addInitScript(() => {
+        localStorage.setItem('onboarding_setup_pending', 'false');
+        localStorage.setItem('onboarding_step', '11');
+      });
+      await page.goto('/');
+    });
+
+    test('should show the real sensors', async ({ page }) => {
+      const tour = new Tour(page);
+      const sensorList = new SensorListPage(page);
+      await expect(sensorList.row(sampleSensor.deviceVirtualName!)).toBeVisible();
+
+      await tour.skip('Yes');
+
+      await expect(sensorList.row(realSensor.deviceVirtualName!)).toBeVisible();
+      await expect(sensorList.row(sampleSensor.deviceVirtualName!)).toBeHidden();
+    });
+  });
+
+  test.describe('when going back to a step on another page', () => {
+    test.beforeEach(async ({ api, page }) => {
+      api.onboarding = ApiMocks.onboarding({ isApplicationTourPending: true });
+      await page.addInitScript(() => {
+        localStorage.setItem('onboarding_setup_pending', 'false');
+        localStorage.setItem('onboarding_step', '25');
+      });
+      await page.goto('/');
+    });
+
+    test('should point the step at its element', async ({ page }) => {
+      const tour = new Tour(page);
+      await expect(tour.backButton).toBeVisible();
+
+      await tour.backButton.click();
+
+      await expect(page.locator('#sensor-delete').first()).toHaveClass(/driver-active-element/);
+    });
+  });
+
+  test.describe('when the setup is pending', () => {
+    test.beforeEach(async ({ api, page }) => {
+      api.onboarding = ApiMocks.onboarding({ isSetupPending: true });
+      await page.clock.install();
+      await page.goto('/');
+    });
+
+    test('should not skip a setup step with the arrow keys', async ({ page }) => {
+      const tour = new Tour(page);
+      await expect(tour.title).toHaveText('Welcome to AmbientZero');
+      await page.clock.runFor(1000);
+      await page.keyboard.press('ArrowRight');
+      await expect(tour.title).toHaveText('Select your language');
+      await page.clock.runFor(1000);
+
+      await page.keyboard.press('ArrowRight');
+      await tour.backButton.click();
+
+      await expect(tour.title).toHaveText('Welcome to AmbientZero');
+    });
+  });
+});
