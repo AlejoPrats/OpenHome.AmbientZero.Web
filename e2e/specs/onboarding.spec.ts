@@ -148,7 +148,9 @@ test.describe('Onboarding tour', () => {
 
       await tour.backButton.click();
 
-      await expect(page.locator('#sensor-delete')).toHaveClass(/driver-active-element/);
+      await expect(page.locator('[data-tour="sensor-delete"]').first()).toHaveClass(
+        /driver-active-element/,
+      );
     });
   });
 
