@@ -38,7 +38,7 @@ test.describe('Mobile layout', () => {
     test('should scroll the table instead of squeezing it', async ({ page }) => {
       const sensorList = new SensorListPage(page);
 
-      const nameCell = sensorList.rows.first().locator('#sensor-name');
+      const nameCell = sensorList.rows.first().getByRole('cell').first();
 
       expect((await nameCell.boundingBox())!.width).toBeGreaterThan(80);
     });

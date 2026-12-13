@@ -19,5 +19,10 @@
     "confirm-delete": "Voulez-vous vraiment supprimer ce capteur ?",
     "yes": "Oui",
     "no": "Non",
-    "merge-sensors": "Fusionner les capteurs"
+    "merge-sensors": "Fusionner les capteurs",
+    "edit-sensor": "Modifier {{name}}",
+    "hide-sensor": "Masquer {{name}}",
+    "unhide-sensor": "Afficher {{name}}",
+    "merge-sensor": "Fusionner {{name}}",
+    "delete-sensor": "Supprimer {{name}}"
 }

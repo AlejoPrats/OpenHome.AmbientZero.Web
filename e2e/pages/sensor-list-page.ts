@@ -8,11 +8,13 @@ export class SensorListPage {
   readonly rawBatteryOption: Locator;
   readonly hiddenSensorsOption: Locator;
   readonly deleteConfirmation: Locator;
+  private readonly main: Locator;
 
   constructor(page: Page) {
     const main = page.getByRole('main');
+    this.main = main;
     this.heading = main.getByRole('heading', { name: 'Sensors' });
-    this.rows = main.locator('#sensor-info-row');
+    this.rows = main.getByRole('row').filter({ has: page.getByRole('button') });
     this.table = main.locator('.table-scroll');
     this.displayOptionsButton = main.getByRole('button', { name: 'Sensor Display Options' });
     this.rawBatteryOption = page.getByRole('option', { name: 'Show Raw Battery Readings' }).first();
@@ -36,15 +38,15 @@ export class SensorListPage {
   }
 
   async hide(name: string): Promise<void> {
-    await this.row(name).locator('#sensor-hide').click();
+    await this.main.getByRole('button', { name: `Hide ${name}`, exact: true }).click();
   }
 
   async edit(name: string): Promise<void> {
-    await this.row(name).locator('#sensor-edit').click();
+    await this.main.getByRole('link', { name: `Edit ${name}`, exact: true }).click();
   }
 
   async delete(name: string): Promise<void> {
-    await this.row(name).locator('#sensor-delete').click();
+    await this.main.getByRole('button', { name: `Delete ${name}`, exact: true }).click();
   }
 
   async answerDeleteConfirmation(answer: 'Yes' | 'No'): Promise<void> {
