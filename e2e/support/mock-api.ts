@@ -6,6 +6,8 @@ import { SensorInformationResponse } from 'app/shared/interfaces/sensor-informat
 
 import { ApiMocks, ProtectionLevel } from '../mocks/api-data';
 
+type MockResponse = { json: unknown } | { status: number };
+
 type Handler = (route: Route, request: Request) => Promise<void>;
 
 export interface ApiCall {
@@ -63,20 +65,13 @@ export class MockApi {
     }
 
     const response = this.defaultResponse(method, path, url.searchParams);
-    if (response === undefined) {
-      return route.fulfill({ status: 404, body: '' });
-    }
-    if (typeof response === 'number') {
-      return route.fulfill({ status: response, body: '' });
+    if ('status' in response) {
+      return route.fulfill({ status: response.status, body: '' });
     }
     return route.fulfill({ json: response.json });
   }
 
-  private defaultResponse(
-    method: string,
-    path: string,
-    query: URLSearchParams,
-  ): { json: unknown } | number | undefined {
+  private defaultResponse(method: string, path: string, query: URLSearchParams): MockResponse {
     if (method === 'GET') {
       switch (path) {
         case '/Onboarding/ValidateOnboarding':
@@ -100,14 +95,14 @@ export class MockApi {
         case '/AdvancedApplicationSettings/GetAdvancedSettings':
           return { json: this.advancedSettings };
         case '/Backup/GenerateBackup':
-          return 200;
+          return { status: 200 };
         case '/system/GetProgress':
           return { json: ApiMocks.progress() };
         case '/Versioning/GetVersions':
         case '/Versioning/UpdateVersion':
           return { json: ApiMocks.versions() };
       }
-      return undefined;
+      return { status: 404 };
     }
 
     if (method === 'PATCH' && path === '/Onboarding/FinishOnboardingSetup') {
@@ -119,10 +114,10 @@ export class MockApi {
     }
 
     if (method === 'POST' && path === '/Auth/login') {
-      return this.loginSucceeds ? { json: { token: ApiMocks.loginToken() } } : 403;
+      return this.loginSucceeds ? { json: { token: ApiMocks.loginToken() } } : { status: 403 };
     }
 
-    return 200;
+    return { status: 200 };
   }
 
   private chartDay(dateTime: string | null): string {
