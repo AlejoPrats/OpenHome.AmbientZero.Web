@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, DOCUMENT, inject, signal, OnInit } from '@angular/core';
+import { Component, DestroyRef, DOCUMENT, inject, signal, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink, RouterModule } from '@angular/router';
 import {
   catchError,
@@ -64,20 +64,15 @@ export class SensorListComponent implements OnInit {
   protected readonly IconName = IconName;
   protected readonly sensorList = signal<SensorInformationResponse[] | null>(null);
   protected showRawBatteryReadings: boolean = false;
-  protected readonly showHiddenSensors = signal(false);
+  protected showHiddenSensors: boolean = false;
   protected forceMerge: boolean = false;
   protected openDropDown: boolean = false;
-  protected readonly hiddenSensors = signal<string[]>([]);
-  protected readonly visibleSensors = computed(() =>
-    (this.sensorList() ?? []).filter(
-      (sensor) => this.showHiddenSensors() || !this.hiddenSensors().includes(sensor.deviceId),
-    ),
-  );
+  protected hiddenSensorsArray: string[] = [];
 
   ngOnInit() {
     this.breadcrumbService.clearBreadcrumbs();
     this.breadcrumbService.addBreadcrumb('siteLayout.sensors');
-    this.hiddenSensors.set(this.localStorageService.getHiddenSensors());
+    this.hiddenSensorsArray = this.localStorageService.getHiddenSensors();
     this.showLastUpdated();
     this.route.data
       .pipe(
@@ -182,7 +177,7 @@ export class SensorListComponent implements OnInit {
   }
 
   toggleHiddenSensors() {
-    this.showHiddenSensors.update((show) => !show);
+    this.showHiddenSensors = !this.showHiddenSensors;
     this.openDropDown = false;
   }
 
@@ -192,11 +187,11 @@ export class SensorListComponent implements OnInit {
 
   hideSensor(sensorId: string) {
     this.localStorageService.addHiddenSensor(sensorId);
-    this.hiddenSensors.set(this.localStorageService.getHiddenSensors());
+    this.hiddenSensorsArray = this.localStorageService.getHiddenSensors();
   }
 
   unHideSensor(sensorId: string) {
     this.localStorageService.removeHiddenSensor(sensorId);
-    this.hiddenSensors.set(this.localStorageService.getHiddenSensors());
+    this.hiddenSensorsArray = this.localStorageService.getHiddenSensors();
   }
 }

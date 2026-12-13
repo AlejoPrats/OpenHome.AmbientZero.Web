@@ -16,7 +16,7 @@
                     (click)="toggleRawBattery()">
                     {{t('sensor-list.show-raw-battery-readings')}}
                 </button>
-                <button tuiOption [iconStart]="showHiddenSensors() ? '@tui.check' : null" type="button"
+                <button tuiOption [iconStart]="showHiddenSensors ? '@tui.check' : null" type="button"
                     (click)="toggleHiddenSensors()">
                     {{t('sensor-list.show-hidden-sensors')}}
                 </button>
@@ -42,7 +42,9 @@
                 </tr>
             </thead>
             <tbody>
-                @for (sensor of visibleSensors(); track sensor.id)
+                @for (sensor of sensors; track sensor.id)
+                {
+                @if(!hiddenSensorsArray.includes(sensor.deviceId) || showHiddenSensors)
                 {
                 @let name = sensor.deviceVirtualName ?? sensor.deviceId;
                 <tr data-tour="sensor-info-row">
@@ -75,7 +77,7 @@
                             </a>
                             <app-icon aria-hidden="true" data-tour="sensor-chart" [name]="IconName.Chart"
                                 size="medium" />
-                            @if(hiddenSensors().includes(sensor.deviceId))
+                            @if(hiddenSensorsArray.includes(sensor.deviceId))
                             {
                             <button appearance="flat-grayscale" iconStart="@tui.eye" size="s" tuiIconButton type="button"
                                 data-tour="sensor-hide" (click)="unHideSensor(sensor.deviceId)">
@@ -105,6 +107,7 @@
                         </div>
                     </td>
                 </tr>
+                }
                 }
                 @if(sensors.length === 0)
                 {
