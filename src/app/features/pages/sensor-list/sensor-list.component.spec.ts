@@ -34,15 +34,29 @@ describe('SensorList', () => {
 
   const getPage = () => fixture.nativeElement as HTMLElement;
 
-  const getSensorNames = () =>
-    Array.from(getPage().querySelectorAll('#sensor-info-row #sensor-name'), (cell) =>
-      cell.textContent!.trim(),
+  const getSensorRows = () =>
+    Array.from(getPage().querySelectorAll('table tbody tr')).filter((row) =>
+      row.querySelector('button'),
     );
 
-  const clickDelete = () => getPage().querySelector<HTMLElement>('#sensor-delete')!.click();
+  const getSensorNames = () =>
+    getSensorRows().map((row) => row.querySelector('td')!.textContent!.trim());
+
+  const getAction = (label: string) =>
+    Array.from(getPage().querySelectorAll<HTMLElement>('table a, table button')).find(
+      (action) => action.textContent!.trim() === label,
+    );
+
+  const clickDelete = () => getAction('Delete Test Sensor 1')!.click();
+
+  const showSensors = (sensors: SensorInformationResponse[]) => {
+    routeData.next({ sensors });
+    fixture.detectChanges();
+  };
 
   beforeEach(async () => {
     vi.useFakeTimers();
+    localStorage.clear();
     visibility = 'visible';
     online = true;
     vi.spyOn(document, 'visibilityState', 'get').mockImplementation(() => visibility);
@@ -72,7 +86,17 @@ describe('SensorList', () => {
     deleteSensor = vi.fn(() => of(undefined));
 
     await TestBed.configureTestingModule({
-      imports: [SensorListComponent, getTranslationModuleMock()],
+      imports: [
+        SensorListComponent,
+        getTranslationModuleMock({
+          'sensor-list': {
+            'edit-sensor': 'Edit {{name}}',
+            'hide-sensor': 'Hide {{name}}',
+            'merge-sensor': 'Merge {{name}}',
+            'delete-sensor': 'Delete {{name}}',
+          },
+        }),
+      ],
       providers: [
         {
           provide: POLYMORPHEUS_CONTEXT,
@@ -105,8 +129,7 @@ describe('SensorList', () => {
     });
 
     it('should show the sensors loaded again for the page', () => {
-      routeData.next({ sensors: [{ ...sensor, deviceVirtualName: 'Kitchen' }] });
-      fixture.detectChanges();
+      showSensors([{ ...sensor, deviceVirtualName: 'Kitchen' }]);
 
       expect(getSensorNames()).toEqual(['Kitchen']);
     });
@@ -148,9 +171,48 @@ describe('SensorList', () => {
       vi.advanceTimersByTime(20 * MINUTE);
       fixture.detectChanges();
 
-      expect(getPage().querySelector('#sensor-info-row .tendency')!.textContent).toContain(
+      expect(getPage().querySelector('table tbody .tendency')!.textContent).toContain(
         'sensor-list.Stable',
       );
+    });
+  });
+
+  describe('table', () => {
+    it('should show the empty message instead of sensor rows when there are no sensors', () => {
+      showSensors([]);
+
+      expect(getPage().querySelector('table tbody')!.textContent).toContain(
+        'sensor-list.no-sensor-message',
+      );
+      expect(getSensorRows()).toEqual([]);
+    });
+  });
+
+  describe('row actions', () => {
+    it.each`
+      label
+      ${'Edit Test Sensor 1'}
+      ${'Hide Test Sensor 1'}
+      ${'Delete Test Sensor 1'}
+    `('should offer "$label" as a keyboard reachable action', ({ label }) => {
+      expect(getAction(label)!.matches('a[href], button[type="button"]')).toBe(true);
+    });
+
+    it('should offer merging a migrated sensor', () => {
+      showSensors([{ ...sensor, isMigrated: true }]);
+
+      expect(getAction('Merge Test Sensor 1')).toBeDefined();
+    });
+
+    it('should link the edit action to the sensor detail', () => {
+      expect(getAction('Edit Test Sensor 1')!.getAttribute('href')).toBe('/sensorDetail/1');
+    });
+
+    it('should remove the sensor from the list when hidden', () => {
+      getAction('Hide Test Sensor 1')!.click();
+      fixture.detectChanges();
+
+      expect(getSensorNames()).toEqual([]);
     });
   });
 

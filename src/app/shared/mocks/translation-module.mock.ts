@@ -1,10 +1,12 @@
 import { ModuleWithProviders } from '@angular/core';
 
-import { TranslocoTestingModule } from '@jsverse/transloco';
+import { Translation, TranslocoTestingModule } from '@jsverse/transloco';
 
-export function getTranslationModuleMock(): ModuleWithProviders<TranslocoTestingModule> {
+export function getTranslationModuleMock(
+  translations: Translation = {},
+): ModuleWithProviders<TranslocoTestingModule> {
   return TranslocoTestingModule.forRoot({
-    langs: { en: {} },
+    langs: { en: translations },
     preloadLangs: false,
     translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
   });

@@ -1,3 +1,67 @@
-.table-scroll > .flex-table {
+@import (reference) '../../../shared/styles/responsive.less';
+
+.sensor-table {
+  inline-size: 100%;
   min-inline-size: 900px;
+  border: 1px solid var(--tui-border-normal);
+  border-radius: 6px;
+  border-spacing: 0;
+  overflow: hidden;
+  font: var(--tui-typography-body-s);
+
+  th,
+  td {
+    padding: 12px 8px;
+    text-align: start;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  th:first-child,
+  td:first-child {
+    padding-inline-start: 20px;
+  }
+
+  thead tr {
+    background: var(--tui-background-base-alt);
+  }
+
+  th {
+    font-weight: 600;
+    border-bottom: 1px solid var(--tui-border-normal);
+  }
+
+  tbody tr {
+    background: var(--tui-background-neutral-1);
+  }
+
+  tbody tr:nth-child(even) {
+    background: var(--tui-background-neutral-2);
+  }
+
+  .actions {
+    padding-block: 4px;
+
+    [tuiIconButton] {
+      color: var(--tui-text-primary);
+    }
+  }
+
+  .action-list {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .empty {
+    text-align: center;
+    font-weight: var(--font-weight-bold);
+  }
 }
+
+.desktop-layout({
+  .sensor-table {
+    font: inherit;
+  }
+});

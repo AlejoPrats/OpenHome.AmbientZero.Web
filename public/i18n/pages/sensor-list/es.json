@@ -19,5 +19,10 @@
     "confirm-delete": "¿Seguro que quieres eliminar este sensor?",
     "yes": "Sí",
     "no": "No",
-    "merge-sensors": "Fusionar Sensores"
+    "merge-sensors": "Fusionar Sensores",
+    "edit-sensor": "Editar {{name}}",
+    "hide-sensor": "Ocultar {{name}}",
+    "unhide-sensor": "Mostrar {{name}}",
+    "merge-sensor": "Fusionar {{name}}",
+    "delete-sensor": "Eliminar {{name}}"
 }

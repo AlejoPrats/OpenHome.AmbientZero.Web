@@ -19,5 +19,10 @@
     "confirm-delete": "确定要删除此传感器吗？",
     "yes": "是",
     "no": "否",
-    "merge-sensors": "合并传感器"
+    "merge-sensors": "合并传感器",
+    "edit-sensor": "编辑 {{name}}",
+    "hide-sensor": "隐藏 {{name}}",
+    "unhide-sensor": "显示 {{name}}",
+    "merge-sensor": "合并 {{name}}",
+    "delete-sensor": "删除 {{name}}"
 }
