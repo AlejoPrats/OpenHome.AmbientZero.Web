@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { MockRequest } from '@mocks/mock-backend';
+import { MockRequest } from 'mock-api/mock-backend';
 import { DemoBackend } from './demo-backend';
 
 describe('DemoBackend', () => {

@@ -8,7 +8,7 @@ import {
 import { inject } from '@angular/core';
 import { delay, Observable, of, switchMap, throwError } from 'rxjs';
 
-import { MockResponse } from '@mocks/mock-backend';
+import { MockResponse } from 'mock-api/mock-backend';
 import { DemoBackend } from './demo-backend';
 
 const API_PREFIX = '/api';
