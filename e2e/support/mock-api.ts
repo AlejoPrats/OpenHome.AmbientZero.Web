@@ -3,7 +3,7 @@ import { AdvancedSettingsResponse } from 'app/shared/interfaces/advanced-setting
 import { ApplicationBasicSettings } from 'app/shared/interfaces/application-basic-settings';
 import { OnboardingValidationResult } from 'app/shared/interfaces/onboarding-validation-result';
 import { SensorInformationResponse } from 'app/shared/interfaces/sensor-information-response';
-import { MockBackend } from 'mocks/mock-backend';
+import { MockBackend } from '@mocks/mock-backend';
 
 type Handler = (route: Route, request: Request) => Promise<void>;
 
