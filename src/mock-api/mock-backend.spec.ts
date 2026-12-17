@@ -3,6 +3,8 @@ import { SensorInformationResponse } from 'app/shared/interfaces/sensor-informat
 import { ApiMocks } from './api-data';
 import { MockBackend, MockRequest } from './mock-backend';
 
+class TestBackend extends MockBackend {}
+
 describe('MockBackend', () => {
   let backend: MockBackend;
   let sensor: SensorInformationResponse;
@@ -17,7 +19,7 @@ describe('MockBackend', () => {
   const send = (...args: Parameters<typeof request>) => backend.handle(request(...args));
 
   beforeEach(() => {
-    backend = new MockBackend();
+    backend = new TestBackend();
     [sensor, otherSensor] = backend.sensors;
   });
 
@@ -181,7 +183,7 @@ describe('MockBackend', () => {
     });
 
     it('should advance the progress of a long task on every poll when set to', () => {
-      backend = new MockBackend({ progressStep: 50 });
+      backend = new TestBackend({ progressStep: 50 });
       send('GET', '/Backup/GenerateBackup');
 
       const percentages = [1, 2].map(

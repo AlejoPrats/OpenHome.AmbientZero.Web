@@ -1,8 +1,4 @@
 import { Page, Request, Route } from '@playwright/test';
-import { AdvancedSettingsResponse } from 'app/shared/interfaces/advanced-settings-response';
-import { ApplicationBasicSettings } from 'app/shared/interfaces/application-basic-settings';
-import { OnboardingValidationResult } from 'app/shared/interfaces/onboarding-validation-result';
-import { SensorInformationResponse } from 'app/shared/interfaces/sensor-information-response';
 import { MockBackend } from 'mock-api/mock-backend';
 
 type Handler = (route: Route, request: Request) => Promise<void>;
@@ -14,63 +10,16 @@ export interface ApiCall {
   body: string | null;
 }
 
-export class MockApi {
+export class E2eBackend extends MockBackend {
   readonly calls: ApiCall[] = [];
-  private readonly backend = new MockBackend();
   private readonly overrides = new Map<string, Handler>();
 
-  constructor(private readonly page: Page) {}
-
-  get protectionLevel(): number {
-    return this.backend.protectionLevel;
-  }
-
-  set protectionLevel(value: number) {
-    this.backend.protectionLevel = value;
-  }
-
-  get onboarding(): OnboardingValidationResult {
-    return this.backend.onboarding;
-  }
-
-  set onboarding(value: OnboardingValidationResult) {
-    this.backend.onboarding = value;
-  }
-
-  get sensors(): SensorInformationResponse[] {
-    return this.backend.sensors;
-  }
-
-  set sensors(value: SensorInformationResponse[]) {
-    this.backend.sensors = value;
-  }
-
-  get basicSettings(): ApplicationBasicSettings {
-    return this.backend.basicSettings;
-  }
-
-  set basicSettings(value: ApplicationBasicSettings) {
-    this.backend.basicSettings = value;
-  }
-
-  get advancedSettings(): AdvancedSettingsResponse {
-    return this.backend.advancedSettings;
-  }
-
-  set advancedSettings(value: AdvancedSettingsResponse) {
-    this.backend.advancedSettings = value;
-  }
-
-  get loginSucceeds(): boolean {
-    return this.backend.loginSucceeds;
-  }
-
-  set loginSucceeds(value: boolean) {
-    this.backend.loginSucceeds = value;
+  constructor(private readonly page: Page) {
+    super();
   }
 
   async install(): Promise<void> {
-    await this.page.route('**/api/**', (route, request) => this.handle(route, request));
+    await this.page.route('**/api/**', (route, request) => this.respond(route, request));
   }
 
   override(method: string, path: string, handler: Handler): void {
@@ -93,7 +42,7 @@ export class MockApi {
     return JSON.parse(body);
   }
 
-  private async handle(route: Route, request: Request): Promise<void> {
+  private async respond(route: Route, request: Request): Promise<void> {
     const url = new URL(request.url());
     const path = url.pathname.replace(/^\/api/, '');
     const method = request.method();
@@ -105,7 +54,7 @@ export class MockApi {
       return override(route, request);
     }
 
-    const response = this.backend.handle({
+    const response = this.handle({
       method,
       path,
       query: url.searchParams,

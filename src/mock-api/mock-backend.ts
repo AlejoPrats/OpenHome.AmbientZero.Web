@@ -32,7 +32,7 @@ export interface MockBackendOptions {
 
 const COMPLETE = 100;
 
-export class MockBackend {
+export abstract class MockBackend {
   protectionLevel: number = ProtectionLevel.Open;
   onboarding: OnboardingValidationResult = ApiMocks.onboarding();
   sensors: SensorInformationResponse[] = ApiMocks.sensorList();

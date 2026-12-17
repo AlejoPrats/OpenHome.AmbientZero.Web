@@ -14,20 +14,20 @@ type DemoState = Pick<
 >;
 
 @Injectable({ providedIn: 'root' })
-export class DemoBackend {
+export class DemoBackend extends MockBackend {
   private readonly storage = inject(DOCUMENT).defaultView!.localStorage;
-  private readonly backend = new MockBackend({ progressStep: PROGRESS_STEP });
 
   constructor() {
-    this.backend.onboarding = ApiMocks.onboarding({
+    super({ progressStep: PROGRESS_STEP });
+    this.onboarding = ApiMocks.onboarding({
       isSetupPending: true,
       isApplicationTourPending: true,
     });
-    Object.assign(this.backend, this.savedState());
+    Object.assign(this, this.savedState());
   }
 
-  handle(request: MockRequest): MockResponse {
-    const response = this.backend.handle(request);
+  override handle(request: MockRequest): MockResponse {
+    const response = super.handle(request);
     if (request.method !== 'GET') {
       this.save();
     }
@@ -53,7 +53,7 @@ export class DemoBackend {
 
   private save(): void {
     const { protectionLevel, onboarding, sensors, basicSettings, advancedSettings, versions } =
-      this.backend;
+      this;
     const state: DemoState = {
       protectionLevel,
       onboarding,
