@@ -1,6 +1,6 @@
 {
     "login-title": "Veuillez saisir vos identifiants",
-    "demo-label": "Démo",
+    "demo-label": "Application de démo :",
     "demo-description": "Données d'exemple, enregistrées uniquement dans ce navigateur. N'importe quel identifiant et mot de passe permet de se connecter.",
-    "demo-reset": "Réinitialiser la démo"
+    "demo-reset": "Réinitialiser"
 }
