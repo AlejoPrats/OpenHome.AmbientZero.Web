@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const isCI = !!process.env['CI'];
-const baseURL = 'http://localhost:4300';
+const baseURL = `http://localhost:${process.env['DEMO_PORT'] ?? 4300}`;
 
 export default defineConfig({
   testDir: './demo',
