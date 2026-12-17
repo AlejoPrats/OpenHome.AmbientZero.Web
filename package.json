@@ -15,7 +15,6 @@
     "typecheck": "tsc -b --noEmit && tsc -p e2e --noEmit",
     "quality:gate": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm e2e",
     "e2e": "playwright test -c e2e",
-    "e2e:demo": "pnpm build:demo && playwright test -c e2e/playwright.demo.config.ts",
     "e2e:ui": "playwright test -c e2e --ui",
     "e2e:report": "playwright show-report playwright-report"
   },

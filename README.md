@@ -72,11 +72,10 @@ end-to-end tests use, and changes are kept in that browser's local storage. Any 
 password signs in, the first visit starts with the onboarding, and a Demo banner offers to reset
 the sample data.
 
-The output lands in `dist/demo/browser/`. Copy its contents to the root of the demo site (for
-example a `demo.` subdomain) on any static web server; no rewrite rules are needed, because the
-demo uses hash URLs such as `/#/list`. The production build is unchanged: the demo code is
-only swapped in by the `demo` configuration in `angular.json`, and CI fails if any of it reaches
-the production bundle.
+The output lands in `dist/demo/browser/`. Deploy it like the production build, at the root of
+the demo site (for example a `demo.` subdomain). The production build is unchanged: the demo code
+is only swapped in by the `demo` configuration in `angular.json`, and CI fails if any of it
+reaches the production bundle.
 
 ### Configure the API proxy (development only)
 
@@ -153,7 +152,6 @@ src/
 | `pnpm lint`         | ESLint + Prettier checks                             |
 | `pnpm typecheck`    | Type-check the application, unit and e2e tests       |
 | `pnpm e2e`          | End-to-end tests in Chromium against a mocked API    |
-| `pnpm e2e:demo`     | Build the demo and run its smoke tests               |
 | `pnpm e2e:ui`       | End-to-end tests in Playwright's interactive UI      |
 | `pnpm e2e:report`   | Open the last end-to-end HTML report                 |
 | `pnpm quality:gate` | Run every local CI quality check                     |

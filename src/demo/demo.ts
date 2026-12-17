@@ -1,4 +1,3 @@
-import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 import { HttpInterceptorFn } from '@angular/common/http';
 import {
   APP_BOOTSTRAP_LISTENER,
@@ -17,7 +16,6 @@ import { demoInterceptor } from './demo.interceptor';
 export const demoInterceptors: HttpInterceptorFn[] = [demoInterceptor];
 
 export const demoProviders: (Provider | EnvironmentProviders)[] = [
-  { provide: LocationStrategy, useClass: HashLocationStrategy },
   {
     provide: APP_BOOTSTRAP_LISTENER,
     multi: true,
