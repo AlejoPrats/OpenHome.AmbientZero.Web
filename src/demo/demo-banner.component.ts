@@ -5,7 +5,7 @@ import {
   inject,
   InjectionToken,
 } from '@angular/core';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoDirective } from '@jsverse/transloco';
 import { TuiButton } from '@taiga-ui/core';
 
 import { DemoBackend } from './demo-backend';
@@ -19,7 +19,7 @@ export const DEMO_RELOAD = new InjectionToken<() => void>('DEMO_RELOAD', {
 
 @Component({
   selector: 'app-demo-banner',
-  imports: [TranslocoPipe, TuiButton],
+  imports: [TranslocoDirective, TuiButton],
   templateUrl: './demo-banner.component.html',
   styleUrl: './demo-banner.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,

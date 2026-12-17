@@ -14,7 +14,7 @@ import { provideTransloco } from '@jsverse/transloco';
 import { TranslocoHttpLoader } from './transloco-loader';
 import { provideTaigaLanguage } from './core/providers/taiga-language.provider';
 import { provideEcharts } from './core/providers/echarts.provider';
-import { demoInterceptors, demoProviders } from './core/demo/demo';
+import { demoInterceptors, demoProviders } from './core/providers/demo.provider';
 
 export const appConfig: ApplicationConfig = {
   providers: [

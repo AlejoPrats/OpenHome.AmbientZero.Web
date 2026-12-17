@@ -89,8 +89,8 @@
             "demo": {
               "fileReplacements": [
                 {
-                  "replace": "src/app/core/demo/demo.ts",
-                  "with": "src/demo/demo.ts"
+                  "replace": "src/app/core/providers/demo.provider.ts",
+                  "with": "src/demo/demo.provider.ts"
                 }
               ],
               "outputPath": "dist/demo",
