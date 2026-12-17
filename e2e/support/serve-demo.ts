@@ -3,7 +3,6 @@ import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 
 const root = join(import.meta.dirname, '../../dist/demo/browser');
-const basePath = '/demo/';
 const port = Number(process.env['DEMO_PORT'] ?? 4300);
 const contentTypes: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -19,10 +18,10 @@ const contentTypes: Record<string, string> = {
 
 createServer((request, response) => {
   const { pathname } = new URL(request.url ?? '/', 'http://localhost');
-  const relativePath = normalize(decodeURIComponent(pathname.slice(basePath.length)));
-  const file = join(root, pathname === basePath ? 'index.html' : relativePath);
+  const relativePath = normalize(decodeURIComponent(pathname));
+  const file = join(root, pathname === '/' ? 'index.html' : relativePath);
 
-  if (!pathname.startsWith(basePath) || !file.startsWith(root) || !isFile(file)) {
+  if (!file.startsWith(root) || !isFile(file)) {
     response.writeHead(404).end();
     return;
   }

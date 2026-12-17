@@ -94,7 +94,6 @@
                 }
               ],
               "outputPath": "dist/demo",
-              "baseHref": "/demo/",
               "budgets": [
                 {
                   "type": "initial",

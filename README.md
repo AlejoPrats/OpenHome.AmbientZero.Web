@@ -72,10 +72,11 @@ end-to-end tests use, and changes are kept in that browser's local storage. Any 
 password signs in, the first visit starts with the onboarding, and a Demo banner offers to reset
 the sample data.
 
-The output lands in `dist/demo/browser/`. Copy its contents to a `/demo` folder on any static web
-server; no rewrite rules are needed, because the demo uses hash URLs such as `/demo/#/list`. The
-production build is unchanged: the demo code is only swapped in by the `demo` configuration in
-`angular.json`, and CI fails if any of it reaches the production bundle.
+The output lands in `dist/demo/browser/`. Copy its contents to the root of the demo site (for
+example a `demo.` subdomain) on any static web server; no rewrite rules are needed, because the
+demo uses hash URLs such as `/#/list`. The production build is unchanged: the demo code is
+only swapped in by the `demo` configuration in `angular.json`, and CI fails if any of it reaches
+the production bundle.
 
 ### Configure the API proxy (development only)
 
@@ -145,9 +146,9 @@ src/
 | Command             | Description                                          |
 | ------------------- | ---------------------------------------------------- |
 | `pnpm start`        | Dev server at `http://localhost:4200` with API proxy |
-| `pnpm start:demo`   | Demo dev server at `http://localhost:4300/demo/`     |
+| `pnpm start:demo`   | Demo dev server at `http://localhost:4300`           |
 | `pnpm build`        | Production build                                     |
-| `pnpm build:demo`   | Demo build with a mocked API, for `/demo`            |
+| `pnpm build:demo`   | Demo build with a mocked API                         |
 | `pnpm test`         | Unit tests via Vitest (Angular build runner)         |
 | `pnpm lint`         | ESLint + Prettier checks                             |
 | `pnpm typecheck`    | Type-check the application, unit and e2e tests       |

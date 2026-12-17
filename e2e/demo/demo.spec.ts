@@ -7,7 +7,7 @@ import { Tour } from '../pages/tour';
 
 test.describe('Demo', () => {
   test('should open on the onboarding setup on the first visit', async ({ page }) => {
-    await page.goto('./');
+    await page.goto('/');
 
     await expect(new Tour(page).title).toHaveText('Welcome to AmbientZero');
   });
@@ -29,7 +29,7 @@ test.describe('Demo', () => {
           );
         }
       });
-      await page.goto('#/list');
+      await page.goto('/#/list');
       const sensorList = new SensorListPage(page);
       await sensorList.delete(sensorName);
       await sensorList.answerDeleteConfirmation('Yes');
