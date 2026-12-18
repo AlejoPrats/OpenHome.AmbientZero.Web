@@ -1,3 +1,4 @@
+import { TourTarget, tourTargetSelector } from 'app/core/components/onboarding/models/tour-target';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SecuritySettingsComponent } from './security-settings.component';
@@ -29,7 +30,7 @@ describe('SecuritySettingsComponent', () => {
   it('should show the saved protection level', () => {
     expect(
       fixture.nativeElement.querySelector(
-        '[data-tour="advanced-settings-application-security-section"] input',
+        `${tourTargetSelector(TourTarget.AdvancedSettingsApplicationSecuritySection)} input`,
       ).value,
     ).toBe('pagesSecuritySettings.open');
   });

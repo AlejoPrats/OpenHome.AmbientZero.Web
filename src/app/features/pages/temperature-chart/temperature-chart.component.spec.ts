@@ -1,3 +1,4 @@
+import { TourTarget, tourTargetSelector } from 'app/core/components/onboarding/models/tour-target';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { By } from '@angular/platform-browser';
@@ -71,14 +72,14 @@ describe('TemperatureChart', () => {
 
   it.each`
     target
-    ${'chart-controls'}
-    ${'chart-previous-day'}
-    ${'chart-date-picker'}
-    ${'chart-next-day'}
-    ${'chart-canvas'}
+    ${TourTarget.ChartControls}
+    ${TourTarget.ChartPreviousDay}
+    ${TourTarget.ChartDatePicker}
+    ${TourTarget.ChartNextDay}
+    ${TourTarget.ChartCanvas}
   `('should name the $target element for the tour', async ({ target }) => {
     await createComponent();
 
-    expect(fixture.nativeElement.querySelector(`[data-tour="${target}"]`)).not.toBeNull();
+    expect(fixture.nativeElement.querySelector(tourTargetSelector(target))).not.toBeNull();
   });
 });
