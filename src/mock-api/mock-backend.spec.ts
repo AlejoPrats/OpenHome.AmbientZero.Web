@@ -25,6 +25,8 @@ describe('MockBackend', () => {
 
   describe('sensors', () => {
     it('should rename a sensor', () => {
+      backend.sensors = [{ ...sensor, deviceVirtualName: 'Kitchen' }];
+
       send('PATCH', '/Sensor/UpdateSensorName', {
         body: { deviceId: sensor.deviceId, virtualName: 'Attic' },
       });
@@ -33,6 +35,18 @@ describe('MockBackend', () => {
     });
 
     it('should save the light schedule of a sensor', () => {
+      backend.sensors = [
+        {
+          ...sensor,
+          sensorSetting: {
+            isLightEnabled: false,
+            isScheduled: false,
+            disableStartTime: '',
+            disableEndTime: '',
+          },
+        },
+      ];
+
       send('PATCH', '/Sensor/UpdateSensorSettings', {
         body: {
           deviceId: sensor.deviceId,
@@ -95,6 +109,8 @@ describe('MockBackend', () => {
       ${'/Onboarding/SetTimeZone'} | ${'timezone'} | ${'Etc/GMT-1'} | ${'timeZone'}    | ${'Etc/GMT-1'}
       ${'/Onboarding/SetUnit'}     | ${'unitId'}   | ${'1'}         | ${'displayUnit'} | ${1}
     `('should save $setting chosen during setup', ({ path, param, value, setting, expected }) => {
+      backend.basicSettings = { timeZone: 'UTC', displayUnit: 0 };
+
       send('PATCH', path, { query: { [param]: value } });
 
       expect(backend.basicSettings).toMatchObject({ [setting]: expected });
@@ -118,6 +134,8 @@ describe('MockBackend', () => {
 
   describe('settings', () => {
     it('should save the basic settings', () => {
+      backend.basicSettings = { timeZone: 'UTC', displayUnit: 0 };
+
       send('PUT', '/ApplicationSettings/SaveApplicationSettings', {
         body: { timeZone: 'Etc/GMT-1', displayUnit: 1 },
       });
@@ -135,6 +153,15 @@ describe('MockBackend', () => {
         maxBatteryValue: 3000,
         minBatteryValue: 2000,
       };
+      backend.advancedSettings = {
+        ...backend.advancedSettings,
+        generalSettings: {
+          checkForUpdatesEnabled: true,
+          automaticUpdatesEnabled: false,
+          maxBatteryValue: 4000,
+          minBatteryValue: 1000,
+        },
+      };
 
       send('PATCH', '/AdvancedApplicationSettings/UpdateGeneralSettings', {
         body: generalSettings,
@@ -144,6 +171,16 @@ describe('MockBackend', () => {
     });
 
     it('should save the network settings', () => {
+      backend.advancedSettings = {
+        ...backend.advancedSettings,
+        accessPointSettings: {
+          accessPointName: 'AmbientZero',
+          accessPointPassword: '',
+          accessPointSecurity: 0,
+          accessPointChannel: 1,
+        },
+      };
+
       send('PATCH', '/AdvancedApplicationSettings/UpdateNetworkSettings', {
         body: { ssid: 'Home', password: 'secret-pass', channel: 6, country: 'ES', apSecurity: 1 },
       });
@@ -159,15 +196,20 @@ describe('MockBackend', () => {
 
   describe('versions', () => {
     it('should update a module to its remote version', () => {
+      backend.versions = [
+        {
+          ...ApiMocks.versions()[0],
+          id: 'module-1',
+          localVersion: '1.2.0',
+          remoteVersion: '1.3.0',
+        },
+      ];
+
       send('POST', '/Versioning/UpdateModule', {
         body: { moduleId: 'module-1', isForcedUpdate: false, hasFile: false },
       });
 
-      const versions = send('GET', '/Versioning/GetVersions').body as ReturnType<
-        typeof ApiMocks.versions
-      >;
-
-      expect(versions[0].localVersion).toBe(versions[0].remoteVersion);
+      expect(backend.versions[0].localVersion).toBe('1.3.0');
     });
   });
 
