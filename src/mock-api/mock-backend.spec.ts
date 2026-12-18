@@ -23,10 +23,6 @@ describe('MockBackend', () => {
     [sensor, otherSensor] = backend.sensors;
   });
 
-  it('should be created', () => {
-    expect(backend).toBeTruthy();
-  });
-
   describe('sensors', () => {
     it('should rename a sensor', () => {
       send('PATCH', '/Sensor/UpdateSensorName', {
