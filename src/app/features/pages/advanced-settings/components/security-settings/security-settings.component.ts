@@ -1,3 +1,4 @@
+import { TourTarget } from 'app/core/components/onboarding/models/tour-target';
 import { Component, input, OnInit, signal } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TuiDropdownMobile } from '@taiga-ui/addon-mobile';
@@ -30,6 +31,7 @@ import { TourTargetDirective } from 'app/core/components/onboarding/directives/t
   styleUrl: './security-settings.component.less',
 })
 export class SecuritySettingsComponent implements OnInit {
+  protected readonly TourTarget = TourTarget;
   protected data = input.required<SecuritySettingsResponse>();
   protected ApSecurityList = ['open', 'settings', 'all'];
   protected selectedSecurity = signal<string>('');

@@ -1,9 +1,10 @@
+import { TourTarget } from '../models/tour-target';
 import { APPLICATION_ADVANCED_SETTINGS_FIXTURE } from '../fixtures/application_advanced_settings_fixture';
 import { OnboardingStep } from '../models/onboarding-step';
 
 export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   {
-    target: 'nav-advanced-settings',
+    target: TourTarget.NavAdvancedSettings,
     title: 'advanced-settings-nav',
     navigateTo: '/advancedSettings',
     data: APPLICATION_ADVANCED_SETTINGS_FIXTURE,
@@ -11,42 +12,42 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
     position: 'right',
   },
   {
-    target: 'advanced-settings-general-tab',
+    target: TourTarget.AdvancedSettingsGeneralTab,
     title: 'advanced-settings-general-tab',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-general-tab-desc',
     position: 'right',
   },
   {
-    target: 'advanced-settings-update-section',
+    target: TourTarget.AdvancedSettingsUpdateSection,
     title: 'advanced-settings-update-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-update-section-desc',
     position: 'right',
   },
   {
-    target: 'advanced-settings-battery-section',
+    target: TourTarget.AdvancedSettingsBatterySection,
     title: 'advanced-settings-battery-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-battery-section-desc',
     position: 'right',
   },
   {
-    target: 'advanced-settings-version-section',
+    target: TourTarget.AdvancedSettingsVersionSection,
     title: 'advanced-settings-version-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-version-section-desc',
     position: 'right',
   },
   {
-    target: 'advanced-settings-backup-section',
+    target: TourTarget.AdvancedSettingsBackupSection,
     title: 'advanced-settings-backup-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-backup-section-desc',
     position: 'right',
   },
   {
-    target: 'advanced-settings-network-tab',
+    target: TourTarget.AdvancedSettingsNetworkTab,
     title: 'advanced-settings-network-tab',
     shouldClick: true,
     navigateTo: '/advancedSettings',
@@ -54,14 +55,14 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
     position: 'right',
   },
   {
-    target: 'advanced-settings-ap-section',
+    target: TourTarget.AdvancedSettingsApSection,
     title: 'advanced-settings-ap-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-ap-section-desc',
     position: 'right',
   },
   {
-    target: 'advanced-settings-security-tab',
+    target: TourTarget.AdvancedSettingsSecurityTab,
     title: 'advanced-settings-security-tab',
     shouldClick: true,
     navigateTo: '/advancedSettings',
@@ -69,28 +70,28 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
     position: 'right',
   },
   {
-    target: 'advanced-settings-system-password-section',
+    target: TourTarget.AdvancedSettingsSystemPasswordSection,
     title: 'advanced-settings-system-password-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-system-password-section-desc',
     position: 'right',
   },
   {
-    target: 'advanced-settings-application-security-section',
+    target: TourTarget.AdvancedSettingsApplicationSecuritySection,
     title: 'advanced-settings-application-security-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-application-security-section-desc',
     position: 'right',
   },
   {
-    target: 'advanced-settings-users-tab',
+    target: TourTarget.AdvancedSettingsUsersTab,
     title: 'advanced-settings-users-tab',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-users-tab-desc',
     position: 'right',
   },
   {
-    target: 'advanced-settings-dashboard-tab',
+    target: TourTarget.AdvancedSettingsDashboardTab,
     title: 'advanced-settings-dashboard-tab',
     navigateTo: '/advancedSettings',
     data: APPLICATION_ADVANCED_SETTINGS_FIXTURE,

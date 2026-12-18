@@ -1,3 +1,4 @@
+import { TourTarget } from 'app/core/components/onboarding/models/tour-target';
 import { Component, DestroyRef, inject } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
@@ -152,11 +153,11 @@ describe('OnboardingService', () => {
   describe('start', () => {
     beforeEach(() => {
       firstStepTarget = document.createElement('a');
-      firstStepTarget.dataset['tour'] = 'nav-help';
+      firstStepTarget.dataset['tour'] = TourTarget.NavHelp;
       document.body.append(firstStepTarget);
       service.addStepCollection([
         {
-          target: 'nav-help',
+          target: TourTarget.NavHelp,
           title: 'help-nav',
           description: 'help-nav-desc',
           position: 'right',
