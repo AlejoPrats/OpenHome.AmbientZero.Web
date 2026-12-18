@@ -1,5 +1,5 @@
 import { expect, test } from '../support/test';
-import { ApiMocks } from 'mock-api/api-data';
+import { ApiMocks } from 'mock-api/api-mocks';
 import { AdvancedSettingsPage } from '../pages/advanced-settings-page';
 import { LoginModal } from '../pages/login-modal';
 import { SiteLayout } from '../pages/site-layout';

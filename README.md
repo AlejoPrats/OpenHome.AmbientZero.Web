@@ -205,7 +205,7 @@ pnpm e2e
   memory the way the real API saves them. It serves copies of the onboarding fixtures in
   `src/app/core/components/onboarding/fixtures`. Specs read expected values from the mock instead
   of repeating them, so changing a fixture does not break the suite.
-- Data the onboarding fixtures don't cover lives in `src/mock-api/api-data.ts`; never change a fixture
+- Data the onboarding fixtures don't cover lives in `src/mock-api/api-mocks.ts`; never change a fixture
   for a test. The app never imports `src/mock-api/`, so none of it reaches the production bundle.
 
 ### Linting

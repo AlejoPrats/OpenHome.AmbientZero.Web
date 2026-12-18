@@ -1,4 +1,4 @@
-import { ProtectionLevel } from 'mock-api/api-data';
+import { ProtectionLevel } from 'mock-api/api-mocks';
 import { expect, test } from '../support/test';
 import { AdvancedSettingsPage } from '../pages/advanced-settings-page';
 import { LoginModal } from '../pages/login-modal';

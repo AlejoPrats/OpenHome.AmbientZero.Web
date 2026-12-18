@@ -11,7 +11,7 @@ import { NameUpdateRequest } from 'app/shared/models/name-update-request';
 import { NetworkUpdateRequest } from 'app/shared/models/network-update-request';
 import { SensorUpdateRequest } from 'app/shared/models/sensor-update-request';
 
-import { ApiMocks, ProtectionLevel } from './api-data';
+import { ApiMocks, ProtectionLevel } from './api-mocks';
 
 export interface MockRequest {
   method: string;

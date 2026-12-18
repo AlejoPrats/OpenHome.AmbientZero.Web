@@ -1,7 +1,7 @@
 import { DOCUMENT, inject, Injectable } from '@angular/core';
 
 import { STORAGE_KEYS } from 'app/core/constants/storage-keys.constants';
-import { ApiMocks } from 'mock-api/api-data';
+import { ApiMocks } from 'mock-api/api-mocks';
 import { MockBackend, MockRequest, MockResponse } from 'mock-api/mock-backend';
 
 export const DEMO_STORAGE_KEY = 'demo_backend';

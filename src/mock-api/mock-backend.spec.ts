@@ -1,6 +1,6 @@
 import { SensorInformationResponse } from 'app/shared/interfaces/sensor-information-response';
 
-import { ApiMocks } from './api-data';
+import { ApiMocks } from './api-mocks';
 import { MockBackend, MockRequest } from './mock-backend';
 
 class TestBackend extends MockBackend {}
