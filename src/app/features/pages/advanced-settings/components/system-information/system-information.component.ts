@@ -8,7 +8,6 @@ import { TuiCard, TuiHeader } from '@taiga-ui/layout';
 import { NotificationService } from 'app/core/services/notification-service.service';
 import { DeviceStatusResult } from 'app/shared/interfaces/device-status-result';
 import { SystemService } from 'app/shared/services/system.service';
-import { TourTargetDirective } from 'app/core/components/onboarding/directives/tour-target.directive';
 
 interface StatusIndicator {
   className: string;
@@ -34,7 +33,6 @@ const parseMebibytes = (value: string | undefined): number | null => {
     TuiTitle,
     TuiHintDirective,
     TranslocoModule,
-    TourTargetDirective,
   ],
   providers: [
     provideTranslocoScope({ scope: 'pages/system-information', alias: 'systemInformation' }),

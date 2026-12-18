@@ -1,7 +1,7 @@
 <ng-container *transloco="let t; prefix: 'pagesSecuritySettings'">
     @if(data(); as securitySettings)
     {
-    <span [appTourTarget]="TourTarget.AdvancedSettingsSystemPasswordSection">
+    <span [attr.data-tour]="TourTarget.AdvancedSettingsSystemPasswordSection">
         <div class="flex-table-form">
             <div class="table-row-form header-form">
                 <div>{{ t('system-passwords') }}</div>
@@ -30,7 +30,7 @@
             </div>
         </div>
     </span>
-    <span [appTourTarget]="TourTarget.AdvancedSettingsApplicationSecuritySection">
+    <span [attr.data-tour]="TourTarget.AdvancedSettingsApplicationSecuritySection">
         <div class="flex-table-form">
             <div class="table-row-form header-form">
                 <div>{{ t('application-security') }}</div>
