@@ -1,0 +1,27 @@
+<form *transloco="let t" tuiForm>
+    <tui-textfield>
+        <label tuiLabel>{{ t('loginModal.username') }}</label>
+        <input id="login-username" name="username" tuiAutoFocus tuiInput [(ngModel)]="username" />
+    </tui-textfield>
+    <tui-textfield>
+        <label tuiLabel>{{ t('loginModal.password') }}</label>
+        <input id="login-password" name="password" type="password" tuiInput [(ngModel)]="password" />
+    </tui-textfield>
+    <footer>
+        <div class="footer-row">
+            @if (timerService.isActive('login')) {
+            <div class="timer-text">
+                {{ t('loginModal.try-again', { seconds: timerService.getRemaining('login') / 1000 | number:'1.0-0' }) }}
+            </div>
+            }
+            <div class="footer-buttons">
+                <button appearance="secondary" tuiButton type="button" (click)="context.$implicit.complete()">
+                    {{ t('loginModal.cancel') }}
+                </button>
+                <button [disabled]="timerService.isActive('login')" tuiButton (click)="login()">
+                    {{ t('loginModal.login') }}
+                </button>
+            </div>
+        </div>
+    </footer>
+</form>

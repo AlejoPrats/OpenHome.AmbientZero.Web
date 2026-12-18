@@ -1,0 +1,129 @@
+.driver-active .driver-popover {
+  background-color: var(--tui-background-elevation-2);
+  color: var(--tui-text-primary);
+  border: 1px solid var(--tui-border-normal);
+  border-radius: var(--tui-radius-m);
+  box-shadow: var(--tui-shadow-popup);
+}
+
+.driver-active .driver-popover.tour-popover-centered {
+  inset: 50% auto auto 50% !important;
+  transform: translate(-50%, -50%);
+}
+
+.driver-active .driver-popover:not(:has(#driver-angular-host)) {
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+}
+
+.driver-active .driver-popover:not(:has(#driver-angular-host)) :is(.driver-popover-title, .driver-popover-description) {
+  width: 0;
+  min-width: 100%;
+}
+
+.driver-active .driver-popover * {
+  font-family: var(--tui-typography-family-text);
+}
+
+.driver-active .driver-popover-title {
+  font: var(--tui-typography-heading-h6);
+}
+
+.driver-active .driver-popover-description {
+  font: var(--tui-typography-body-s);
+}
+
+.driver-active .driver-popover-arrow-side-left {
+  border-left-color: var(--tui-background-elevation-2);
+}
+
+.driver-active .driver-popover-arrow-side-right {
+  border-right-color: var(--tui-background-elevation-2);
+}
+
+.driver-active .driver-popover-arrow-side-top {
+  border-top-color: var(--tui-background-elevation-2);
+}
+
+.driver-active .driver-popover-arrow-side-bottom {
+  border-bottom-color: var(--tui-background-elevation-2);
+}
+
+.driver-active .driver-popover-footer {
+  gap: 1.5rem;
+}
+
+.driver-active .driver-popover-navigation-btns {
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.driver-active .onboarding-popover-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.driver-active .onboarding-popover-navigation-buttons {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.driver-active .driver-popover-footer-btn,
+.driver-active .onboarding-popover-footer-button {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-block;
+  cursor: pointer;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--tui-radius-s);
+  background-color: var(--tui-background-neutral-2);
+  color: var(--tui-text-primary);
+  font: var(--tui-typography-ui-s);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.driver-active .driver-popover-footer-btn:hover,
+.driver-active .onboarding-popover-footer-button:hover {
+  background-color: var(--tui-background-neutral-2-hover);
+}
+
+.driver-active .driver-popover-next-btn,
+.driver-active .onboarding-popover-primary-button {
+  background-color: var(--tui-background-accent-1);
+  color: var(--tui-text-primary-on-accent-1);
+}
+
+.driver-active .driver-popover-next-btn:hover,
+.driver-active .onboarding-popover-primary-button:hover {
+  background-color: var(--tui-background-accent-1-hover);
+}
+
+.driver-active .driver-popover-footer-btn:focus-visible,
+.driver-active .onboarding-popover-footer-button:focus-visible {
+  outline: 2px solid var(--tui-border-focus);
+  outline-offset: 1px;
+}
+
+.driver-active .driver-popover-footer-btn:disabled,
+.driver-active .onboarding-popover-footer-button:disabled {
+  cursor: not-allowed;
+  opacity: var(--tui-disabled-opacity);
+}
+
+.driver-active tui-popups {
+  z-index: 1000000001;
+}
+
+.driver-active tui-popups * {
+  pointer-events: auto;
+}
+
+.driver-active tui-popups tui-scroll-controls {
+  pointer-events: none;
+}
+
+.driver-active .driver-popover:has(app-time-zone-selector, app-password-change) {
+  min-width: 400px;
+}

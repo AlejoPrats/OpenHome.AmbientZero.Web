@@ -1,0 +1,5 @@
+{
+    "server-description": "This option will fetch the latest version available on the remote server of OpenHomeProject, this action will execute without respecting versions or anything, so proceed with caution",
+    "cancel": "Cancel",
+    "update": "Update"
+}

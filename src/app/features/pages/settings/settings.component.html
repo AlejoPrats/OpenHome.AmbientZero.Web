@@ -1,0 +1,53 @@
+<div *transloco="let t">
+    @if(applicationSettings(); as applicationSettings)
+    {
+    <span style="left: 0;">
+        <h1>{{t('settings.basic-settings')}}</h1>
+    </span>
+    <div class="flex-table-form">
+        <div class="table-row-form header-form">
+            <div>
+                {{t('settings.timezone')}}
+            </div>
+        </div>
+        <div class="table-row-form">
+            <div class="cell-title">
+                {{t('settings.select-timezone')}}
+            </div>
+            <div class="cell-field">
+                <app-time-zone-selector [showTitle]="false" [selectedTimezone]="applicationSettings.timeZone"
+                    (valueChanged)="setTimeZone($event)" style="width: 100%;"></app-time-zone-selector>
+            </div>
+        </div>
+    </div>
+    <div class="flex-table-form">
+        <div class="table-row-form header-form">
+            <div>
+                {{t('settings.display-unit')}}
+            </div>
+        </div>
+        <div class="table-row-form">
+            <div class="cell-title">
+                {{t('settings.select-display-unit')}}
+            </div>
+            <div class="cell-field">
+                <app-unit-selector [selectedUnit]="applicationSettings.displayUnit"
+                    (valueChanged)="setTemperatureUnit($event)" style="width: 400px"></app-unit-selector>
+            </div>
+        </div>
+    </div>
+    <div class="flex-table-form">
+        <div class="table-row-form header-form">
+            <div>{{t('settings.tour')}}</div>
+            <div class="table-top-controls">
+                <button size="m" (click)="takeTour()" tuiButton>{{t('settings.take-the-tour')}}</button>
+            </div>
+        </div>
+    </div>
+    <footer class="advancedSettings">
+        <button size="m" tuiButton [disabled]="saveButtonDisabled()" (click)="saveSettings()">
+            {{t('settings.save')}}
+        </button>
+    </footer>
+    }
+</div>

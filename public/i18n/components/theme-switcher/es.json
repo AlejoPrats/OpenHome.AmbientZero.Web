@@ -1,0 +1,6 @@
+{
+    "light": "Claro",
+    "auto": "Sistema",
+    "dark": "Oscuro",
+    "theme": "Tema {{name}}"
+}

@@ -1,0 +1,122 @@
+<div *transloco="let t">
+    <span style="left: 0;">
+        <h1>{{t('sensor-list.sensors')}}</h1>
+    </span>
+    @if(sensorList(); as sensors)
+    {
+    <div style="display: flex; flex-direction: row-reverse; margin-bottom: 15px;">
+        <button appearance="primary" iconStart="@tui.chevron-left" size="m" tuiButton tuiDropdownAlign="end"
+            type="button" [tuiAppearanceState]="openDropDown ? 'active' : null" [tuiDropdown]="dropdown"
+            [tuiDropdownSided]="true" [(tuiDropdownOpen)]="openDropDown">
+            {{t('sensor-list.sensors-display-options')}}
+        </button>
+        <ng-template #dropdown let-close>
+            <tui-data-list>
+                <button tuiOption [iconStart]="showRawBatteryReadings ? '@tui.check' : null" type="button"
+                    (click)="toggleRawBattery()">
+                    {{t('sensor-list.show-raw-battery-readings')}}
+                </button>
+                <button tuiOption [iconStart]="showHiddenSensors ? '@tui.check' : null" type="button"
+                    (click)="toggleHiddenSensors()">
+                    {{t('sensor-list.show-hidden-sensors')}}
+                </button>
+                <button tuiOption [iconStart]="forceMerge ? '@tui.check' : null" type="button"
+                    (click)="toggleForceMerge()">
+                    {{t('sensor-list.force-merge')}}
+                </button>
+            </tui-data-list>
+        </ng-template>
+    </div>
+
+    <div class="table-scroll">
+        <table class="sensor-table">
+            <thead>
+                <tr>
+                    <th id="sensor-name" scope="col">{{t('sensor-list.sensor-name')}}</th>
+                    <th id="sensor-battery" scope="col">{{t('sensor-list.battery-remaining')}}</th>
+                    <th id="sensor-last-reading" scope="col">{{t('sensor-list.last-reading')}}</th>
+                    <th id="sensor-temperature" scope="col">{{t('sensor-list.temperature')}}</th>
+                    <th id="sensor-signaling" scope="col">{{t('sensor-list.signaling')}}</th>
+                    <th id="sensor-tendency" scope="col">{{t('sensor-list.tendency')}}</th>
+                    <th id="sensor-actions" scope="col">{{t('sensor-list.actions')}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (sensor of sensors; track sensor.id)
+                {
+                @if(!hiddenSensorsArray.includes(sensor.deviceId) || showHiddenSensors)
+                {
+                @let name = sensor.deviceVirtualName ?? sensor.deviceId;
+                <tr data-tour="sensor-info-row">
+                    <td>
+                        {{ name }}
+                        @if(sensor.isMigrated)
+                        {
+                        (*)
+                        }
+                    </td>
+                    <td>
+                        @if(showRawBatteryReadings)
+                        {
+                        {{sensor.rawADCReading}}
+                        }
+                        @else
+                        {
+                        {{ sensor.batteryPercentage }}%
+                        }
+                    </td>
+                    <td>{{ sensor.lastReadingTime | date:'dd-MM-yyyy HH:mm' }}</td>
+                    <td>{{ sensor.lastReadingValue | number:'1.1-1' }}</td>
+                    <td>{{ sensor.isSignaling }}</td>
+                    <td class="tendency">{{t(`sensor-list.${sensor.temperatureTendency ?? 'Stable'}`)}}</td>
+                    <td class="actions">
+                        <div class="action-list">
+                            <a appearance="flat-grayscale" iconStart="@tui.pencil" size="s" tuiIconButton
+                                data-tour="sensor-edit" [routerLink]="['/sensorDetail', sensor.id]">
+                                {{t('sensor-list.edit-sensor', { name })}}
+                            </a>
+                            <app-icon aria-hidden="true" data-tour="sensor-chart" [name]="IconName.Chart"
+                                size="medium" />
+                            @if(hiddenSensorsArray.includes(sensor.deviceId))
+                            {
+                            <button appearance="flat-grayscale" iconStart="@tui.eye" size="s" tuiIconButton type="button"
+                                data-tour="sensor-hide" (click)="unHideSensor(sensor.deviceId)">
+                                {{t('sensor-list.unhide-sensor', { name })}}
+                            </button>
+                            }
+                            @else
+                            {
+                            <button appearance="flat-grayscale" iconStart="@tui.eye-off" size="s" tuiIconButton type="button"
+                                data-tour="sensor-hide" (click)="hideSensor(sensor.deviceId)">
+                                {{t('sensor-list.hide-sensor', { name })}}
+                            </button>
+                            }
+                            <app-icon aria-hidden="true" data-tour="sensor-cog" [name]="IconName.Cog"
+                                size="medium" />
+                            @if(sensor.isMigrated || forceMerge)
+                            {
+                            <button appearance="flat-grayscale" iconStart="@tui.combine" size="s" tuiIconButton type="button"
+                                (click)="openMergeDialog(sensor.deviceId, name)">
+                                {{t('sensor-list.merge-sensor', { name })}}
+                            </button>
+                            }
+                            <button appearance="flat-grayscale" iconStart="@tui.trash" size="s" tuiIconButton type="button"
+                                data-tour="sensor-delete" (click)="openDeleteDialog(sensor.id)">
+                                {{t('sensor-list.delete-sensor', { name })}}
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                }
+                }
+                @if(sensors.length === 0)
+                {
+                <tr>
+                    <td class="empty" colspan="7">{{t('sensor-list.no-sensor-message')}}</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    }
+</div>

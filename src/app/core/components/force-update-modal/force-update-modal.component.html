@@ -1,0 +1,28 @@
+<ng-container *transloco="let t">
+    <app-nav-bar [tabs]="tabs" (activeItemIndexChange)="onTabChange($event)">
+    </app-nav-bar>
+    <div class="force-update-container">
+        @if(showFileUpload)
+        {
+        <div>
+            <app-file-upload #fileUpload [acceptedFiles]="['zip']" uploadType="ForceUpdate" [referenceId]="this.context.data" (fileChanged)="fileChanged($event)" />
+        </div>
+        }
+        @else
+        {
+        <div>
+            {{ t('forceUpdate.server-description') }}
+        </div>
+        }
+    </div>
+    <footer>
+        <div class="footer-buttons">
+            <button appearance="secondary" tuiButton type="button" (click)="context.$implicit.complete()">
+                {{ t('forceUpdate.cancel') }}
+            </button>
+            <button tuiButton (click)="submit()" [disabled]="showFileUpload && !response.hasFile">
+                {{ t('forceUpdate.update') }}
+            </button>
+        </div>
+    </footer>
+</ng-container>
