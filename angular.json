@@ -63,10 +63,7 @@
               },
               "src/version.json"
             ],
-            "styles": [
-              "node_modules/@taiga-ui/styles/taiga-ui-theme.less",
-              "src/styles.less"
-            ]
+            "styles": ["node_modules/@taiga-ui/styles/taiga-ui-theme.less", "src/styles.less"]
           },
           "configurations": {
             "production": {
@@ -88,6 +85,27 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "demo": {
+              "fileReplacements": [
+                {
+                  "replace": "src/app/core/providers/demo.provider.ts",
+                  "with": "src/demo/demo.provider.ts"
+                }
+              ],
+              "outputPath": "dist/demo",
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "750kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "5kB",
+                  "maximumError": "8kB"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -101,6 +119,9 @@
             "development": {
               "buildTarget": "OpenHome.AmbientZero.Web:build:development",
               "proxyConfig": "proxy.conf.json"
+            },
+            "demo": {
+              "buildTarget": "OpenHome.AmbientZero.Web:build:development,demo"
             }
           },
           "defaultConfiguration": "development"
@@ -115,11 +136,7 @@
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
-            "lintFilePatterns": [
-              "src/**/*.ts",
-              "src/**/*.html",
-              "e2e/**/*.ts"
-            ]
+            "lintFilePatterns": ["src/**/*.ts", "src/**/*.html", "e2e/**/*.ts"]
           }
         }
       }

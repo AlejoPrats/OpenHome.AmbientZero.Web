@@ -57,6 +57,8 @@ jobs:
         uses: ./.github/actions/setup-deps
       - name: Run build
         run: pnpm build
+      - name: Check the production build has no demo code
+        run: '! grep -rq demo_backend dist/OpenHome.AmbientZero.Web/browser'
 
   e2e:
     runs-on: ubuntu-latest

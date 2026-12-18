@@ -1,0 +1,7 @@
+<aside *transloco="let t" class="demo-banner" [attr.aria-label]="t('demo-label')">
+  <strong>{{ t('demo-label') }}</strong>
+  <span>{{ t('demo-description') }}</span>
+  <button appearance="secondary" size="xs" tuiButton type="button" (click)="reset()">
+    {{ t('demo-reset') }}
+  </button>
+</aside>

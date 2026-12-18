@@ -1,11 +1,11 @@
 import { test as base } from '@playwright/test';
 
-import { MockApi } from './mock-api';
+import { E2eBackend } from './e2e-backend';
 
-export const test = base.extend<{ api: MockApi }>({
+export const test = base.extend<{ api: E2eBackend }>({
   api: [
     async ({ page }, use) => {
-      const api = new MockApi(page);
+      const api = new E2eBackend(page);
       await api.install();
       await use(api);
     },

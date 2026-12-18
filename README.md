@@ -60,6 +60,23 @@ pnpm build
 The output lands in `dist/open-home.ambient-zero.web/browser/`.  
 Copy that directory's contents to the document root of your HTTP server.
 
+### Build the demo
+
+```bash
+pnpm build:demo
+```
+
+The demo is a separate build that runs without the API or a database, for testers or a demo
+page on a website. Every API call is answered in the browser by the same mock backend the
+end-to-end tests use, and changes are kept in that browser's local storage. Any username and
+password signs in, the first visit starts with the onboarding, and a Demo banner offers to reset
+the sample data.
+
+The output lands in `dist/demo/browser/`. Deploy it like the production build, at the root of
+the demo site (for example a `demo.` subdomain). The production build is unchanged: the demo code
+is only swapped in by the `demo` configuration in `angular.json`, and CI fails if any of it
+reaches the production bundle.
+
 ### Configure the API proxy (development only)
 
 The file `proxy.conf.json` routes `/api/*` to the backend. Edit the `target` to point at your AmbientZero API instance:
@@ -128,7 +145,9 @@ src/
 | Command             | Description                                          |
 | ------------------- | ---------------------------------------------------- |
 | `pnpm start`        | Dev server at `http://localhost:4200` with API proxy |
+| `pnpm start:demo`   | Demo dev server at `http://localhost:4300`           |
 | `pnpm build`        | Production build                                     |
+| `pnpm build:demo`   | Demo build with a mocked API                         |
 | `pnpm test`         | Unit tests via Vitest (Angular build runner)         |
 | `pnpm lint`         | ESLint + Prettier checks                             |
 | `pnpm typecheck`    | Type-check the application, unit and e2e tests       |
@@ -175,17 +194,19 @@ pnpm exec playwright install chromium
 pnpm e2e
 ```
 
-| Folder         | Holds                                                     |
-| -------------- | --------------------------------------------------------- |
-| `e2e/specs/`   | One spec per feature                                      |
-| `e2e/pages/`   | Page objects for the layout and each view                 |
-| `e2e/support/` | The `test` fixture and the mocked API                     |
-| `e2e/mocks/`   | Mock responses built on the onboarding tour's sample data |
+| Folder          | Holds                                                                            |
+| --------------- | -------------------------------------------------------------------------------- |
+| `e2e/specs/`    | One spec per feature                                                             |
+| `e2e/pages/`    | Page objects for the layout and each view                                        |
+| `e2e/support/`  | The `test` fixture and the Playwright adapter for the mocked API                 |
+| `src/mock-api/` | The shared mock backend and its data, built on the onboarding tour's sample data |
 
-- The mocked API serves copies of the onboarding fixtures in
+- The mocked API answers every request from `src/mock-api/mock-backend.ts`, which keeps changes in
+  memory the way the real API saves them. It serves copies of the onboarding fixtures in
   `src/app/core/components/onboarding/fixtures`. Specs read expected values from the mock instead
   of repeating them, so changing a fixture does not break the suite.
-- Data only the tests need lives in `e2e/mocks/`; never change a fixture for a test.
+- Data the onboarding fixtures don't cover lives in `src/mock-api/api-mocks.ts`; never change a fixture
+  for a test. The app never imports `src/mock-api/`, so none of it reaches the production bundle.
 
 ### Linting
 

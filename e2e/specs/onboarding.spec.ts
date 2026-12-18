@@ -1,6 +1,6 @@
 import { SensorInformationResponse } from 'app/shared/interfaces/sensor-information-response';
 
-import { ApiMocks } from '../mocks/api-data';
+import { ApiMocks } from 'mock-api/api-mocks';
 import { expect, test } from '../support/test';
 import { Tour } from '../pages/tour';
 import { SiteLayout } from '../pages/site-layout';

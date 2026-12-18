@@ -1,3 +1,6 @@
 {
-    "login-title": "请输入你的登录凭据"
+    "login-title": "请输入你的登录凭据",
+    "demo-label": "演示应用：",
+    "demo-description": "示例数据，仅保存在此浏览器中。任意用户名和密码均可登录。",
+    "demo-reset": "重置"
 }
