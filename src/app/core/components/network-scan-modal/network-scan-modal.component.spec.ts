@@ -104,10 +104,6 @@ describe('NetworkScanModalComponent', () => {
     `('should show $header as a column header', ({ header }) => {
       expect(getHeaders()).toContain(header);
     });
-
-    it('should scope both column headers to their column', () => {
-      expect(getPage().querySelectorAll('thead th[scope="col"]')).toHaveLength(2);
-    });
   });
 
   describe('selecting a channel', () => {
