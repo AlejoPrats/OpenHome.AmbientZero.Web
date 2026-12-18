@@ -73,54 +73,61 @@
                 </div>
                 <div class="table-row-form">
                     <div class="cell-container table-scroll">
-                        <div class="flex-table">
-                            <div class="table-row header">
-                                <div class="cell">
-                                    {{ t('generalSettings.module-name') }}
-                                </div>
-                                <div class="cell">
-                                    {{ t('generalSettings.local-version') }}
-                                </div>
-                                <div class="cell">
-                                    {{ t('generalSettings.remote-version') }}
-                                </div>
-                                <div class="cell">
-                                    {{ t('generalSettings.last-updated') }}
-                                </div>
-                                @if(showUpdateColumn() || isForceUpdateEnabled)
-                                {
-                                <div class="cell">
-                                    {{ t('generalSettings.update') }}
-                                </div>
-                                }
-                            </div>
-                            @for(version of versionList(); track version; let i = $index)
-                            {
-                            <div class="table-row">
-                                <div class="cell">
-                                    {{version.name}}
-                                </div>
-                                <div class="cell">
-                                    {{version.localVersion}}
-                                </div>
-                                <div class="cell">
-                                    {{version.remoteVersion}}
-                                </div>
-                                <div class="cell">
-                                    {{version.lastUpdated | date:'dd-MM-yyyy HH:mm'}}
-                                </div>
-                                @if(showUpdateColumn() || isForceUpdateEnabled)
-                                {
-                                <div class="cell">
-                                    @if(isRemoteGreater(version.localVersion,version.remoteVersion) || isForceUpdateEnabled)
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">
+                                        {{ t('generalSettings.module-name') }}
+                                    </th>
+                                    <th scope="col">
+                                        {{ t('generalSettings.local-version') }}
+                                    </th>
+                                    <th scope="col">
+                                        {{ t('generalSettings.remote-version') }}
+                                    </th>
+                                    <th scope="col">
+                                        {{ t('generalSettings.last-updated') }}
+                                    </th>
+                                    @if(showUpdateColumn() || isForceUpdateEnabled)
                                     {
-                                    <tui-icon icon="@tui.arrow-big-up" (click)="updateModule(version.id)" />
+                                    <th scope="col">
+                                        {{ t('generalSettings.update') }}
+                                    </th>
                                     }
-                                </div>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for(version of versionList(); track version; let i = $index)
+                                {
+                                <tr>
+                                    <td>
+                                        {{version.name}}
+                                    </td>
+                                    <td>
+                                        {{version.localVersion}}
+                                    </td>
+                                    <td>
+                                        {{version.remoteVersion}}
+                                    </td>
+                                    <td>
+                                        {{version.lastUpdated | date:'dd-MM-yyyy HH:mm'}}
+                                    </td>
+                                    @if(showUpdateColumn() || isForceUpdateEnabled)
+                                    {
+                                    <td>
+                                        @if(isRemoteGreater(version.localVersion,version.remoteVersion) || isForceUpdateEnabled)
+                                        {
+                                        <button appearance="flat-grayscale" iconStart="@tui.arrow-big-up" size="s" tuiIconButton
+                                            type="button" (click)="updateModule(version.id)">
+                                            {{ t('generalSettings.update-module', { name: version.name }) }}
+                                        </button>
+                                        }
+                                    </td>
+                                    }
+                                </tr>
                                 }
-                            </div>
-                            }
-                        </div>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>

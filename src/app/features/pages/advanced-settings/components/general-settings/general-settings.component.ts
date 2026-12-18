@@ -6,7 +6,6 @@ import {
   TuiTextfieldComponent,
   TuiHintDirective,
   TuiNotificationService,
-  TuiIcon,
 } from '@taiga-ui/core';
 import { TuiInputNumber, TuiSwitch } from '@taiga-ui/kit';
 import { GeneralSettingsResponse } from '../../../../../shared/interfaces/general-settings-response';
@@ -35,7 +34,6 @@ import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/tran
     TuiInputNumber,
     TuiHintDirective,
     DatePipe,
-    TuiIcon,
     TranslocoModule,
   ],
   providers: [provideTranslocoScope({ scope: 'pages/general-settings', alias: 'generalSettings' })],

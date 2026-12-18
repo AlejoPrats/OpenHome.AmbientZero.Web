@@ -13,6 +13,7 @@
     "remote-version": "远程版本",
     "last-updated": "最近更新",
     "update": "更新",
+    "update-module": "更新 {{name}}",
     "backup-options": "备份选项",
     "export": "导出",
     "import": "导入",
