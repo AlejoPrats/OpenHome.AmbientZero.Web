@@ -3,7 +3,7 @@ import { Mock, vi } from 'vitest';
 
 import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
 import { DemoBackend } from './demo-backend';
-import { DEMO_RELOAD, DemoBannerComponent } from './demo-banner.component';
+import { DemoBannerComponent } from './demo-banner.component';
 
 describe('DemoBannerComponent', () => {
   let fixture: ComponentFixture<DemoBannerComponent>;
@@ -16,17 +16,19 @@ describe('DemoBannerComponent', () => {
   beforeEach(async () => {
     reset = vi.fn();
     reload = vi.fn();
+    vi.stubGlobal('location', { reload });
 
     await TestBed.configureTestingModule({
       imports: [DemoBannerComponent, getTranslationModuleMock()],
-      providers: [
-        { provide: DemoBackend, useValue: { reset } },
-        { provide: DEMO_RELOAD, useValue: reload },
-      ],
+      providers: [{ provide: DemoBackend, useValue: { reset } }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(DemoBannerComponent);
     fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
   });
 
   it('should create', () => {
