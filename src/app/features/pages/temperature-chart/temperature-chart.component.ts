@@ -1,3 +1,4 @@
+import { TourTarget } from 'app/core/components/onboarding/models/tour-target';
 import { ChangeDetectionStrategy, Component, inject, signal, OnInit } from '@angular/core';
 import { NgxEchartsModule } from 'ngx-echarts';
 import { ThemeService } from '../../../core/services/theme.service';
@@ -38,6 +39,7 @@ import { TourTargetDirective } from 'app/core/components/onboarding/directives/t
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TemperatureChartComponent implements OnInit {
+  protected readonly TourTarget = TourTarget;
   readonly theme = inject(ThemeService);
   private readonly route = inject(ActivatedRoute);
   protected readonly additionalPageInformationService = inject(AdditionalPageInformationService);

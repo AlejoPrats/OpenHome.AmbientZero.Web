@@ -1,3 +1,4 @@
+import { TourTarget } from 'app/core/components/onboarding/models/tour-target';
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
@@ -44,6 +45,7 @@ import { TourTargetDirective } from 'app/core/components/onboarding/directives/t
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GeneralSettingsComponent {
+  protected readonly TourTarget = TourTarget;
   protected data = input.required<GeneralSettingsResponse>();
   protected versionList = signal<VersionResponse[] | null>(null);
   protected isForceUpdateEnabled: boolean = false;
