@@ -13,6 +13,7 @@
     "remote-version": "Version distante",
     "last-updated": "Dernière mise à jour",
     "update": "Mettre à jour",
+    "update-module": "Mettre à jour {{name}}",
     "backup-options": "Options de sauvegarde",
     "export": "Exporter",
     "import": "Importer",
