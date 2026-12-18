@@ -30,14 +30,14 @@
         <button iconStart="@tui.home" tuiAsideItem type="button">{{ t('siteLayout.home') }}</button>
       </header>
       @for (link of links; track link.path) {
-      <a tuiAsideItem [appTourTarget]="link.tourTarget" [iconStart]="link.icon" [routerLink]="link.path"
+      <a tuiAsideItem [attr.data-tour]="link.tourTarget" [iconStart]="link.icon" [routerLink]="link.path"
         [attr.aria-current]="isCurrent(link.path) ? 'page' : null" (click)="closeMenu()">
         {{ t(link.label) }}
       </a>
       }
     </nav>
     <footer>
-      <button [appTourTarget]="TourTarget.NavHelp" [routerLink]="['help']" iconStart="@tui.help-circle" tuiAsideItem type="button">
+      <button [attr.data-tour]="TourTarget.NavHelp" [routerLink]="['help']" iconStart="@tui.help-circle" tuiAsideItem type="button">
         {{ t('siteLayout.help') }}
       </button>
       <button class="sidebar-toggle" tuiAsideItem type="button"

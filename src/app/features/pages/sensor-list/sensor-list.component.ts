@@ -31,7 +31,6 @@ import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/tran
 import { PolymorpheusComponent } from '@taiga-ui/polymorpheus';
 import { MergeSensorsModalComponent } from 'app/shared/components/merge-sensors-modal/merge-sensors-modal.component';
 import { MergeSensors } from 'app/shared/models/merge-sensors';
-import { TourTargetDirective } from 'app/core/components/onboarding/directives/tour-target.directive';
 
 const AUTO_REFRESH_MS = 20 * 60 * 1000;
 
@@ -47,7 +46,6 @@ const AUTO_REFRESH_MS = 20 * 60 * 1000;
     TuiDataList,
     TuiDropdown,
     TranslocoModule,
-    TourTargetDirective,
   ],
   providers: [provideTranslocoScope({ scope: 'pages/sensor-list', alias: 'sensor-list' })],
   templateUrl: './sensor-list.component.html',
