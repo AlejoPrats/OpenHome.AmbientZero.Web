@@ -1,4 +1,4 @@
-import { TourTarget } from 'app/core/components/onboarding/models/tour-target';
+import { TourTarget, tourTargetSelector } from 'app/core/components/onboarding/models/tour-target';
 import { Component, DestroyRef, inject } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
@@ -235,7 +235,7 @@ describe('OnboardingService', () => {
       it('should describe each step to the tour', () => {
         expect(startedOptions().steps).toMatchObject([
           {
-            element: '[data-tour="nav-help"]',
+            element: tourTargetSelector(TourTarget.NavHelp),
             side: 'right',
             canInteract: false,
             keyboardControl: true,
