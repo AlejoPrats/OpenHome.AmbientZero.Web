@@ -20,7 +20,6 @@ import { NotificationService } from 'app/core/services/notification-service.serv
 import { SystemService } from 'app/shared/services/system.service';
 import { PolymorpheusComponent } from '@taiga-ui/polymorpheus';
 import { NetworkScanModalComponent } from 'app/core/components/network-scan-modal/network-scan-modal.component';
-import { TourTargetDirective } from 'app/core/components/onboarding/directives/tour-target.directive';
 
 @Component({
   selector: 'app-network-settings',
@@ -38,7 +37,6 @@ import { TourTargetDirective } from 'app/core/components/onboarding/directives/t
     TuiIcon,
     TuiHintDirective,
     TranslocoModule,
-    TourTargetDirective,
   ],
   providers: [provideTranslocoScope('pages/network-settings')],
   templateUrl: './network-settings.component.html',

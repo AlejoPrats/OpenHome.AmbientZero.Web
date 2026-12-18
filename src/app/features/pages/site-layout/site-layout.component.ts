@@ -17,7 +17,6 @@ import { LocalStorageService } from 'app/core/services/local-storage.service';
 import { LanguageService } from 'app/core/services/language.service';
 import { LoginService } from 'app/core/services/login.service';
 import { NotificationService } from 'app/core/services/notification-service.service';
-import { TourTargetDirective } from 'app/core/components/onboarding/directives/tour-target.directive';
 import { TourTarget } from 'app/core/components/onboarding/models/tour-target';
 
 interface NavigationLink {
@@ -42,7 +41,6 @@ interface NavigationLink {
     RouterLink,
     RouterOutlet,
     TranslocoModule,
-    TourTargetDirective,
     ThemeSwitcherComponent,
     LanguageSelectorComponent,
   ],
