@@ -44,7 +44,7 @@ describe('TourDriverService', () => {
     options = {
       steps: [
         {
-          element: '#nav-help',
+          element: '[data-tour="nav-help"]',
           title: 'Title',
           description: 'Description',
           side: 'right',
@@ -115,7 +115,7 @@ describe('TourDriverService', () => {
     it('should place each step next to its element', () => {
       expect(config().steps).toMatchObject([
         {
-          element: '#nav-help',
+          element: '[data-tour="nav-help"]',
           disableActiveInteraction: true,
           popover: { title: 'Title', description: 'Description', side: 'right' },
         },

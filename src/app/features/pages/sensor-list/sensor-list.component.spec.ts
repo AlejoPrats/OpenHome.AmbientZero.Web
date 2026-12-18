@@ -188,6 +188,25 @@ describe('SensorList', () => {
     });
   });
 
+  describe('onboarding tour targets', () => {
+    beforeEach(() => {
+      showSensors([sensor]);
+    });
+
+    it.each`
+      column
+      ${'sensor-name'}
+      ${'sensor-battery'}
+      ${'sensor-last-reading'}
+      ${'sensor-temperature'}
+      ${'sensor-signaling'}
+      ${'sensor-tendency'}
+      ${'sensor-actions'}
+    `('should name the $column column for the tour', ({ column }) => {
+      expect(getPage().querySelector(`table thead th[data-tour="${column}"]`)).not.toBeNull();
+    });
+  });
+
   describe('row actions', () => {
     it.each`
       label

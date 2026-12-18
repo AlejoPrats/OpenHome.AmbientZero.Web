@@ -17,9 +17,11 @@ import { LocalStorageService } from 'app/core/services/local-storage.service';
 import { LanguageService } from 'app/core/services/language.service';
 import { LoginService } from 'app/core/services/login.service';
 import { NotificationService } from 'app/core/services/notification-service.service';
+import { TourTargetDirective } from 'app/core/components/onboarding/directives/tour-target.directive';
+import { TourTarget } from 'app/core/components/onboarding/models/tour-target';
 
 interface NavigationLink {
-  id: string;
+  tourTarget: TourTarget;
   path: string;
   icon: string;
   label: string;
@@ -40,6 +42,7 @@ interface NavigationLink {
     RouterLink,
     RouterOutlet,
     TranslocoModule,
+    TourTargetDirective,
     ThemeSwitcherComponent,
     LanguageSelectorComponent,
   ],
@@ -78,20 +81,20 @@ export class SiteLayoutComponent {
   );
   protected readonly links: NavigationLink[] = [
     {
-      id: 'nav-temperature-chart',
+      tourTarget: 'nav-temperature-chart',
       path: '/chart',
       icon: '@tui.chart-no-axes-column-increasing',
       label: 'siteLayout.temperature-chart',
     },
-    { id: 'nav-sensors', path: '/list', icon: '@tui.gauge', label: 'siteLayout.sensors' },
+    { tourTarget: 'nav-sensors', path: '/list', icon: '@tui.gauge', label: 'siteLayout.sensors' },
     {
-      id: 'nav-basic-settings',
+      tourTarget: 'nav-basic-settings',
       path: '/settings',
       icon: '@tui.cog',
       label: 'siteLayout.basic-settings',
     },
     {
-      id: 'nav-advanced-settings',
+      tourTarget: 'nav-advanced-settings',
       path: '/advancedSettings',
       icon: '@tui.sliders',
       label: 'siteLayout.advanced-settings',

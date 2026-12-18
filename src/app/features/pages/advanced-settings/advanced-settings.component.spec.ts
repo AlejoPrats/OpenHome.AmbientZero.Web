@@ -75,4 +75,17 @@ describe('AdvancedSettingsComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  describe('onboarding tour targets', () => {
+    it.each`
+      tab
+      ${'advanced-settings-general-tab'}
+      ${'advanced-settings-network-tab'}
+      ${'advanced-settings-security-tab'}
+      ${'advanced-settings-users-tab'}
+      ${'advanced-settings-dashboard-tab'}
+    `('should name the $tab tab for the tour', ({ tab }) => {
+      expect(fixture.nativeElement.querySelector(`[data-tour="${tab}"]`)).not.toBeNull();
+    });
+  });
 });

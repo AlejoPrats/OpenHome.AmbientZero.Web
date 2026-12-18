@@ -35,7 +35,7 @@ export class AdvancedSettingsPage {
     this.accessPointPasswordField = main.getByRole('textbox', { name: 'Access Point Password' });
     this.accessPointSecurityField = main.getByRole('combobox', { name: 'AccessPoint Security' });
     this.protectionField = main
-      .locator('#advanced-settings-application-security-section')
+      .locator('[data-tour="advanced-settings-application-security-section"]')
       .getByRole('combobox');
     this.systemStatusHeadings = main.getByRole('heading', { level: 2 });
   }

@@ -68,4 +68,17 @@ describe('TemperatureChart', () => {
 
     expect(getChartTheme()).toBe('dark');
   });
+
+  it.each`
+    target
+    ${'chart-controls'}
+    ${'chart-previous-day'}
+    ${'chart-date-picker'}
+    ${'chart-next-day'}
+    ${'chart-canvas'}
+  `('should name the $target element for the tour', async ({ target }) => {
+    await createComponent();
+
+    expect(fixture.nativeElement.querySelector(`[data-tour="${target}"]`)).not.toBeNull();
+  });
 });
