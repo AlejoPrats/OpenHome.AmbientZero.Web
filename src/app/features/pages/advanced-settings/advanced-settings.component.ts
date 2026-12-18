@@ -1,3 +1,4 @@
+import { TourTarget } from 'app/core/components/onboarding/models/tour-target';
 import { Component, computed, inject, signal, ViewEncapsulation, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { TuiTabBar } from '@taiga-ui/addon-mobile';
@@ -54,7 +55,7 @@ export class AdvancedSettingsComponent implements OnInit {
     {
       id: 0,
       selectorId: 'advanced-settings-general-tab',
-      tourTarget: 'advanced-settings-general-tab',
+      tourTarget: TourTarget.AdvancedSettingsGeneralTab,
       label: 'navBar.general',
       icon: '@tui.cog',
       enabled: true,
@@ -62,7 +63,7 @@ export class AdvancedSettingsComponent implements OnInit {
     {
       id: 1,
       selectorId: 'advanced-settings-network-tab',
-      tourTarget: 'advanced-settings-network-tab',
+      tourTarget: TourTarget.AdvancedSettingsNetworkTab,
       label: 'navBar.network',
       icon: '@tui.router',
       enabled: true,
@@ -70,7 +71,7 @@ export class AdvancedSettingsComponent implements OnInit {
     {
       id: 2,
       selectorId: 'advanced-settings-security-tab',
-      tourTarget: 'advanced-settings-security-tab',
+      tourTarget: TourTarget.AdvancedSettingsSecurityTab,
       label: 'navBar.security',
       icon: '@tui.shield',
       enabled: true,
@@ -78,7 +79,7 @@ export class AdvancedSettingsComponent implements OnInit {
     {
       id: 3,
       selectorId: 'advanced-settings-users-tab',
-      tourTarget: 'advanced-settings-users-tab',
+      tourTarget: TourTarget.AdvancedSettingsUsersTab,
       label: 'navBar.users',
       icon: '@tui.user',
       enabled: false,
@@ -87,7 +88,7 @@ export class AdvancedSettingsComponent implements OnInit {
     {
       id: 4,
       selectorId: 'advanced-settings-dashboard-tab',
-      tourTarget: 'advanced-settings-dashboard-tab',
+      tourTarget: TourTarget.AdvancedSettingsDashboardTab,
       label: 'navBar.dashboard',
       icon: '@tui.layout-dashboard',
       enabled: false,

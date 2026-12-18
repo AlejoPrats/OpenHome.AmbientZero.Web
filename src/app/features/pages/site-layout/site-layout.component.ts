@@ -55,6 +55,7 @@ interface NavigationLink {
   },
 })
 export class SiteLayoutComponent {
+  protected readonly TourTarget = TourTarget;
   private readonly router = inject(Router);
   private readonly breadcrumbService = inject(BreadcrumbService);
   private readonly localStorageService = inject(LocalStorageService);
@@ -81,20 +82,25 @@ export class SiteLayoutComponent {
   );
   protected readonly links: NavigationLink[] = [
     {
-      tourTarget: 'nav-temperature-chart',
+      tourTarget: TourTarget.NavTemperatureChart,
       path: '/chart',
       icon: '@tui.chart-no-axes-column-increasing',
       label: 'siteLayout.temperature-chart',
     },
-    { tourTarget: 'nav-sensors', path: '/list', icon: '@tui.gauge', label: 'siteLayout.sensors' },
     {
-      tourTarget: 'nav-basic-settings',
+      tourTarget: TourTarget.NavSensors,
+      path: '/list',
+      icon: '@tui.gauge',
+      label: 'siteLayout.sensors',
+    },
+    {
+      tourTarget: TourTarget.NavBasicSettings,
       path: '/settings',
       icon: '@tui.cog',
       label: 'siteLayout.basic-settings',
     },
     {
-      tourTarget: 'nav-advanced-settings',
+      tourTarget: TourTarget.NavAdvancedSettings,
       path: '/advancedSettings',
       icon: '@tui.sliders',
       label: 'siteLayout.advanced-settings',

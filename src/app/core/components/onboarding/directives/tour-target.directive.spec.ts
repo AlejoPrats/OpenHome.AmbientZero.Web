@@ -1,12 +1,15 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TourTargetDirective } from './tour-target.directive';
+import { TourTarget } from '../models/tour-target';
 
 @Component({
   imports: [TourTargetDirective],
-  template: `<button appTourTarget="nav-help">Help</button>`,
+  template: `<button [appTourTarget]="TourTarget.NavHelp">Help</button>`,
 })
-class HostComponent {}
+class HostComponent {
+  protected readonly TourTarget = TourTarget;
+}
 
 describe('TourTargetDirective', () => {
   let element: HTMLElement;

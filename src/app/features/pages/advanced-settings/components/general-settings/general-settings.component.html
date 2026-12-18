@@ -3,7 +3,7 @@
     {
 
     <div class="info-block">
-        <span appTourTarget="advanced-settings-update-section">
+        <span [appTourTarget]="TourTarget.AdvancedSettingsUpdateSection">
             <div class="flex-table-form">
                 <div class="table-row-form header-form">
                     <div>
@@ -30,7 +30,7 @@
                 </div>
             </div>
         </span>
-        <span appTourTarget="advanced-settings-battery-section">
+        <span [appTourTarget]="TourTarget.AdvancedSettingsBatterySection">
             <div class="flex-table-form">
                 <div class="table-row-form header-form">
                     <div>{{ t('generalSettings.battery-settings') }}</div>
@@ -59,7 +59,7 @@
                 </div>
             </div>
         </span>
-        <span appTourTarget="advanced-settings-version-section">
+        <span [appTourTarget]="TourTarget.AdvancedSettingsVersionSection">
             <div class="flex-table-form">
                 <div class="table-row-form header-form">
                     <div>{{ t('generalSettings.version') }}</div>
@@ -133,7 +133,7 @@
             </div>
 
         </span>
-        <span appTourTarget="advanced-settings-backup-section">
+        <span [appTourTarget]="TourTarget.AdvancedSettingsBackupSection">
             <div class="flex-table-form">
                 <div class="table-row-form header-form">
                     <div>{{ t('generalSettings.backup-options') }}</div>

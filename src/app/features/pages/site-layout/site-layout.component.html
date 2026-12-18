@@ -37,7 +37,7 @@
       }
     </nav>
     <footer>
-      <button appTourTarget="nav-help" [routerLink]="['help']" iconStart="@tui.help-circle" tuiAsideItem type="button">
+      <button [appTourTarget]="TourTarget.NavHelp" [routerLink]="['help']" iconStart="@tui.help-circle" tuiAsideItem type="button">
         {{ t('siteLayout.help') }}
       </button>
       <button class="sidebar-toggle" tuiAsideItem type="button"
