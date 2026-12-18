@@ -37,7 +37,8 @@ describe('NetworkSettingsComponent', () => {
 
   it('should mark the access point section for the onboarding tour', () => {
     expect(
-      fixture.nativeElement.querySelector('#advanced-settings-ap-section')?.textContent,
+      fixture.nativeElement.querySelector('[data-tour="advanced-settings-ap-section"]')
+        ?.textContent,
     ).toContain('pagesNetworkSettings.title');
   });
 });

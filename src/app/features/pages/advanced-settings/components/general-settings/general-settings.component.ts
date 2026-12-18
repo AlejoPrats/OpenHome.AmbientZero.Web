@@ -22,6 +22,7 @@ import { LoadingService } from 'app/core/services/loading.service';
 import { ExportDownloadModalComponent } from 'app/core/components/export-download-modal/export-download-modal.component';
 import { ImportModalComponent } from 'app/core/components/import-modal/import-modal.component';
 import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
+import { TourTargetDirective } from 'app/core/components/onboarding/directives/tour-target.directive';
 
 @Component({
   selector: 'app-general-settings',
@@ -35,6 +36,7 @@ import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/tran
     TuiHintDirective,
     DatePipe,
     TranslocoModule,
+    TourTargetDirective,
   ],
   providers: [provideTranslocoScope({ scope: 'pages/general-settings', alias: 'generalSettings' })],
   templateUrl: './general-settings.component.html',

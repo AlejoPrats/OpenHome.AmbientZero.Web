@@ -16,6 +16,7 @@ import { EMPTY_ECHARTS_OPTION } from './constants/empty-echarts-option.constant'
 import { BreadcrumbService } from '../../../core/services/breadcrumb.service';
 import { AdditionalPageInformationService } from '../../../core/services/additional-page-information.service';
 import { provideTranslocoScope, TranslocoModule } from '@jsverse/transloco';
+import { TourTargetDirective } from 'app/core/components/onboarding/directives/tour-target.directive';
 
 @Component({
   selector: 'app-temperature-chart',
@@ -27,6 +28,7 @@ import { provideTranslocoScope, TranslocoModule } from '@jsverse/transloco';
     TuiButton,
     NgxEchartsModule,
     TranslocoModule,
+    TourTargetDirective,
   ],
   providers: [
     provideTranslocoScope({ scope: 'pages/temperature-chart', alias: 'temperature-chart' }),

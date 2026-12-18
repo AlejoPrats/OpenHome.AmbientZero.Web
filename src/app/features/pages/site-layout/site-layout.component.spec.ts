@@ -81,9 +81,11 @@ describe('SiteLayout', () => {
   });
 
   it('should keep every navigation item reachable by the onboarding tour', () => {
-    const ids = Array.from(element.querySelectorAll('[tuiAsideItem][id]'), (item) => item.id);
+    const targets = Array.from(element.querySelectorAll('[tuiAsideItem][data-tour]'), (item) =>
+      item.getAttribute('data-tour'),
+    );
 
-    expect(ids).toEqual([
+    expect(targets).toEqual([
       'nav-temperature-chart',
       'nav-sensors',
       'nav-basic-settings',
@@ -125,7 +127,7 @@ describe('SiteLayout', () => {
   it('should close the menu when a navigation link is clicked', async () => {
     await openMenu();
 
-    element.querySelector<HTMLAnchorElement>('#nav-sensors')!.click();
+    element.querySelector<HTMLAnchorElement>('[data-tour="nav-sensors"]')!.click();
     await fixture.whenStable();
 
     expect(menu().classList).not.toContain('open');
@@ -176,7 +178,7 @@ describe('SiteLayout', () => {
 
     const current = element.querySelector('[aria-current="page"]');
 
-    expect(current?.id).toBe('nav-sensors');
+    expect(current?.getAttribute('data-tour')).toBe('nav-sensors');
   });
 
   it('should show the breadcrumbs and the page information', async () => {
