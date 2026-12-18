@@ -1,3 +1,4 @@
+import { TourTarget, tourTargetSelector } from 'app/core/components/onboarding/models/tour-target';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { provideTaiga, TuiNotificationService } from '@taiga-ui/core';
@@ -74,5 +75,18 @@ describe('AdvancedSettingsComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  describe('onboarding tour targets', () => {
+    it.each`
+      tab
+      ${TourTarget.AdvancedSettingsGeneralTab}
+      ${TourTarget.AdvancedSettingsNetworkTab}
+      ${TourTarget.AdvancedSettingsSecurityTab}
+      ${TourTarget.AdvancedSettingsUsersTab}
+      ${TourTarget.AdvancedSettingsDashboardTab}
+    `('should name the $tab tab for the tour', ({ tab }) => {
+      expect(fixture.nativeElement.querySelector(tourTargetSelector(tab))).not.toBeNull();
+    });
   });
 });

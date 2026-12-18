@@ -3,7 +3,7 @@
     {
 
     <div class="info-block">
-        <span id="advanced-settings-update-section">
+        <span [attr.data-tour]="TourTarget.AdvancedSettingsUpdateSection">
             <div class="flex-table-form">
                 <div class="table-row-form header-form">
                     <div>
@@ -30,7 +30,7 @@
                 </div>
             </div>
         </span>
-        <span id="advanced-settings-battery-section">
+        <span [attr.data-tour]="TourTarget.AdvancedSettingsBatterySection">
             <div class="flex-table-form">
                 <div class="table-row-form header-form">
                     <div>{{ t('generalSettings.battery-settings') }}</div>
@@ -59,7 +59,7 @@
                 </div>
             </div>
         </span>
-        <span id="advanced-settings-vesrsion-section">
+        <span [attr.data-tour]="TourTarget.AdvancedSettingsVersionSection">
             <div class="flex-table-form">
                 <div class="table-row-form header-form">
                     <div>{{ t('generalSettings.version') }}</div>
@@ -126,7 +126,7 @@
             </div>
 
         </span>
-        <span id="advanced-settings-backup-section">
+        <span [attr.data-tour]="TourTarget.AdvancedSettingsBackupSection">
             <div class="flex-table-form">
                 <div class="table-row-form header-form">
                     <div>{{ t('generalSettings.backup-options') }}</div>

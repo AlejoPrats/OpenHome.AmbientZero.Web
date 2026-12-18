@@ -1,9 +1,10 @@
+import { TourTarget } from '../models/tour-target';
 import { APPLICATION_BASIC_SETTINGS_FIXTURE } from '../fixtures/application_basic_settings_fixture';
 import { OnboardingStep } from '../models/onboarding-step';
 
 export const ONBOARDING_BASIC_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   {
-    element: '#nav-temperature-chart',
+    target: TourTarget.NavTemperatureChart,
     title: 'temperature-chart',
     navigateTo: '/settings',
     data: APPLICATION_BASIC_SETTINGS_FIXTURE,
@@ -11,28 +12,28 @@ export const ONBOARDING_BASIC_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
     position: 'right',
   },
   {
-    element: '#nav-sensors',
+    target: TourTarget.NavSensors,
     title: 'sensors',
     navigateTo: '/settings',
     description: 'sensors-desc',
     position: 'right',
   },
   {
-    element: '#nav-basic-settings',
+    target: TourTarget.NavBasicSettings,
     title: 'basic-settings',
     navigateTo: '/settings',
     description: 'basic-settings-desc',
     position: 'right',
   },
   {
-    element: '#nav-advanced-settings',
+    target: TourTarget.NavAdvancedSettings,
     title: 'advanced-settings',
     navigateTo: '/settings',
     description: 'advanced-settings-desc',
     position: 'right',
   },
   {
-    element: '#nav-help',
+    target: TourTarget.NavHelp,
     title: 'help',
     navigateTo: '/settings',
     data: APPLICATION_BASIC_SETTINGS_FIXTURE,

@@ -1,3 +1,4 @@
+import { TourTarget, tourTargetSelector } from 'app/core/components/onboarding/models/tour-target';
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
@@ -81,14 +82,16 @@ describe('SiteLayout', () => {
   });
 
   it('should keep every navigation item reachable by the onboarding tour', () => {
-    const ids = Array.from(element.querySelectorAll('[tuiAsideItem][id]'), (item) => item.id);
+    const targets = Array.from(element.querySelectorAll('[tuiAsideItem][data-tour]'), (item) =>
+      item.getAttribute('data-tour'),
+    );
 
-    expect(ids).toEqual([
-      'nav-temperature-chart',
-      'nav-sensors',
-      'nav-basic-settings',
-      'nav-advanced-settings',
-      'nav-help',
+    expect(targets).toEqual([
+      TourTarget.NavTemperatureChart,
+      TourTarget.NavSensors,
+      TourTarget.NavBasicSettings,
+      TourTarget.NavAdvancedSettings,
+      TourTarget.NavHelp,
     ]);
   });
 
@@ -125,7 +128,7 @@ describe('SiteLayout', () => {
   it('should close the menu when a navigation link is clicked', async () => {
     await openMenu();
 
-    element.querySelector<HTMLAnchorElement>('#nav-sensors')!.click();
+    element.querySelector<HTMLAnchorElement>(tourTargetSelector(TourTarget.NavSensors))!.click();
     await fixture.whenStable();
 
     expect(menu().classList).not.toContain('open');
@@ -176,7 +179,7 @@ describe('SiteLayout', () => {
 
     const current = element.querySelector('[aria-current="page"]');
 
-    expect(current?.id).toBe('nav-sensors');
+    expect(current?.getAttribute('data-tour')).toBe(TourTarget.NavSensors);
   });
 
   it('should show the breadcrumbs and the page information', async () => {

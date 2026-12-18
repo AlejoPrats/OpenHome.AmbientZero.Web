@@ -23,7 +23,7 @@
     align-items: center;
   }
 
-  #chart-controls {
+  .chart-controls {
     display: grid;
     grid-template-areas:
       "date date"
@@ -32,7 +32,7 @@
     inline-size: 100%;
     gap: 0.75rem;
 
-    > #chart-previous-day {
+    > .chart-previous-day {
       grid-area: previous;
       justify-self: start;
     }
@@ -41,14 +41,14 @@
       grid-area: date;
     }
 
-    > #chart-next-day {
+    > .chart-next-day {
       grid-area: next;
       justify-self: end;
     }
   }
 
   .desktop-layout({
-    #chart-controls {
+    .chart-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
