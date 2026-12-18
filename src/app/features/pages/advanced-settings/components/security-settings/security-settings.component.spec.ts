@@ -28,8 +28,9 @@ describe('SecuritySettingsComponent', () => {
 
   it('should show the saved protection level', () => {
     expect(
-      fixture.nativeElement.querySelector('#advanced-settings-application-security-section input')
-        .value,
+      fixture.nativeElement.querySelector(
+        '[data-tour="advanced-settings-application-security-section"] input',
+      ).value,
     ).toBe('pagesSecuritySettings.open');
   });
 });

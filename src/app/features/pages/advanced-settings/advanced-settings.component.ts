@@ -54,6 +54,7 @@ export class AdvancedSettingsComponent implements OnInit {
     {
       id: 0,
       selectorId: 'advanced-settings-general-tab',
+      tourTarget: 'advanced-settings-general-tab',
       label: 'navBar.general',
       icon: '@tui.cog',
       enabled: true,
@@ -61,6 +62,7 @@ export class AdvancedSettingsComponent implements OnInit {
     {
       id: 1,
       selectorId: 'advanced-settings-network-tab',
+      tourTarget: 'advanced-settings-network-tab',
       label: 'navBar.network',
       icon: '@tui.router',
       enabled: true,
@@ -68,6 +70,7 @@ export class AdvancedSettingsComponent implements OnInit {
     {
       id: 2,
       selectorId: 'advanced-settings-security-tab',
+      tourTarget: 'advanced-settings-security-tab',
       label: 'navBar.security',
       icon: '@tui.shield',
       enabled: true,
@@ -75,6 +78,7 @@ export class AdvancedSettingsComponent implements OnInit {
     {
       id: 3,
       selectorId: 'advanced-settings-users-tab',
+      tourTarget: 'advanced-settings-users-tab',
       label: 'navBar.users',
       icon: '@tui.user',
       enabled: false,
@@ -83,6 +87,7 @@ export class AdvancedSettingsComponent implements OnInit {
     {
       id: 4,
       selectorId: 'advanced-settings-dashboard-tab',
+      tourTarget: 'advanced-settings-dashboard-tab',
       label: 'navBar.dashboard',
       icon: '@tui.layout-dashboard',
       enabled: false,

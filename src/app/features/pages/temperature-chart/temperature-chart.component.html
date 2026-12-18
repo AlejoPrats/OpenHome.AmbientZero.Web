@@ -2,10 +2,10 @@
     <span style="left: 0;">
         <h1>{{t('temperature-chart.temperature-chart')}}</h1>
     </span>
-    <span id="chart-controls" style="right: 0;">
-        <button id="chart-previous-day" size="m" tuiButton iconStart="@tui.chevron-left"
+    <span class="chart-controls" appTourTarget="chart-controls" style="right: 0;">
+        <button class="chart-previous-day" appTourTarget="chart-previous-day" size="m" tuiButton iconStart="@tui.chevron-left"
             (click)="previousDay()">{{t('temperature-chart.previous-date')}}</button>
-        <tui-textfield id="chart-date-picker" [tuiDropdownSheet]="t('temperature-chart.pick-a-date')">
+        <tui-textfield appTourTarget="chart-date-picker" [tuiDropdownSheet]="t('temperature-chart.pick-a-date')">
             <label tuiLabel>{{ t('temperature-chart.date') }}</label>
             <input tuiInputDate [(ngModel)]="displayDate" (ngModelChange)="selectedDate()" />
             <ng-container *tuiDropdown="let close">
@@ -15,8 +15,8 @@
                 </button>
             </ng-container>
         </tui-textfield>
-        <button id="chart-next-day" size="m" tuiButton iconEnd="@tui.chevron-right"
+        <button class="chart-next-day" appTourTarget="chart-next-day" size="m" tuiButton iconEnd="@tui.chevron-right"
             (click)="nextDay()">{{t('temperature-chart.next-date')}}</button>
     </span>
 </div>
-<div id="chart-canvas" echarts [options]="options()" [theme]="theme.resolvedTheme()" class="chart"></div>
+<div appTourTarget="chart-canvas" echarts [options]="options()" [theme]="theme.resolvedTheme()" class="chart"></div>

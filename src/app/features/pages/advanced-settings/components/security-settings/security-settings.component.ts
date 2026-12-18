@@ -5,6 +5,7 @@ import { TuiButton, TuiDropdown, TuiIcon, TuiInput, TuiTextfieldComponent } from
 import { TuiComboBox, TuiDataListWrapper, TuiCopyDirective, TuiPassword } from '@taiga-ui/kit';
 import { SecuritySettingsResponse } from 'app/shared/interfaces/security-settings-response';
 import { provideTranslocoScope, TranslocoModule } from '@jsverse/transloco';
+import { TourTargetDirective } from 'app/core/components/onboarding/directives/tour-target.directive';
 
 @Component({
   selector: 'app-security-settings',
@@ -22,6 +23,7 @@ import { provideTranslocoScope, TranslocoModule } from '@jsverse/transloco';
     TuiPassword,
     TuiIcon,
     TranslocoModule,
+    TourTargetDirective,
   ],
   providers: [provideTranslocoScope('pages/security-settings')],
   templateUrl: './security-settings.component.html',

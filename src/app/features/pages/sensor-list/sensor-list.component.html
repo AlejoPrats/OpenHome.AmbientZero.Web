@@ -32,13 +32,13 @@
         <table class="sensor-table">
             <thead>
                 <tr>
-                    <th id="sensor-name" scope="col">{{t('sensor-list.sensor-name')}}</th>
-                    <th id="sensor-battery" scope="col">{{t('sensor-list.battery-remaining')}}</th>
-                    <th id="sensor-last-reading" scope="col">{{t('sensor-list.last-reading')}}</th>
-                    <th id="sensor-temperature" scope="col">{{t('sensor-list.temperature')}}</th>
-                    <th id="sensor-signaling" scope="col">{{t('sensor-list.signaling')}}</th>
-                    <th id="sensor-tendency" scope="col">{{t('sensor-list.tendency')}}</th>
-                    <th id="sensor-actions" scope="col">{{t('sensor-list.actions')}}</th>
+                    <th appTourTarget="sensor-name" scope="col">{{t('sensor-list.sensor-name')}}</th>
+                    <th appTourTarget="sensor-battery" scope="col">{{t('sensor-list.battery-remaining')}}</th>
+                    <th appTourTarget="sensor-last-reading" scope="col">{{t('sensor-list.last-reading')}}</th>
+                    <th appTourTarget="sensor-temperature" scope="col">{{t('sensor-list.temperature')}}</th>
+                    <th appTourTarget="sensor-signaling" scope="col">{{t('sensor-list.signaling')}}</th>
+                    <th appTourTarget="sensor-tendency" scope="col">{{t('sensor-list.tendency')}}</th>
+                    <th appTourTarget="sensor-actions" scope="col">{{t('sensor-list.actions')}}</th>
                 </tr>
             </thead>
             <tbody>
@@ -47,7 +47,7 @@
                 @if(!hiddenSensorsArray.includes(sensor.deviceId) || showHiddenSensors)
                 {
                 @let name = sensor.deviceVirtualName ?? sensor.deviceId;
-                <tr data-tour="sensor-info-row">
+                <tr appTourTarget="sensor-info-row">
                     <td>
                         {{ name }}
                         @if(sensor.isMigrated)
@@ -72,26 +72,26 @@
                     <td class="actions">
                         <div class="action-list">
                             <a appearance="flat-grayscale" iconStart="@tui.pencil" size="s" tuiIconButton
-                                data-tour="sensor-edit" [routerLink]="['/sensorDetail', sensor.id]">
+                                appTourTarget="sensor-edit" [routerLink]="['/sensorDetail', sensor.id]">
                                 {{t('sensor-list.edit-sensor', { name })}}
                             </a>
-                            <app-icon aria-hidden="true" data-tour="sensor-chart" [name]="IconName.Chart"
+                            <app-icon aria-hidden="true" appTourTarget="sensor-chart" [name]="IconName.Chart"
                                 size="medium" />
                             @if(hiddenSensorsArray.includes(sensor.deviceId))
                             {
                             <button appearance="flat-grayscale" iconStart="@tui.eye" size="s" tuiIconButton type="button"
-                                data-tour="sensor-hide" (click)="unHideSensor(sensor.deviceId)">
+                                appTourTarget="sensor-hide" (click)="unHideSensor(sensor.deviceId)">
                                 {{t('sensor-list.unhide-sensor', { name })}}
                             </button>
                             }
                             @else
                             {
                             <button appearance="flat-grayscale" iconStart="@tui.eye-off" size="s" tuiIconButton type="button"
-                                data-tour="sensor-hide" (click)="hideSensor(sensor.deviceId)">
+                                appTourTarget="sensor-hide" (click)="hideSensor(sensor.deviceId)">
                                 {{t('sensor-list.hide-sensor', { name })}}
                             </button>
                             }
-                            <app-icon aria-hidden="true" data-tour="sensor-cog" [name]="IconName.Cog"
+                            <app-icon aria-hidden="true" appTourTarget="sensor-cog" [name]="IconName.Cog"
                                 size="medium" />
                             @if(sensor.isMigrated || forceMerge)
                             {
@@ -101,7 +101,7 @@
                             </button>
                             }
                             <button appearance="flat-grayscale" iconStart="@tui.trash" size="s" tuiIconButton type="button"
-                                data-tour="sensor-delete" (click)="openDeleteDialog(sensor.id)">
+                                appTourTarget="sensor-delete" (click)="openDeleteDialog(sensor.id)">
                                 {{t('sensor-list.delete-sensor', { name })}}
                             </button>
                         </div>
