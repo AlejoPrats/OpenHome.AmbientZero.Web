@@ -109,10 +109,7 @@ test.describe('Access and login', () => {
       await loginModal.login();
       await expect(advancedSettings.tab('General')).toBeVisible();
       await expect(loginModal.dialog).toBeHidden();
-      api.override('GET', '/Sensor/GetSensorData', (route) => {
-        api.removeOverride('GET', '/Sensor/GetSensorData');
-        return route.fulfill({ status: 401, body: '' });
-      });
+      api.override('GET', '/Sensor/GetSensorData', { status: 401 }, { once: true });
 
       await layout.goToSection('Sensors');
 

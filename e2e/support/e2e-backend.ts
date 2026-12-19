@@ -1,8 +1,6 @@
 import { Page, Request, Route } from '@playwright/test';
 import { MockBackend } from 'mock-api/mock-backend';
 
-type Handler = (route: Route, request: Request) => Promise<void>;
-
 export interface ApiCall {
   method: string;
   path: string;
@@ -12,7 +10,6 @@ export interface ApiCall {
 
 export class E2eBackend extends MockBackend {
   readonly calls: ApiCall[] = [];
-  private readonly overrides = new Map<string, Handler>();
 
   constructor(private readonly page: Page) {
     super();
@@ -20,14 +17,6 @@ export class E2eBackend extends MockBackend {
 
   async install(): Promise<void> {
     await this.page.route('**/api/**', (route, request) => this.respond(route, request));
-  }
-
-  override(method: string, path: string, handler: Handler): void {
-    this.overrides.set(`${method} ${path}`, handler);
-  }
-
-  removeOverride(method: string, path: string): void {
-    this.overrides.delete(`${method} ${path}`);
   }
 
   callsTo(method: string, path: string): ApiCall[] {
@@ -48,11 +37,6 @@ export class E2eBackend extends MockBackend {
     const method = request.method();
     const body = request.postData();
     this.calls.push({ method, path, query: url.searchParams, body });
-
-    const override = this.overrides.get(`${method} ${path}`);
-    if (override) {
-      return override(route, request);
-    }
 
     const response = this.handle({
       method,

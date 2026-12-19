@@ -11,7 +11,9 @@ describe('DemoBannerComponent', () => {
   let reload: Mock<() => void>;
 
   const getResetButton = () =>
-    (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('button')!;
+    Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('button'),
+    ).find((button) => button.textContent?.trim() === 'demo-reset')!;
 
   beforeEach(async () => {
     reset = vi.fn();

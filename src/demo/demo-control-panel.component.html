@@ -1,0 +1,68 @@
+<ng-container *transloco="let t">
+  <button appearance="secondary" iconStart="@tui.settings" size="xs" tuiIconButton type="button" (click)="openPanel()">
+    {{ t('demo-control-open') }}
+  </button>
+
+  <ng-template [tuiDialogOptions]="{ label: t('demo-control-title') }" [(tuiDialog)]="open">
+    @if (draft; as scenario) {
+      <div class="controls">
+        <label class="control">
+          <input tuiSwitch type="checkbox" size="m" [(ngModel)]="scenario.rejectLogin" />
+          {{ t('demo-control-reject-login') }}
+        </label>
+
+        <fieldset class="group">
+          <legend>{{ t('demo-control-protection') }}</legend>
+          @for (option of protectionOptions; track option.value) {
+            <label class="control">
+              <input type="radio" name="demo-protection" [value]="option.value" [(ngModel)]="scenario.protectionLevel" />
+              {{ t(option.label) }}
+            </label>
+          }
+        </fieldset>
+
+        <label class="control">
+          <input tuiSwitch type="checkbox" size="m" [(ngModel)]="scenario.noSensors" />
+          {{ t('demo-control-no-sensors') }}
+        </label>
+
+        <label class="control">
+          <input tuiSwitch type="checkbox" size="m" [(ngModel)]="scenario.updateAvailable" />
+          {{ t('demo-control-update-available') }}
+        </label>
+
+        <fieldset class="group">
+          <legend>{{ t('demo-control-server-errors') }}</legend>
+          @for (failure of failureOptions; track failure.request) {
+            <label class="control">
+              <input
+                #failing
+                type="checkbox"
+                [checked]="scenario.failingRequests.includes(failure.request)"
+                (change)="toggleFailure(scenario, failure.request, failing.checked)"
+              />
+              {{ t(failure.label) }}
+            </label>
+          }
+        </fieldset>
+
+        <label class="control">
+          <input tuiSwitch type="checkbox" size="m" [(ngModel)]="scenario.slowResponses" />
+          {{ t('demo-control-slow-responses') }}
+        </label>
+      </div>
+
+      <footer class="actions">
+        <button appearance="secondary" tuiButton type="button" (click)="restartOnboarding()">
+          {{ t('demo-control-restart-onboarding') }}
+        </button>
+        <button appearance="secondary" tuiButton type="button" (click)="open = false">
+          {{ t('demo-control-cancel') }}
+        </button>
+        <button tuiButton type="button" (click)="apply(scenario)">
+          {{ t('demo-control-apply') }}
+        </button>
+      </footer>
+    }
+  </ng-template>
+</ng-container>

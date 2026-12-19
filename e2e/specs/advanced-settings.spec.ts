@@ -186,9 +186,7 @@ test.describe('Advanced settings when the system information is unavailable', ()
   test.beforeEach(async ({ api, page }) => {
     const layout = new SiteLayout(page);
     const loginModal = new LoginModal(page);
-    api.override('GET', '/System/GetSystemInformation', (route) =>
-      route.fulfill({ status: 500, body: '' }),
-    );
+    api.override('GET', '/System/GetSystemInformation', { status: 500 });
     await page.goto('/');
     await layout.goToSection('Advanced Settings');
     await loginModal.login();

@@ -12,15 +12,15 @@ import { MockResponse } from 'mock-api/mock-backend';
 import { DemoBackend } from './demo-backend';
 
 const API_PREFIX = '/api';
-const RESPONSE_DELAY_MS = 150;
 
 export const demoInterceptor: HttpInterceptorFn = (request, next) => {
   if (!request.url.startsWith(`${API_PREFIX}/`)) {
     return next(request);
   }
 
+  const backend = inject(DemoBackend);
   const url = new URL(request.urlWithParams, 'http://demo');
-  const response = inject(DemoBackend).handle({
+  const response = backend.handle({
     method: request.method,
     path: url.pathname.slice(API_PREFIX.length),
     query: url.searchParams,
@@ -28,7 +28,7 @@ export const demoInterceptor: HttpInterceptorFn = (request, next) => {
   });
 
   return of(response).pipe(
-    delay(RESPONSE_DELAY_MS),
+    delay(backend.responseDelayMs),
     switchMap((mock) => toHttpResponse(request, mock)),
   );
 };

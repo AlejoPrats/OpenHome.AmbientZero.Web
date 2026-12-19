@@ -1,0 +1,51 @@
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { TranslocoDirective } from '@jsverse/transloco';
+import { TuiButton, TuiDialog } from '@taiga-ui/core';
+import { TuiSwitch } from '@taiga-ui/kit';
+
+import { ProtectionLevel } from 'mock-api/api-mocks';
+import { DEMO_FAILING_REQUESTS, DemoBackend, DemoScenario } from './demo-backend';
+
+@Component({
+  selector: 'app-demo-control-panel',
+  imports: [FormsModule, TranslocoDirective, TuiButton, TuiDialog, TuiSwitch],
+  templateUrl: './demo-control-panel.component.html',
+  styleUrl: './demo-control-panel.component.less',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class DemoControlPanelComponent {
+  private readonly backend = inject(DemoBackend);
+
+  protected readonly failureOptions = DEMO_FAILING_REQUESTS;
+  protected readonly protectionOptions = [
+    { value: ProtectionLevel.Open, label: 'demo-control-protection-open' },
+    { value: ProtectionLevel.Settings, label: 'demo-control-protection-settings' },
+    { value: ProtectionLevel.All, label: 'demo-control-protection-all' },
+  ];
+  protected open = false;
+  protected draft: DemoScenario | null = null;
+
+  protected openPanel(): void {
+    this.draft = this.backend.scenario();
+    this.open = true;
+  }
+
+  protected toggleFailure(scenario: DemoScenario, request: string, failing: boolean): void {
+    scenario.failingRequests = this.failureOptions
+      .map((option) => option.request)
+      .filter((option) =>
+        option === request ? failing : scenario.failingRequests.includes(option),
+      );
+  }
+
+  protected restartOnboarding(): void {
+    this.backend.restartOnboarding();
+    location.reload();
+  }
+
+  protected apply(scenario: DemoScenario): void {
+    this.backend.applyScenario(scenario);
+    location.reload();
+  }
+}

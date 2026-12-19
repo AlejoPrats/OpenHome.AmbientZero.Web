@@ -70,7 +70,8 @@ The demo is a separate build that runs without the API or a database, for tester
 page on a website. Every API call is answered in the browser by the same mock backend the
 end-to-end tests use, and changes are kept in that browser's local storage. Any username and
 password signs in, the first visit starts with the onboarding, and a Demo banner offers to reset
-the sample data.
+the sample data. Its gear button opens demo settings to make the mock API reject sign-in, hide the
+sensors, report an update, fail chosen requests with a server error, or respond slowly.
 
 The output lands in `dist/demo/browser/`. Deploy it like the production build, at the root of
 the demo site (for example a `demo.` subdomain). The production build is unchanged: the demo code
