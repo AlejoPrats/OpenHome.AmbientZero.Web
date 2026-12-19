@@ -37,6 +37,20 @@ describe('DemoBannerComponent', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
+  it('should name the banner after the demo', () => {
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('aside')!.getAttribute('aria-label'),
+    ).toBe('demo-label');
+  });
+
+  it('should include the short label shown on narrow screens', () => {
+    expect(
+      Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('strong')).some(
+        (element) => element.textContent?.trim() === 'demo-label-short',
+      ),
+    ).toBe(true);
+  });
+
   it('should offer resetting the demo', () => {
     expect(getResetButton().textContent!.trim()).toBe('demo-reset');
   });

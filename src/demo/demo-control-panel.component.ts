@@ -2,14 +2,14 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { TuiButton, TuiDialog } from '@taiga-ui/core';
-import { TuiSwitch } from '@taiga-ui/kit';
+import { TuiSegmented, TuiSwitch } from '@taiga-ui/kit';
 
 import { ProtectionLevel } from 'mock-api/api-mocks';
 import { DEMO_FAILING_REQUESTS, DemoBackend, DemoScenario } from './demo-backend';
 
 @Component({
   selector: 'app-demo-control-panel',
-  imports: [FormsModule, TranslocoDirective, TuiButton, TuiDialog, TuiSwitch],
+  imports: [FormsModule, TranslocoDirective, TuiButton, TuiDialog, TuiSegmented, TuiSwitch],
   templateUrl: './demo-control-panel.component.html',
   styleUrl: './demo-control-panel.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -39,8 +39,21 @@ export class DemoControlPanelComponent {
       );
   }
 
+  protected protectionIndex(scenario: DemoScenario): number {
+    return this.protectionOptions.findIndex(({ value }) => value === scenario.protectionLevel);
+  }
+
+  protected setProtection(scenario: DemoScenario, index: number): void {
+    scenario.protectionLevel = this.protectionOptions[index].value;
+  }
+
   protected restartOnboarding(): void {
     this.backend.restartOnboarding();
+    location.reload();
+  }
+
+  protected skipOnboarding(): void {
+    this.backend.skipOnboarding();
     location.reload();
   }
 

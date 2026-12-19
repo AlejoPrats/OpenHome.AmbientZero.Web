@@ -1,6 +1,7 @@
 {
     "login-title": "Introduce tus credenciales",
     "demo-label": "App de demostración:",
+    "demo-label-short": "Demo",
     "demo-description": "Datos de ejemplo, guardados solo en este navegador. Cualquier usuario y contraseña sirve para entrar.",
     "demo-reset": "Reiniciar",
     "demo-control-open": "Ajustes de la demo",
@@ -19,6 +20,7 @@
     "demo-control-fail-general-settings": "Guardar ajustes generales",
     "demo-control-slow-responses": "Respuestas lentas",
     "demo-control-restart-onboarding": "Repetir la introducción",
+    "demo-control-skip-onboarding": "Saltar la introducción",
     "demo-control-apply": "Aplicar",
     "demo-control-cancel": "Cancelar"
 }

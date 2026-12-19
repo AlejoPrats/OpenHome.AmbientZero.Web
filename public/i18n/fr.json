@@ -1,6 +1,7 @@
 {
     "login-title": "Veuillez saisir vos identifiants",
     "demo-label": "Application de démo :",
+    "demo-label-short": "Démo",
     "demo-description": "Données d'exemple, enregistrées uniquement dans ce navigateur. N'importe quel identifiant et mot de passe permet de se connecter.",
     "demo-reset": "Réinitialiser",
     "demo-control-open": "Réglages de la démo",
@@ -19,6 +20,7 @@
     "demo-control-fail-general-settings": "Enregistrement des réglages généraux",
     "demo-control-slow-responses": "Réponses lentes",
     "demo-control-restart-onboarding": "Relancer l'introduction",
+    "demo-control-skip-onboarding": "Passer l'introduction",
     "demo-control-apply": "Appliquer",
     "demo-control-cancel": "Annuler"
 }

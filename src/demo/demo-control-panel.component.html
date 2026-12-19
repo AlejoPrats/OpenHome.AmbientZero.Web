@@ -11,15 +11,20 @@
           {{ t('demo-control-reject-login') }}
         </label>
 
-        <fieldset class="group">
-          <legend>{{ t('demo-control-protection') }}</legend>
-          @for (option of protectionOptions; track option.value) {
-            <label class="control">
-              <input type="radio" name="demo-protection" [value]="option.value" [(ngModel)]="scenario.protectionLevel" />
-              {{ t(option.label) }}
-            </label>
-          }
-        </fieldset>
+        <div class="group">
+          <span class="group-label" id="demo-protection-label">{{ t('demo-control-protection') }}</span>
+          <tui-segmented
+            size="s"
+            role="group"
+            aria-labelledby="demo-protection-label"
+            [activeItemIndex]="protectionIndex(scenario)"
+            (activeItemIndexChange)="setProtection(scenario, $event)"
+          >
+            @for (option of protectionOptions; track option.value) {
+              <button type="button">{{ t(option.label) }}</button>
+            }
+          </tui-segmented>
+        </div>
 
         <label class="control">
           <input tuiSwitch type="checkbox" size="m" [(ngModel)]="scenario.noSensors" />
@@ -53,13 +58,16 @@
       </div>
 
       <footer class="actions">
-        <button appearance="secondary" tuiButton type="button" (click)="restartOnboarding()">
+        <button appearance="secondary" size="s" tuiButton type="button" (click)="restartOnboarding()">
           {{ t('demo-control-restart-onboarding') }}
         </button>
-        <button appearance="secondary" tuiButton type="button" (click)="open = false">
+        <button appearance="secondary" size="s" tuiButton type="button" (click)="skipOnboarding()">
+          {{ t('demo-control-skip-onboarding') }}
+        </button>
+        <button appearance="secondary" size="s" tuiButton type="button" (click)="open = false">
           {{ t('demo-control-cancel') }}
         </button>
-        <button tuiButton type="button" (click)="apply(scenario)">
+        <button size="s" tuiButton type="button" (click)="apply(scenario)">
           {{ t('demo-control-apply') }}
         </button>
       </footer>

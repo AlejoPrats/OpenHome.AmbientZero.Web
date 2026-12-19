@@ -5,6 +5,14 @@ import { ApiMocks } from 'mock-api/api-mocks';
 import { MockBackend, MockOverride, MockRequest, MockResponse } from 'mock-api/mock-backend';
 
 export const DEMO_STORAGE_KEY = 'demo_backend';
+const PERMISSION_CACHE_KEY = 'permission_mode';
+const ONBOARDING_APP_KEYS = [
+  STORAGE_KEYS.ONBOARDING_SETUP_PENDING,
+  STORAGE_KEYS.ONBOARDING_TOUR_PENDING,
+  STORAGE_KEYS.ONBOARDING_STEP,
+  STORAGE_KEYS.ONBOARDING_TOUR_DATA,
+  STORAGE_KEYS.ONBOARDING_TOUR_DATAMODE,
+];
 
 const PROGRESS_STEP = 50;
 const DEMO_RESPONSE_DELAY_MS = 150;
@@ -82,6 +90,7 @@ export class DemoBackend extends MockBackend {
   }
 
   applyScenario(scenario: DemoScenario): void {
+    this.signOut();
     this.loginSucceeds = !scenario.rejectLogin;
     this.protectionLevel = scenario.protectionLevel;
 
@@ -121,16 +130,28 @@ export class DemoBackend extends MockBackend {
     this.save();
   }
 
+  skipOnboarding(): void {
+    this.onboarding = ApiMocks.onboarding();
+    ONBOARDING_APP_KEYS.forEach((key) => this.storage.removeItem(key));
+    this.save();
+  }
+
   reset(): void {
     const appKeys: string[] = Object.values(STORAGE_KEYS);
     Object.keys(this.storage)
       .filter(
         (key) =>
           key === DEMO_STORAGE_KEY ||
+          key === PERMISSION_CACHE_KEY ||
           appKeys.includes(key) ||
           key.startsWith(STORAGE_KEYS.TIMER_PREFIX),
       )
       .forEach((key) => this.storage.removeItem(key));
+  }
+
+  private signOut(): void {
+    this.storage.removeItem(STORAGE_KEYS.TOKEN_STORAGE);
+    this.storage.removeItem(PERMISSION_CACHE_KEY);
   }
 
   private savedState(): Partial<DemoState> {

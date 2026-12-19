@@ -1,6 +1,7 @@
 {
     "login-title": "Enter your credentials",
     "demo-label": "Demo App:",
+    "demo-label-short": "Demo",
     "demo-description": "Sample data, saved only in this browser. Any username and password signs in.",
     "demo-reset": "Reset",
     "demo-control-open": "Demo settings",
@@ -19,6 +20,7 @@
     "demo-control-fail-general-settings": "Saving general settings",
     "demo-control-slow-responses": "Slow responses",
     "demo-control-restart-onboarding": "Run onboarding again",
+    "demo-control-skip-onboarding": "Skip onboarding",
     "demo-control-apply": "Apply",
     "demo-control-cancel": "Cancel"
 }

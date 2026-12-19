@@ -1,6 +1,7 @@
 {
     "login-title": "请输入你的登录凭据",
     "demo-label": "演示应用：",
+    "demo-label-short": "演示",
     "demo-description": "示例数据，仅保存在此浏览器中。任意用户名和密码均可登录。",
     "demo-reset": "重置",
     "demo-control-open": "演示设置",
@@ -19,6 +20,7 @@
     "demo-control-fail-general-settings": "保存通用设置",
     "demo-control-slow-responses": "响应缓慢",
     "demo-control-restart-onboarding": "重新运行引导",
+    "demo-control-skip-onboarding": "跳过引导",
     "demo-control-apply": "应用",
     "demo-control-cancel": "取消"
 }

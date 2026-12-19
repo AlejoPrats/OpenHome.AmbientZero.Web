@@ -67,6 +67,33 @@ describe('DemoBackend', () => {
     expect(sensorIds()).toEqual(remainingIds);
   });
 
+  describe('signed-in state', () => {
+    beforeEach(() => {
+      localStorage.setItem('token', 'token-value');
+      localStorage.setItem('permission_mode', '{"protectionMode":2,"expiresAt":9999999999999}');
+    });
+
+    it.each`
+      key
+      ${'token'}
+      ${'permission_mode'}
+    `('should remove the saved $key when the demo is reset', ({ key }) => {
+      backend.reset();
+
+      expect(localStorage.getItem(key)).toBeNull();
+    });
+
+    it.each`
+      key
+      ${'token'}
+      ${'permission_mode'}
+    `('should remove the saved $key when a scenario is applied', ({ key }) => {
+      backend.applyScenario(scenarioWith({}));
+
+      expect(localStorage.getItem(key)).toBeNull();
+    });
+  });
+
   it('should go back to the initial data and clear the app storage when reset', () => {
     const initialIds = sensorIds();
     backend.handle(request('DELETE', '/Sensor/DeleteSensor', { sensorId: String(initialIds[0]) }));
@@ -138,6 +165,49 @@ describe('DemoBackend', () => {
       expect(backend.handle(request('GET', '/Onboarding/ValidateOnboarding')).body).toEqual({
         isSetupPending: true,
         isApplicationTourPending: true,
+      });
+    });
+  });
+
+  describe('skipping onboarding', () => {
+    beforeEach(() => {
+      localStorage.setItem('onboarding_setup_pending', 'true');
+      localStorage.setItem('onboarding_tour_pending', 'true');
+      localStorage.setItem('onboarding_step', '2');
+      localStorage.setItem('onboarding_tour_data', '{}');
+      localStorage.setItem('onboarding_tour_datamode', 'demo');
+    });
+
+    it('should mark the onboarding setup and tour as done', () => {
+      backend.skipOnboarding();
+
+      expect(backend.handle(request('GET', '/Onboarding/ValidateOnboarding')).body).toEqual({
+        isSetupPending: false,
+        isApplicationTourPending: false,
+      });
+    });
+
+    it.each`
+      key
+      ${'onboarding_setup_pending'}
+      ${'onboarding_tour_pending'}
+      ${'onboarding_step'}
+      ${'onboarding_tour_data'}
+      ${'onboarding_tour_datamode'}
+    `('should remove the saved $key from the app storage', ({ key }) => {
+      backend.skipOnboarding();
+
+      expect(localStorage.getItem(key)).toBeNull();
+    });
+
+    it('should keep the onboarding done after the app reloads', () => {
+      backend.skipOnboarding();
+
+      backend = createBackend();
+
+      expect(backend.handle(request('GET', '/Onboarding/ValidateOnboarding')).body).toEqual({
+        isSetupPending: false,
+        isApplicationTourPending: false,
       });
     });
   });

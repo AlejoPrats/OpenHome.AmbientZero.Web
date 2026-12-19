@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideTaiga, TuiRoot } from '@taiga-ui/core';
+import { TuiSegmented } from '@taiga-ui/kit';
+import { By } from '@angular/platform-browser';
 import { Mock, vi } from 'vitest';
 
 import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
@@ -18,6 +20,7 @@ type DemoBackendStub = {
   scenario: Mock<() => DemoScenario>;
   applyScenario: Mock<(scenario: DemoScenario) => void>;
   restartOnboarding: Mock<() => void>;
+  skipOnboarding: Mock<() => void>;
 };
 
 describe('DemoControlPanelComponent', () => {
@@ -72,6 +75,7 @@ describe('DemoControlPanelComponent', () => {
       scenario: vi.fn(() => ({ ...emptyScenario })),
       applyScenario: vi.fn(),
       restartOnboarding: vi.fn(),
+      skipOnboarding: vi.fn(),
     };
 
     await TestBed.configureTestingModule({
@@ -95,9 +99,6 @@ describe('DemoControlPanelComponent', () => {
     it.each`
       label                                     | checked
       ${'demo-control-reject-login'}            | ${false}
-      ${'demo-control-protection-open'}         | ${false}
-      ${'demo-control-protection-settings'}     | ${true}
-      ${'demo-control-protection-all'}          | ${false}
       ${'demo-control-no-sensors'}              | ${false}
       ${'demo-control-update-available'}        | ${true}
       ${'demo-control-fail-sensors'}            | ${false}
@@ -116,7 +117,43 @@ describe('DemoControlPanelComponent', () => {
     });
   });
 
+  describe('protection', () => {
+    it('should select the option of the scenario protection level', async () => {
+      backend.scenario.mockReturnValue({ ...reflectingScenario });
+
+      await press('demo-control-open');
+
+      expect(
+        fixture.debugElement.query(By.directive(TuiSegmented)).componentInstance.activeItemIndex(),
+      ).toBe(1);
+    });
+
+    it('should name the protection control after its label', async () => {
+      backend.scenario.mockReturnValue({ ...emptyScenario });
+      await press('demo-control-open');
+
+      const labelId = document.querySelector('tui-segmented')!.getAttribute('aria-labelledby');
+
+      expect(document.getElementById(labelId!)!.textContent!.trim()).toBe(
+        'demo-control-protection',
+      );
+    });
+  });
+
   describe('applying', () => {
+    it('should apply the protection level picked on the protection control', async () => {
+      backend.scenario.mockReturnValue({ ...emptyScenario });
+      await press('demo-control-open');
+      await press('demo-control-protection-all');
+
+      await press('demo-control-apply');
+
+      expect(backend.applyScenario).toHaveBeenCalledWith({
+        ...emptyScenario,
+        protectionLevel: ProtectionLevel.All,
+      });
+    });
+
     it('should apply the changed scenario and reload the app', async () => {
       backend.scenario.mockReturnValue({ ...emptyScenario });
       await press('demo-control-open');
@@ -151,6 +188,16 @@ describe('DemoControlPanelComponent', () => {
       await press('demo-control-restart-onboarding');
 
       expect(backend.restartOnboarding).toHaveBeenCalled();
+      expect(reload).toHaveBeenCalled();
+    });
+
+    it('should skip the onboarding and reload the app', async () => {
+      backend.scenario.mockReturnValue({ ...emptyScenario });
+      await press('demo-control-open');
+
+      await press('demo-control-skip-onboarding');
+
+      expect(backend.skipOnboarding).toHaveBeenCalled();
       expect(reload).toHaveBeenCalled();
     });
   });
