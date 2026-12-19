@@ -31,20 +31,26 @@ export class DemoControlPanelComponent {
     this.open.set(true);
   }
 
-  protected toggleFailure(scenario: DemoScenario, request: string, failing: boolean): void {
-    scenario.failingRequests = this.failureOptions
-      .map((option) => option.request)
-      .filter((option) =>
-        option === request ? failing : scenario.failingRequests.includes(option),
-      );
+  protected change<K extends keyof DemoScenario>(key: K, value: DemoScenario[K]): void {
+    this.draft.update((scenario) => scenario && { ...scenario, [key]: value });
+  }
+
+  protected toggleFailure(request: string, failing: boolean): void {
+    const failingRequests = this.draft()?.failingRequests ?? [];
+    this.change(
+      'failingRequests',
+      this.failureOptions
+        .map((option) => option.request)
+        .filter((option) => (option === request ? failing : failingRequests.includes(option))),
+    );
   }
 
   protected protectionIndex(scenario: DemoScenario): number {
     return this.protectionOptions.findIndex(({ value }) => value === scenario.protectionLevel);
   }
 
-  protected setProtection(scenario: DemoScenario, index: number): void {
-    scenario.protectionLevel = this.protectionOptions[index].value;
+  protected setProtection(index: number): void {
+    this.change('protectionLevel', this.protectionOptions[index].value);
   }
 
   protected restartOnboarding(): void {
