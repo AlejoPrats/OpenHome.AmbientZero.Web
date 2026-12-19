@@ -42,4 +42,15 @@ describe('NetworkSettingsComponent', () => {
         ?.textContent,
     ).toContain('pagesNetworkSettings.title');
   });
+
+  it.each`
+    target
+    ${TourTarget.AccessPointName}
+    ${TourTarget.AccessPointPassword}
+    ${TourTarget.AccessPointChannel}
+    ${TourTarget.AccessPointNetworkScan}
+    ${TourTarget.AccessPointAuthentication}
+  `('should name the $target element for the tour', ({ target }) => {
+    expect(fixture.nativeElement.querySelector(tourTargetSelector(target))).not.toBeNull();
+  });
 });
