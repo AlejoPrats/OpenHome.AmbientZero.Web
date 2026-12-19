@@ -43,12 +43,12 @@ describe('DemoBannerComponent', () => {
     ).toBe('demo-banner-label');
   });
 
-  it('should show only the short label as visible text', () => {
+  it('should offer a short label for phones and a wide one for larger screens', () => {
     expect(
       Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('strong')).map((element) =>
         element.textContent?.trim(),
       ),
-    ).toEqual(['demo-label-short']);
+    ).toEqual(['demo-label-short', 'demo-label-wide']);
   });
 
   it('should offer resetting the demo', () => {

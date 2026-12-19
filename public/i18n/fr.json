@@ -2,6 +2,7 @@
     "login-title": "Veuillez saisir vos identifiants",
     "demo-banner-label": "Application de démo",
     "demo-label-short": "Démo",
+    "demo-label-wide": "Contrôles démo",
     "demo-control-intro": "Données d'exemple, enregistrées uniquement dans ce navigateur. N'importe quel identifiant et mot de passe permet de se connecter.",
     "demo-reset": "Réinitialiser",
     "demo-control-open": "Réglages de la démo",

@@ -2,6 +2,7 @@
     "login-title": "请输入你的登录凭据",
     "demo-banner-label": "演示应用",
     "demo-label-short": "演示",
+    "demo-label-wide": "演示控制",
     "demo-control-intro": "示例数据，仅保存在此浏览器中。任意用户名和密码均可登录。",
     "demo-reset": "重置",
     "demo-control-open": "演示设置",

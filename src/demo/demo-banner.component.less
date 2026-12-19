@@ -1,3 +1,5 @@
+@import (reference) '../app/shared/styles/responsive.less';
+
 .demo-banner {
   position: fixed;
   inset-block-start: 1.5rem;
@@ -22,3 +24,17 @@
 .demo-banner ::ng-deep * {
   pointer-events: auto;
 }
+
+.label-wide {
+  display: none;
+}
+
+.desktop-layout({
+  .label-short {
+    display: none;
+  }
+
+  .label-wide {
+    display: inline;
+  }
+});

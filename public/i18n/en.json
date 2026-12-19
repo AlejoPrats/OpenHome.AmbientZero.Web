@@ -2,6 +2,7 @@
     "login-title": "Enter your credentials",
     "demo-banner-label": "Demo app",
     "demo-label-short": "Demo",
+    "demo-label-wide": "Demo controls",
     "demo-control-intro": "Sample data, saved only in this browser. Any username and password signs in.",
     "demo-reset": "Reset",
     "demo-control-open": "Demo settings",
