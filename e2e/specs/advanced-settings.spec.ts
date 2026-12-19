@@ -174,9 +174,9 @@ test.describe('Advanced settings', () => {
       await advancedSettings.openTab('System');
 
       await expect(advancedSettings.systemStatusHeadings).toHaveText([
-        'Ram Status',
+        'RAM Status',
         'Swap Status',
-        'Cpu Status',
+        'CPU Status',
       ]);
     });
   });
@@ -206,9 +206,9 @@ test.describe('Advanced settings when the system information is unavailable', ()
     await advancedSettings.openTab('System');
 
     await expect(advancedSettings.systemStatusHeadings).toHaveText([
-      'Ram Status',
+      'RAM Status',
       'Swap Status',
-      'Cpu Status',
+      'CPU Status',
     ]);
     await expect(page.getByText('Not available').first()).toBeVisible();
   });

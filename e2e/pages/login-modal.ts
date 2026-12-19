@@ -6,7 +6,7 @@ export class LoginModal {
   readonly cancelButton: Locator;
 
   constructor(page: Page) {
-    this.dialog = page.getByRole('dialog').filter({ hasText: 'Please Enter Your Credentials' });
+    this.dialog = page.getByRole('dialog').filter({ hasText: 'Enter your credentials' });
     this.loginButton = this.dialog.getByRole('button', { name: 'Login' });
     this.cancelButton = this.dialog.getByRole('button', { name: 'Cancel' });
   }
