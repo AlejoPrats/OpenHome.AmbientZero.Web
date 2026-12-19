@@ -40,15 +40,15 @@ describe('DemoBannerComponent', () => {
   it('should name the banner after the demo', () => {
     expect(
       (fixture.nativeElement as HTMLElement).querySelector('aside')!.getAttribute('aria-label'),
-    ).toBe('demo-label');
+    ).toBe('demo-banner-label');
   });
 
-  it('should include the short label shown on narrow screens', () => {
+  it('should show only the short label as visible text', () => {
     expect(
-      Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('strong')).some(
-        (element) => element.textContent?.trim() === 'demo-label-short',
+      Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('strong')).map((element) =>
+        element.textContent?.trim(),
       ),
-    ).toBe(true);
+    ).toEqual(['demo-label-short']);
   });
 
   it('should offer resetting the demo', () => {

@@ -1,7 +1,5 @@
-<aside *transloco="let t" class="demo-banner" [attr.aria-label]="t('demo-label')">
-  <strong class="label-full">{{ t('demo-label') }}</strong>
-  <strong class="label-short">{{ t('demo-label-short') }}</strong>
-  <span class="description">{{ t('demo-description') }}</span>
+<aside *transloco="let t" class="demo-banner" [attr.aria-label]="t('demo-banner-label')">
+  <strong>{{ t('demo-label-short') }}</strong>
   <app-demo-control-panel />
   <button appearance="secondary" iconStart="@tui.rotate-ccw" size="xs" tuiIconButton type="button" (click)="reset()">
     {{ t('demo-reset') }}

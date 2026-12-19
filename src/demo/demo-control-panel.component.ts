@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { TuiButton, TuiDialog } from '@taiga-ui/core';
@@ -23,12 +23,12 @@ export class DemoControlPanelComponent {
     { value: ProtectionLevel.Settings, label: 'demo-control-protection-settings' },
     { value: ProtectionLevel.All, label: 'demo-control-protection-all' },
   ];
-  protected open = false;
-  protected draft: DemoScenario | null = null;
+  protected readonly open = signal(false);
+  protected readonly draft = signal<DemoScenario | null>(null);
 
   protected openPanel(): void {
-    this.draft = this.backend.scenario();
-    this.open = true;
+    this.draft.set(this.backend.scenario());
+    this.open.set(true);
   }
 
   protected toggleFailure(scenario: DemoScenario, request: string, failing: boolean): void {

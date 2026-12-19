@@ -1,9 +1,13 @@
-@import (reference) '../app/shared/styles/responsive.less';
-
-.controls {
+.panel {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 1rem;
+}
+
+.intro {
+  margin: 0;
+  font: var(--tui-typography-body-s);
+  color: var(--tui-text-secondary);
 }
 
 .control {
@@ -15,31 +19,32 @@
 .group {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   border: 0;
 }
 
 .group-label {
+  margin: 0;
+  padding: 0;
   font: var(--tui-typography-body-s);
   color: var(--tui-text-secondary);
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  margin-block-start: 0.75rem;
-
-  button {
-    flex-basis: 100%;
-  }
+.segmented {
+  align-self: flex-start;
 }
 
-.desktop-layout({
-  .actions button {
-    flex-basis: auto;
-  }
-});
+.onboarding-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+}

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideTaiga, TuiRoot } from '@taiga-ui/core';
 import { TuiSegmented } from '@taiga-ui/kit';
@@ -80,7 +80,11 @@ describe('DemoControlPanelComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [HostComponent, getTranslationModuleMock()],
-      providers: [provideTaiga(), { provide: DemoBackend, useValue: backend }],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideTaiga(),
+        { provide: DemoBackend, useValue: backend },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HostComponent);
@@ -114,6 +118,35 @@ describe('DemoControlPanelComponent', () => {
       await fixture.whenStable();
 
       expect(control(label).checked).toBe(checked);
+    });
+  });
+
+  describe('sections', () => {
+    const sectionNamed = (name: string) =>
+      Array.from(document.querySelectorAll<HTMLElement>('[aria-labelledby]')).find(
+        (element) =>
+          document.getElementById(element.getAttribute('aria-labelledby')!)?.textContent?.trim() ===
+          name,
+      )!;
+
+    it.each`
+      section                      | member
+      ${'demo-control-behaviour'}  | ${'demo-control-reject-login'}
+      ${'demo-control-behaviour'}  | ${'demo-control-no-sensors'}
+      ${'demo-control-behaviour'}  | ${'demo-control-update-available'}
+      ${'demo-control-behaviour'}  | ${'demo-control-slow-responses'}
+      ${'demo-control-protection'} | ${'demo-control-protection-all'}
+      ${'demo-control-onboarding'} | ${'demo-control-restart-onboarding'}
+      ${'demo-control-onboarding'} | ${'demo-control-skip-onboarding'}
+    `('should place $member under $section', async ({ section, member }) => {
+      backend.scenario.mockReturnValue({ ...emptyScenario });
+      await press('demo-control-open');
+
+      expect(
+        Array.from(sectionNamed(section).querySelectorAll('label, button')).some(
+          (element) => element.textContent?.trim() === member,
+        ),
+      ).toBe(true);
     });
   });
 
@@ -179,6 +212,15 @@ describe('DemoControlPanelComponent', () => {
 
       expect(backend.applyScenario).not.toHaveBeenCalled();
       expect(reload).not.toHaveBeenCalled();
+    });
+
+    it('should close the dialog when cancelled', async () => {
+      backend.scenario.mockReturnValue({ ...emptyScenario });
+      await press('demo-control-open');
+
+      await press('demo-control-cancel');
+
+      expect(document.querySelector('tui-dialog')).toBeNull();
     });
 
     it('should run the onboarding again and reload the app', async () => {

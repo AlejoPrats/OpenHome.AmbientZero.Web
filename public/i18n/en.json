@@ -1,11 +1,12 @@
 {
     "login-title": "Enter your credentials",
-    "demo-label": "Demo App:",
+    "demo-banner-label": "Demo app",
     "demo-label-short": "Demo",
-    "demo-description": "Sample data, saved only in this browser. Any username and password signs in.",
+    "demo-control-intro": "Sample data, saved only in this browser. Any username and password signs in.",
     "demo-reset": "Reset",
     "demo-control-open": "Demo settings",
     "demo-control-title": "Demo settings",
+    "demo-control-behaviour": "Behaviour",
     "demo-control-reject-login": "Reject sign-in",
     "demo-control-protection": "Protection",
     "demo-control-protection-open": "Open",
@@ -22,5 +23,6 @@
     "demo-control-restart-onboarding": "Run onboarding again",
     "demo-control-skip-onboarding": "Skip onboarding",
     "demo-control-apply": "Apply",
-    "demo-control-cancel": "Cancel"
+    "demo-control-cancel": "Cancel",
+    "demo-control-onboarding": "Onboarding"
 }
