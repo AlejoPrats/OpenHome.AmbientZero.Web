@@ -49,10 +49,10 @@ export class AdvancedSettingsPage {
   }
 
   versionRow(moduleName: string): Locator {
-    return this.page.getByRole('main').locator('.table-row').filter({ hasText: moduleName });
+    return this.page.getByRole('main').getByRole('row').filter({ hasText: moduleName });
   }
 
   updateModuleButton(moduleName: string): Locator {
-    return this.versionRow(moduleName).locator('tui-icon');
+    return this.versionRow(moduleName).getByRole('button', { name: `Update ${moduleName}` });
   }
 }
