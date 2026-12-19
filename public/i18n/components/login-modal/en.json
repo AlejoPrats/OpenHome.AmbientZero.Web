@@ -4,8 +4,8 @@
     "try-again": "Try again in {{seconds}} seconds",
     "cancel": "Cancel",
     "login": "Login",
-    "login-successful": "Login Successful",
-    "access-granted": "Access Granted",
-    "wrong-credentials": "Username Or Password Incorrect",
+    "login-successful": "Login successful",
+    "access-granted": "Access granted",
+    "wrong-credentials": "Incorrect username or password",
     "login-failed": "Login failed"
 }

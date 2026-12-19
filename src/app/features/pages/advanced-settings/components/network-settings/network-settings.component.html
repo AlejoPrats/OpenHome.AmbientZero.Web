@@ -7,7 +7,7 @@
                 {{ t('title') }}
             </div>
         </div>
-        <div class="table-row-form">
+        <div id="ap-name" class="table-row-form">
             <div class="cell-title">
                 {{ t('name') }}
             </div>
@@ -18,7 +18,7 @@
                 </tui-textfield>
             </div>
         </div>
-        <div class="table-row-form">
+        <div id="ap-password" class="table-row-form">
             <div class="cell-title">
                 {{ t('password') }}
             </div>
@@ -32,7 +32,7 @@
                     [passwordInput]="accessPointSettings.accessPointPassword" [minPasswordLength]="8" />
             </div>
         </div>
-        <div class="table-row-form">
+        <div id="ap-channel" class="table-row-form">
             <div class="cell-title">
                 {{ t('channel') }}
             </div>
@@ -40,11 +40,11 @@
                 <tui-textfield tuiChevron>
                     <input tuiComboBox [(ngModel)]="selectedChannel" />
                     <tui-data-list-wrapper *tuiDropdown [items]="channels" />
-                    <tui-icon icon="@tui.radar" class="radar-button" [tuiHint]="t('scan-noise')" (click)="scanNetworkNoise()"></tui-icon>
+                    <tui-icon id="ap-scan-network" icon="@tui.radar" class="radar-button" [tuiHint]="t('scan-noise')" (click)="scanNetworkNoise()"></tui-icon>
                 </tui-textfield>
             </div>
         </div>
-        <div class="table-row-form">
+        <div id="ap-auth" class="table-row-form">
             <div class="cell-title">
                 {{ t('authentication-method') }}
             </div>

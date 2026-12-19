@@ -1,8 +1,8 @@
 {
     "temperature-chart": "Temperature Chart",
-    "previous-date": "Previous Date",
+    "previous-date": "Previous date",
     "today": "Today",
-    "next-date": "Next Date",
+    "next-date": "Next date",
     "date": "Date",
-    "pick-a-date": "Pick a date"
+    "pick-a-date": "Select a date"
 }

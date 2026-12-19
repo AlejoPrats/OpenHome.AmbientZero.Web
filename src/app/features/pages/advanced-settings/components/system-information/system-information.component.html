@@ -1,11 +1,11 @@
 <ng-container *transloco="let t">
-    <span id="advanced-settings-system-password-section">
+    <span id="advanced-settings-system-section">
         <div class="flex-table-form">
             <div class="table-row-form header-form">
                 <div>{{ t('systemInformation.system-status') }}</div>
             </div>
-            <div class="table-row-form status-cards">
-                <section class="card" tuiCardLarge="compact" [tuiCardCollapsed]="ramCollapsed()">
+            <div id="system-cards" class="table-row-form status-cards">
+                <section id="system-ram-card" class="card" tuiCardLarge="compact" [tuiCardCollapsed]="ramCollapsed()">
                     <header tuiHeader="body-m">
                         <hgroup tuiTitle>
                             <h2>{{ t('systemInformation.ram-status') }}</h2>
@@ -46,7 +46,7 @@
                         </dl>
                     </tui-expand>
                 </section>
-                <section class="card" tuiCardLarge="compact" [tuiCardCollapsed]="swapCollapsed()">
+                <section id="system-swap-card" class="card" tuiCardLarge="compact" [tuiCardCollapsed]="swapCollapsed()">
                     <header tuiHeader="body-m">
                         <hgroup tuiTitle>
                             <h2>{{ t('systemInformation.swap-status') }}</h2>
@@ -78,7 +78,7 @@
                         </dl>
                     </tui-expand>
                 </section>
-                <section class="card" tuiCardLarge="compact" [tuiCardCollapsed]="cpuCollapsed()">
+                <section id="system-temperature-card" class="card" tuiCardLarge="compact" [tuiCardCollapsed]="cpuCollapsed()">
                     <header tuiHeader="body-m">
                         <hgroup tuiTitle>
                             <h2>{{ t('systemInformation.cpu-status') }}</h2>
