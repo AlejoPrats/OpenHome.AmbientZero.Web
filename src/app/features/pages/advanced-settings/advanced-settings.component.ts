@@ -97,6 +97,7 @@ export class AdvancedSettingsComponent implements OnInit {
     {
       id: 5,
       selectorId: 'advanced-settings-system-tab',
+      tourTarget: TourTarget.AdvancedSettingsSystemTab,
       label: 'navBar.system',
       icon: '@tui.monitor-cog',
       enabled: true,

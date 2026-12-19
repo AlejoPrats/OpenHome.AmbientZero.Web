@@ -1,3 +1,4 @@
+import { TourTarget } from '../models/tour-target';
 import { APPLICATION_BASIC_SETTINGS_FIXTURE } from '../fixtures/application_basic_settings_fixture';
 import { OnboardingStep } from '../models/onboarding-step';
 
@@ -9,7 +10,7 @@ export const ONBOARDING_BASIC_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
     position: 'right',
   },
   {
-    element: '#timezone-table',
+    target: TourTarget.BasicSettingsTimeZone,
     title: 'timezone',
     navigateTo: '/settings',
     data: APPLICATION_BASIC_SETTINGS_FIXTURE,
@@ -17,14 +18,14 @@ export const ONBOARDING_BASIC_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
     position: 'right',
   },
   {
-    element: '#display-unit-table',
+    target: TourTarget.BasicSettingsDisplayUnit,
     title: 'display-unit',
     navigateTo: '/settings',
     description: 'sensors-desc',
     position: 'right',
   },
   {
-    element: '#tour-table',
+    target: TourTarget.BasicSettingsTour,
     title: 'tour',
     navigateTo: '/settings',
     description: 'basic-settings-desc',

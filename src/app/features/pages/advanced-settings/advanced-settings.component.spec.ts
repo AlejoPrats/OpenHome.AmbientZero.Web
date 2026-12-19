@@ -85,6 +85,7 @@ describe('AdvancedSettingsComponent', () => {
       ${TourTarget.AdvancedSettingsSecurityTab}
       ${TourTarget.AdvancedSettingsUsersTab}
       ${TourTarget.AdvancedSettingsDashboardTab}
+      ${TourTarget.AdvancedSettingsSystemTab}
     `('should name the $tab tab for the tour', ({ tab }) => {
       expect(fixture.nativeElement.querySelector(tourTargetSelector(tab))).not.toBeNull();
     });

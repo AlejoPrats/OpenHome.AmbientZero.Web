@@ -1,3 +1,4 @@
+import { TourTarget, tourTargetSelector } from 'app/core/components/onboarding/models/tour-target';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DeviceStatusResult } from 'app/shared/interfaces/device-status-result';
@@ -151,5 +152,17 @@ describe('SystemInformationComponent', () => {
       expect(getStatusLabel(CPU_CARD_POSITION)).toBe(label);
       expect(getStatusIcon(CPU_CARD_POSITION).classList).toContain(className);
     });
+  });
+
+  it.each`
+    target
+    ${TourTarget.AdvancedSettingsSystemSection}
+    ${TourTarget.SystemRamCard}
+    ${TourTarget.SystemSwapCard}
+    ${TourTarget.SystemTemperatureCard}
+  `('should name the $target element for the tour', async ({ target }) => {
+    await renderComponent(systemStatus);
+
+    expect(fixture.nativeElement.querySelector(tourTargetSelector(target))).not.toBeNull();
   });
 });
