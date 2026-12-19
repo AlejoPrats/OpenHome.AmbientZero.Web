@@ -20,8 +20,8 @@
     "demo-control-fail-basic-settings": "Enregistrement des réglages de base",
     "demo-control-fail-general-settings": "Enregistrement des réglages généraux",
     "demo-control-slow-responses": "Réponses lentes",
-    "demo-control-restart-onboarding": "Relancer l'introduction",
-    "demo-control-skip-onboarding": "Passer l'introduction",
+    "demo-control-restart-onboarding": "Relancer",
+    "demo-control-skip-onboarding": "Passer",
     "demo-control-apply": "Appliquer",
     "demo-control-cancel": "Annuler",
     "demo-control-onboarding": "Introduction"

@@ -20,8 +20,8 @@
     "demo-control-fail-basic-settings": "保存基本设置",
     "demo-control-fail-general-settings": "保存通用设置",
     "demo-control-slow-responses": "响应缓慢",
-    "demo-control-restart-onboarding": "重新运行引导",
-    "demo-control-skip-onboarding": "跳过引导",
+    "demo-control-restart-onboarding": "重新开始",
+    "demo-control-skip-onboarding": "跳过",
     "demo-control-apply": "应用",
     "demo-control-cancel": "取消",
     "demo-control-onboarding": "引导"

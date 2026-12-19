@@ -20,8 +20,8 @@
     "demo-control-fail-basic-settings": "Saving basic settings",
     "demo-control-fail-general-settings": "Saving general settings",
     "demo-control-slow-responses": "Slow responses",
-    "demo-control-restart-onboarding": "Run onboarding again",
-    "demo-control-skip-onboarding": "Skip onboarding",
+    "demo-control-restart-onboarding": "Run again",
+    "demo-control-skip-onboarding": "Skip",
     "demo-control-apply": "Apply",
     "demo-control-cancel": "Cancel",
     "demo-control-onboarding": "Onboarding"
