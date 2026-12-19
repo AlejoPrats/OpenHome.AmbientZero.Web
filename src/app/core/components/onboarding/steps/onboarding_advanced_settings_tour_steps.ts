@@ -60,32 +60,35 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
     description: 'advanced-settings-ap-section-desc',
     position: 'right',
   },
-    {
+  {
     element: '#ap-name',
     title: 'advanced-settings-ap-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-ap-section-desc',
     position: 'right',
   },
-    {
+  {
     element: '#ap-password',
     title: 'advanced-settings-ap-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-ap-section-desc',
     position: 'right',
-  },    {
+  },
+  {
     element: '#ap-channel',
     title: 'advanced-settings-ap-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-ap-section-desc',
     position: 'right',
-  },    {
+  },
+  {
     element: '#ap-scan-network',
     title: 'advanced-settings-ap-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-ap-section-desc',
     position: 'right',
-  },{
+  },
+  {
     element: '#ap-auth',
     title: 'advanced-settings-ap-section',
     navigateTo: '/advancedSettings',
@@ -128,7 +131,8 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
     data: APPLICATION_ADVANCED_SETTINGS_FIXTURE,
     description: 'advanced-settings-dashboard-tab-desc',
     position: 'right',
-  },  {
+  },
+  {
     element: '#advanced-settings-system-tab',
     title: 'advanced-settings-security-tab',
     shouldClick: true,
@@ -143,19 +147,21 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
     description: 'advanced-settings-security-tab-desc',
     position: 'right',
   },
-    {
+  {
     element: '#system-ram-card',
     title: 'advanced-settings-security-tab',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-security-tab-desc',
     position: 'right',
-  },  {
+  },
+  {
     element: '#system-swap-card',
     title: 'advanced-settings-security-tab',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-security-tab-desc',
     position: 'right',
-  },  {
+  },
+  {
     element: '#system-temperature-card',
     title: 'advanced-settings-security-tab',
     navigateTo: '/advancedSettings',
