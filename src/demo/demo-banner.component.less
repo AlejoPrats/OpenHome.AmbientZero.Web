@@ -1,6 +1,9 @@
 @import (reference) '../app/shared/styles/responsive.less';
 
 .demo-banner {
+  --tui-text-action: var(--tui-text-primary);
+  --tui-text-action-hover: var(--tui-text-primary);
+
   position: fixed;
   inset-block-start: 1.5rem;
   inset-inline-end: 5.75rem;
@@ -10,7 +13,7 @@
   gap: 0.5rem;
   padding: 0.25rem 0.5rem;
   border-radius: 1rem;
-  background: var(--tui-background-elevation-2);
+  background: var(--tui-status-warning);
   color: var(--tui-text-primary);
   box-shadow: var(--tui-shadow-medium);
   font: var(--tui-typography-body-s);
@@ -25,7 +28,8 @@
   pointer-events: auto;
 }
 
-.label-wide {
+.label-wide,
+.version {
   display: none;
 }
 
@@ -34,7 +38,8 @@
     display: none;
   }
 
-  .label-wide {
+  .label-wide,
+  .version {
     display: inline;
   }
 });
