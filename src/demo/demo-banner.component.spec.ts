@@ -1,17 +1,17 @@
-import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Subject } from 'rxjs';
 import { Mock, vi } from 'vitest';
 
 import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
 import { DemoBackend } from './demo-backend';
 import { DemoBannerComponent } from './demo-banner.component';
+import { DemoService } from './demo.service';
 
 describe('DemoBannerComponent', () => {
   let fixture: ComponentFixture<DemoBannerComponent>;
   let reset: Mock<() => void>;
   let reload: Mock<() => void>;
-  let http: HttpTestingController;
+  let version: Subject<string>;
 
   const getResetButton = () =>
     Array.from(
@@ -22,6 +22,7 @@ describe('DemoBannerComponent', () => {
     (fixture.nativeElement as HTMLElement).querySelector('.version')?.textContent?.trim();
 
   beforeEach(async () => {
+    version = new Subject();
     reset = vi.fn();
     reload = vi.fn();
     vi.stubGlobal('location', { reload });
@@ -29,13 +30,11 @@ describe('DemoBannerComponent', () => {
     await TestBed.configureTestingModule({
       imports: [DemoBannerComponent, getTranslationModuleMock()],
       providers: [
-        provideHttpClient(),
-        provideHttpClientTesting(),
         { provide: DemoBackend, useValue: { reset } },
+        { provide: DemoService, useValue: { getVersion: () => version } },
       ],
     }).compileComponents();
 
-    http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(DemoBannerComponent);
     fixture.detectChanges();
   });
@@ -73,29 +72,17 @@ describe('DemoBannerComponent', () => {
     expect(reload).toHaveBeenCalled();
   });
 
-  describe('when the version file is available', () => {
-    beforeEach(async () => {
-      http.expectOne('version.json').flush({ version: '1.2.3', isRelease: false });
-      await fixture.whenStable();
-    });
+  it('should show the frontend version', async () => {
+    version.next('1.2.3');
+    await fixture.whenStable();
 
-    it('should show the frontend version', () => {
-      expect(getVersion()).toBe('v1.2.3');
-    });
+    expect(getVersion()).toBe('v1.2.3');
   });
 
-  describe('when the version file is missing', () => {
-    beforeEach(async () => {
-      http.expectOne('version.json').flush('', { status: 404, statusText: 'Not Found' });
-      await fixture.whenStable();
-    });
+  it('should leave the version out when there is none', async () => {
+    version.complete();
+    await fixture.whenStable();
 
-    it('should leave the version out', () => {
-      expect(getVersion()).toBeUndefined();
-    });
-
-    it('should still offer resetting the demo', () => {
-      expect(getResetButton()).toBeTruthy();
-    });
+    expect(getVersion()).toBeUndefined();
   });
 });
