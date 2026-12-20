@@ -1,3 +1,5 @@
+import { TourTarget } from 'app/core/components/onboarding/models/tour-target';
+import { ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS } from 'app/core/components/onboarding/steps/onboarding_advanced_settings_tour_steps';
 import { SensorInformationResponse } from 'app/shared/interfaces/sensor-information-response';
 
 import { ApiMocks } from 'mock-api/api-mocks';
@@ -151,6 +153,36 @@ test.describe('Onboarding tour', () => {
       await expect(page.locator('[data-tour="sensor-delete"]').first()).toHaveClass(
         /driver-active-element/,
       );
+    });
+  });
+
+  test.describe('when the tour reaches the advanced settings', () => {
+    test.beforeEach(async ({ api, page }) => {
+      api.onboarding = ApiMocks.onboarding({ isApplicationTourPending: true });
+      await page.addInitScript(() => {
+        localStorage.setItem('onboarding_setup_pending', 'false');
+        localStorage.setItem('onboarding_step', '29');
+      });
+      await page.goto('/');
+    });
+
+    test('should point every step at its element, opening its tab, until the tour finishes', async ({
+      page,
+    }) => {
+      const tour = new Tour(page);
+      await expect(tour.element(TourTarget.NavAdvancedSettings)).toHaveClass(
+        /driver-active-element/,
+      );
+
+      for (const { target } of ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS.slice(1)) {
+        const element = tour.element(target!);
+        await expect(element).toBeVisible();
+        await tour.nextButton.click();
+        await expect(element).toHaveClass(/driver-active-element/);
+      }
+      await tour.finishButton.click();
+
+      await expect(tour.popover).toBeHidden();
     });
   });
 
