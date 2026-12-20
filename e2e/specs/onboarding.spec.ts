@@ -175,4 +175,31 @@ test.describe('Onboarding tour', () => {
       await expect(tour.title).toHaveText('Welcome to AmbientZero');
     });
   });
+
+  test.describe('when setting up the device', () => {
+    test.beforeEach(async ({ api, page }) => {
+      api.onboarding = ApiMocks.onboarding({ isSetupPending: true });
+      await page.goto('/');
+    });
+
+    test('should confirm each saved value by its name and accept a 6-character password', async ({
+      page,
+    }) => {
+      const tour = new Tour(page);
+      await tour.nextButton.click();
+
+      await tour.choose('English');
+      await expect(page.getByText('Language saved')).toBeVisible();
+
+      await tour.choose('UTC');
+      await expect(page.getByText('Time zone saved')).toBeVisible();
+
+      await tour.choose('Kelvin');
+      await expect(page.getByText('Temperature unit saved')).toBeVisible();
+
+      await tour.setPassword('abc123');
+      await expect(page.getByText('Password saved')).toBeVisible();
+      await expect(tour.title).toHaveText('Finish');
+    });
+  });
 });
