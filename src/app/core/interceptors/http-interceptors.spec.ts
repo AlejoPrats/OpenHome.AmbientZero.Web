@@ -11,7 +11,9 @@ import { vi } from 'vitest';
 
 import { httpInterceptors } from './http-interceptors';
 import { LoadingService } from '../services/loading.service';
+import { LocalStorageService } from '../services/local-storage.service';
 import { LoginService } from '../services/login.service';
+import { ApiMocks } from 'mock-api/api-mocks';
 
 describe('httpInterceptors', () => {
   const url = '/api/Sensor/GetSensors';
@@ -90,6 +92,20 @@ describe('httpInterceptors', () => {
 
     expect(await response).toEqual(['sensor']);
     expect(loadingService.loading()).toBe(false);
+  });
+
+  it('should resend the request with the new token only after logging in again', async () => {
+    const storage = TestBed.inject(LocalStorageService);
+    storage.setAuthenticationToken(ApiMocks.loginToken());
+    http.get(url).subscribe();
+    await expireSession();
+
+    storage.setAuthenticationToken('new-token');
+    await logInAgain();
+
+    expect(httpTesting.expectOne(url).request.headers.getAll('Authorization')).toEqual([
+      'bearer new-token',
+    ]);
   });
 
   it('should fail the request without loading when the login is cancelled', async () => {
