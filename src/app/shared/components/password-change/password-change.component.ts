@@ -42,7 +42,7 @@ export class PasswordChangeComponent {
       return false;
     }
 
-    if (this.password.length <= this.minPasswordLength()) {
+    if (this.password.length < this.minPasswordLength()) {
       return false;
     }
 
