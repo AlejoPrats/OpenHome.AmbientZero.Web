@@ -52,7 +52,7 @@ test.describe('Access and login', () => {
 
       await loginModal.login('test-user', 'wrong-password');
 
-      await expect(page.getByText('Username Or Password Incorrect')).toBeVisible();
+      await expect(page.getByText('Incorrect username or password')).toBeVisible();
       await expect(loginModal.dialog).toBeVisible();
     });
 
@@ -64,7 +64,7 @@ test.describe('Access and login', () => {
 
       for (let attempt = 0; attempt < 5; attempt++) {
         await loginModal.login('test-user', 'wrong-password');
-        await expect(page.getByText('Username Or Password Incorrect').first()).toBeVisible();
+        await expect(page.getByText('Incorrect username or password').first()).toBeVisible();
       }
 
       await expect(loginModal.loginButton).toBeDisabled();

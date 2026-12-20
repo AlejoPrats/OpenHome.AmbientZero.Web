@@ -20,7 +20,7 @@ test.describe('Basic settings', () => {
   test('should label the display unit field with readable text', async ({ page }) => {
     const settings = new BasicSettingsPage(page);
 
-    await expect(settings.unitField).toHaveAccessibleName('Select a Unit');
+    await expect(settings.unitField).toHaveAccessibleName('Select a unit');
   });
 
   test('should show the saved time zone', async ({ api, page }) => {
