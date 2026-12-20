@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 
+import { ProtectionLevel } from 'mock-api/api-mocks';
 import { MockRequest } from 'mock-api/mock-backend';
-import { DemoBackend } from './demo-backend';
+import { DemoBackend, DemoScenario } from './demo-backend';
 
 describe('DemoBackend', () => {
   let backend: DemoBackend;
@@ -26,6 +27,16 @@ describe('DemoBackend', () => {
     (backend.handle(request('GET', '/Sensor/GetSensorData')).body as { id: number }[]).map(
       ({ id }) => id,
     );
+
+  const scenarioWith = (changes: Partial<DemoScenario>): DemoScenario => ({
+    rejectLogin: false,
+    protectionLevel: ProtectionLevel.Open,
+    noSensors: false,
+    updateAvailable: true,
+    failingRequests: [],
+    slowResponses: false,
+    ...changes,
+  });
 
   beforeEach(() => {
     localStorage.clear();
@@ -56,6 +67,33 @@ describe('DemoBackend', () => {
     expect(sensorIds()).toEqual(remainingIds);
   });
 
+  describe('signed-in state', () => {
+    beforeEach(() => {
+      localStorage.setItem('token', 'token-value');
+      localStorage.setItem('permission_mode', '{"protectionMode":2,"expiresAt":9999999999999}');
+    });
+
+    it.each`
+      key
+      ${'token'}
+      ${'permission_mode'}
+    `('should remove the saved $key when the demo is reset', ({ key }) => {
+      backend.reset();
+
+      expect(localStorage.getItem(key)).toBeNull();
+    });
+
+    it.each`
+      key
+      ${'token'}
+      ${'permission_mode'}
+    `('should remove the saved $key when a scenario is applied', ({ key }) => {
+      backend.applyScenario(scenarioWith({}));
+
+      expect(localStorage.getItem(key)).toBeNull();
+    });
+  });
+
   it('should go back to the initial data and clear the app storage when reset', () => {
     const initialIds = sensorIds();
     backend.handle(request('DELETE', '/Sensor/DeleteSensor', { sensorId: String(initialIds[0]) }));
@@ -66,5 +104,111 @@ describe('DemoBackend', () => {
 
     expect(sensorIds()).toEqual(initialIds);
     expect(localStorage.getItem('hidden_sensors')).toBeNull();
+  });
+
+  describe('scenario', () => {
+    it('should keep the applied scenario after the app reloads', () => {
+      const applied = scenarioWith({
+        rejectLogin: true,
+        protectionLevel: ProtectionLevel.All,
+        noSensors: true,
+        updateAvailable: false,
+        failingRequests: ['GET /System/GetSystemInformation'],
+        slowResponses: true,
+      });
+      backend.applyScenario(applied);
+
+      backend = createBackend();
+
+      expect(backend.scenario()).toEqual(applied);
+    });
+
+    it('should answer a failing request with a server error', () => {
+      backend.applyScenario(scenarioWith({ failingRequests: ['GET /Sensor/GetSensorData'] }));
+
+      expect(backend.handle(request('GET', '/Sensor/GetSensorData')).status).toBe(500);
+    });
+
+    it('should answer no sensors when the scenario has none', () => {
+      backend.applyScenario(scenarioWith({ noSensors: true }));
+
+      expect(sensorIds()).toEqual([]);
+    });
+
+    it('should bring the sample sensors back when the scenario has sensors again', () => {
+      backend.applyScenario(scenarioWith({ noSensors: true }));
+
+      backend.applyScenario(scenarioWith({ noSensors: false }));
+
+      expect(sensorIds().length).toBeGreaterThan(0);
+    });
+
+    it('should show no module with a newer version when no update is available', () => {
+      backend.applyScenario(scenarioWith({ updateAvailable: false }));
+
+      const versions = backend.handle(request('GET', '/Versioning/GetVersions')).body as {
+        localVersion: string;
+        remoteVersion: string;
+      }[];
+
+      expect(
+        versions.every(({ localVersion, remoteVersion }) => localVersion === remoteVersion),
+      ).toBe(true);
+    });
+
+    it('should show the onboarding again when it is run again', () => {
+      backend.handle(request('PATCH', '/Onboarding/FinishOnboardingSetup'));
+      backend.handle(request('PATCH', '/Onboarding/FinishOnboardingTour'));
+
+      backend.restartOnboarding();
+
+      expect(backend.handle(request('GET', '/Onboarding/ValidateOnboarding')).body).toEqual({
+        isSetupPending: true,
+        isApplicationTourPending: true,
+      });
+    });
+  });
+
+  describe('skipping onboarding', () => {
+    beforeEach(() => {
+      localStorage.setItem('onboarding_setup_pending', 'true');
+      localStorage.setItem('onboarding_tour_pending', 'true');
+      localStorage.setItem('onboarding_step', '2');
+      localStorage.setItem('onboarding_tour_data', '{}');
+      localStorage.setItem('onboarding_tour_datamode', 'demo');
+    });
+
+    it('should mark the onboarding setup and tour as done', () => {
+      backend.skipOnboarding();
+
+      expect(backend.handle(request('GET', '/Onboarding/ValidateOnboarding')).body).toEqual({
+        isSetupPending: false,
+        isApplicationTourPending: false,
+      });
+    });
+
+    it.each`
+      key
+      ${'onboarding_setup_pending'}
+      ${'onboarding_tour_pending'}
+      ${'onboarding_step'}
+      ${'onboarding_tour_data'}
+      ${'onboarding_tour_datamode'}
+    `('should remove the saved $key from the app storage', ({ key }) => {
+      backend.skipOnboarding();
+
+      expect(localStorage.getItem(key)).toBeNull();
+    });
+
+    it('should keep the onboarding done after the app reloads', () => {
+      backend.skipOnboarding();
+
+      backend = createBackend();
+
+      expect(backend.handle(request('GET', '/Onboarding/ValidateOnboarding')).body).toEqual({
+        isSetupPending: false,
+        isApplicationTourPending: false,
+      });
+    });
   });
 });

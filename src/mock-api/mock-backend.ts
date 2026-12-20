@@ -26,6 +26,11 @@ export interface MockResponse {
   headers?: Record<string, string>;
 }
 
+export interface MockOverride {
+  response: MockResponse;
+  once?: boolean;
+}
+
 export interface MockBackendOptions {
   progressStep?: number;
 }
@@ -40,6 +45,7 @@ export abstract class MockBackend {
   advancedSettings: AdvancedSettingsResponse = ApiMocks.advancedSettings();
   versions: VersionResponse[] = ApiMocks.versions();
   loginSucceeds = true;
+  overrides: Record<string, MockOverride> = {};
 
   private readonly progressStep: number;
   private progress = COMPLETE;
@@ -48,7 +54,32 @@ export abstract class MockBackend {
     this.progressStep = progressStep;
   }
 
-  handle({ method, path, query, body }: MockRequest): MockResponse {
+  override(
+    method: string,
+    path: string,
+    response: MockResponse,
+    options: { once?: boolean } = {},
+  ): void {
+    this.overrides[`${method} ${path}`] = { response, once: options.once };
+  }
+
+  removeOverride(method: string, path: string): void {
+    delete this.overrides[`${method} ${path}`];
+  }
+
+  handle(request: MockRequest): MockResponse {
+    const key = `${request.method} ${request.path}`;
+    const override = this.overrides[key];
+    if (!override) {
+      return this.answer(request);
+    }
+    if (override.once) {
+      delete this.overrides[key];
+    }
+    return override.response;
+  }
+
+  private answer({ method, path, query, body }: MockRequest): MockResponse {
     switch (`${method} ${path}`) {
       case 'GET /Onboarding/ValidateOnboarding':
         return ok(this.onboarding);

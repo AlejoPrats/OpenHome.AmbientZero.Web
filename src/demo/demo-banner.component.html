@@ -1,7 +1,11 @@
-<aside *transloco="let t" class="demo-banner" [attr.aria-label]="t('demo-label')">
-  <strong>{{ t('demo-label') }}</strong>
-  <span>{{ t('demo-description') }}</span>
-  <button appearance="secondary" size="xs" tuiButton type="button" (click)="reset()">
+<aside *transloco="let t" class="demo-banner" tuiTheme="light" [attr.aria-label]="t('demo-banner-label')">
+  <strong class="label-short">{{ t('demo-label-short') }}</strong>
+  <strong class="label-wide">{{ t('demo-label-wide') }}</strong>
+  @if (versionFile.hasValue()) {
+    <span class="version">v{{ versionFile.value().version }}</span>
+  }
+  <app-demo-control-panel />
+  <button appearance="secondary" iconStart="@tui.rotate-ccw" size="xs" tuiIconButton type="button" (click)="reset()">
     {{ t('demo-reset') }}
   </button>
 </aside>

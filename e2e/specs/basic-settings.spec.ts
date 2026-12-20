@@ -55,9 +55,7 @@ test.describe('Basic settings', () => {
 
   test('should show an error when saving fails', async ({ api, page }) => {
     const settings = new BasicSettingsPage(page);
-    api.override('PUT', '/ApplicationSettings/SaveApplicationSettings', (route) =>
-      route.fulfill({ status: 500, body: '' }),
-    );
+    api.override('PUT', '/ApplicationSettings/SaveApplicationSettings', { status: 500 });
     await settings.selectUnit('Kelvin');
 
     await settings.save();

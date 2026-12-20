@@ -213,6 +213,29 @@ describe('MockBackend', () => {
     });
   });
 
+  describe('overrides', () => {
+    it('should answer with the override instead of the normal response', () => {
+      backend.override('GET', '/Sensor/GetSensorData', { status: 500 });
+
+      expect(send('GET', '/Sensor/GetSensorData').status).toBe(500);
+    });
+
+    it('should answer once with the override and then normally when set to once', () => {
+      backend.override('GET', '/Sensor/GetSensorData', { status: 401 }, { once: true });
+
+      const statuses = [1, 2].map(() => send('GET', '/Sensor/GetSensorData').status);
+
+      expect(statuses).toEqual([401, 200]);
+    });
+
+    it('should answer normally again once the override is removed', () => {
+      backend.override('GET', '/Sensor/GetSensorData', { status: 500 });
+      backend.removeOverride('GET', '/Sensor/GetSensorData');
+
+      expect(send('GET', '/Sensor/GetSensorData').status).toBe(200);
+    });
+  });
+
   describe('backups', () => {
     it('should report a long task as finished right away by default', () => {
       send('GET', '/Backup/GenerateBackup');

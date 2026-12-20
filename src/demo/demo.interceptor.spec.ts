@@ -9,6 +9,7 @@ import { TestBed } from '@angular/core/testing';
 import { firstValueFrom, Observable, of } from 'rxjs';
 import { Mock, vi } from 'vitest';
 
+import { DEMO_SLOW_RESPONSE_DELAY_MS, DemoBackend } from './demo-backend';
 import { demoInterceptor } from './demo.interceptor';
 
 describe('demoInterceptor', () => {
@@ -27,6 +28,22 @@ describe('demoInterceptor', () => {
 
   afterEach(() => {
     localStorage.clear();
+    vi.useRealTimers();
+  });
+
+  it('should answer after the response delay set in the demo', () => {
+    vi.useFakeTimers();
+    TestBed.inject(DemoBackend).responseDelayMs = DEMO_SLOW_RESPONSE_DELAY_MS;
+    const answer = vi.fn();
+    interceptor(new HttpRequest('GET', '/api/Onboarding/ValidateOnboarding'), next).subscribe(
+      answer,
+    );
+
+    vi.advanceTimersByTime(DEMO_SLOW_RESPONSE_DELAY_MS - 1);
+    expect(answer).not.toHaveBeenCalled();
+
+    vi.advanceTimersByTime(1);
+    expect(answer).toHaveBeenCalledTimes(1);
   });
 
   it('should be created', () => {
