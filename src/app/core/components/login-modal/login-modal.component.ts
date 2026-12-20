@@ -1,3 +1,4 @@
+import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
 import { ChangeDetectorRef, Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { interval } from 'rxjs';
@@ -76,23 +77,32 @@ export class LoginModalComponent implements OnInit {
           .subscribe();
         this.context.$implicit.complete();
       },
-      error: () => {
+      error: ({ status }: HttpErrorResponse) => {
+        if (status !== HttpStatusCode.Forbidden) {
+          this.showLoginError('login-unavailable');
+          return;
+        }
+
         const attempts = this.localStorageService.getLoginAttempts() + 1;
         this.localStorageService.setLoginAttempts(attempts);
-        this.notificationService
-          .open(translate('loginModal.wrong-credentials'), {
-            label: translate('loginModal.login-failed'),
-            appearance: 'negative',
-            block: 'end',
-            inline: 'end',
-            autoClose: 5000,
-          })
-          .subscribe();
+        this.showLoginError('wrong-credentials');
         if (attempts >= 5) {
           this.timerService.setTimer('login', 5 * 60_000); // 5 minutes
           this.localStorageService.clearLoginAttempts(); // reset counter
         }
       },
     });
+  }
+
+  private showLoginError(message: 'wrong-credentials' | 'login-unavailable') {
+    this.notificationService
+      .open(translate(`loginModal.${message}`), {
+        label: translate('loginModal.login-failed'),
+        appearance: 'negative',
+        block: 'end',
+        inline: 'end',
+        autoClose: 5000,
+      })
+      .subscribe();
   }
 }

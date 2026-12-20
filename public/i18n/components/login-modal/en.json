@@ -7,5 +7,6 @@
     "login-successful": "Login successful",
     "access-granted": "Access granted",
     "wrong-credentials": "Incorrect username or password",
+    "login-unavailable": "We couldn't sign you in right now. Please try again later",
     "login-failed": "Login failed"
 }
