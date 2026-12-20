@@ -135,7 +135,7 @@ describe('DemoBackend', () => {
       expect(backend.handle(request('GET', '/Sensor/GetSensorData')).status).toBe(500);
     });
 
-    it('should answer normally again once the request stops failing', () => {
+    it('should load the sensors again when their server error is turned off', () => {
       backend.applyScenario(scenarioWith({ failingRequests: ['GET /Sensor/GetSensorData'] }));
 
       backend.applyScenario(scenarioWith({ failingRequests: [] }));
@@ -171,7 +171,7 @@ describe('DemoBackend', () => {
       expect(outdatedModules().length).toBeGreaterThan(0);
     });
 
-    it('should show the onboarding again after the app reloads when it is run again', () => {
+    it('should show the onboarding after the reload when "Run again" is chosen', () => {
       backend.handle(request('PATCH', '/Onboarding/FinishOnboardingSetup'));
       backend.handle(request('PATCH', '/Onboarding/FinishOnboardingTour'));
 
