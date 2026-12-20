@@ -7,5 +7,6 @@
     "login-successful": "Connexion réussie",
     "access-granted": "Accès autorisé",
     "wrong-credentials": "Nom d'utilisateur ou mot de passe incorrect",
+    "login-unavailable": "Connexion impossible pour le moment. Réessayez plus tard",
     "login-failed": "Échec de la connexion"
 }

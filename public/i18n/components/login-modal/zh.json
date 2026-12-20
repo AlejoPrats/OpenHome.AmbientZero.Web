@@ -7,5 +7,6 @@
     "login-successful": "登录成功",
     "access-granted": "已授予访问权限",
     "wrong-credentials": "用户名或密码错误",
+    "login-unavailable": "暂时无法登录，请稍后重试",
     "login-failed": "登录失败"
 }
