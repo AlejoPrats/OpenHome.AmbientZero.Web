@@ -34,7 +34,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         switchMap((loggedIn) => {
           if (!loggedIn) return throwError(() => err);
           modifiedReq = modifiedReq.clone({
-            headers: modifiedReq.headers.append(
+            headers: modifiedReq.headers.set(
               'Authorization',
               `bearer ${localStorageService.getAuthenticationToken()}`,
             ),
