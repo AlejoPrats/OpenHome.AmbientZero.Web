@@ -1,3 +1,4 @@
+import { TourTarget, tourTargetSelector } from 'app/core/components/onboarding/models/tour-target';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { TranslocoTestingModule } from '@jsverse/transloco';
@@ -37,5 +38,14 @@ describe('Settings', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it.each`
+    target
+    ${TourTarget.BasicSettingsTimeZone}
+    ${TourTarget.BasicSettingsDisplayUnit}
+    ${TourTarget.BasicSettingsTour}
+  `('should name the $target element for the tour', ({ target }) => {
+    expect(fixture.nativeElement.querySelector(tourTargetSelector(target))).not.toBeNull();
   });
 });

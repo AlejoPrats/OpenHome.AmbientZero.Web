@@ -1,3 +1,4 @@
+import { TourTarget } from 'app/core/components/onboarding/models/tour-target';
 import { Component, effect, inject, input, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
@@ -42,6 +43,7 @@ import { NetworkScanModalComponent } from 'app/core/components/network-scan-moda
   styleUrl: './network-settings.component.less',
 })
 export class NetworkSettingsComponent implements OnInit {
+  protected readonly TourTarget = TourTarget;
   protected selectedSecurity = signal<string>('');
   protected ApSecurityList = ['open', 'password-protected'];
   protected data = input.required<AccessPointSettingsResponse>();

@@ -1,3 +1,4 @@
+import { TourTarget, tourTargetSelector } from 'app/core/components/onboarding/models/tour-target';
 import { Component, DestroyRef, inject } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
@@ -152,11 +153,11 @@ describe('OnboardingService', () => {
   describe('start', () => {
     beforeEach(() => {
       firstStepTarget = document.createElement('a');
-      firstStepTarget.id = 'nav-help';
+      firstStepTarget.dataset['tour'] = TourTarget.NavHelp;
       document.body.append(firstStepTarget);
       service.addStepCollection([
         {
-          element: '#nav-help',
+          target: TourTarget.NavHelp,
           title: 'help-nav',
           description: 'help-nav-desc',
           position: 'right',
@@ -233,7 +234,12 @@ describe('OnboardingService', () => {
 
       it('should describe each step to the tour', () => {
         expect(startedOptions().steps).toMatchObject([
-          { element: '#nav-help', side: 'right', canInteract: false, keyboardControl: true },
+          {
+            element: tourTargetSelector(TourTarget.NavHelp),
+            side: 'right',
+            canInteract: false,
+            keyboardControl: true,
+          },
           { element: undefined, side: 'bottom', canInteract: false, keyboardControl: true },
           { element: undefined, side: 'bottom', canInteract: true, keyboardControl: false },
         ]);

@@ -1,3 +1,4 @@
+import { TourTarget, tourTargetSelector } from 'app/core/components/onboarding/models/tour-target';
 import { TestBed } from '@angular/core/testing';
 import { Config, Driver, PopoverDOM } from 'driver.js';
 
@@ -44,7 +45,7 @@ describe('TourDriverService', () => {
     options = {
       steps: [
         {
-          element: '#nav-help',
+          element: tourTargetSelector(TourTarget.NavHelp),
           title: 'Title',
           description: 'Description',
           side: 'right',
@@ -115,7 +116,7 @@ describe('TourDriverService', () => {
     it('should place each step next to its element', () => {
       expect(config().steps).toMatchObject([
         {
-          element: '#nav-help',
+          element: tourTargetSelector(TourTarget.NavHelp),
           disableActiveInteraction: true,
           popover: { title: 'Title', description: 'Description', side: 'right' },
         },

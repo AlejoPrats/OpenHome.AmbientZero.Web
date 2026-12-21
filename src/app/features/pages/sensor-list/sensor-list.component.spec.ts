@@ -1,3 +1,4 @@
+import { TourTarget, tourTargetSelector } from 'app/core/components/onboarding/models/tour-target';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter } from '@angular/router';
 import { TuiResponsiveDialogService } from '@taiga-ui/addon-mobile';
@@ -185,6 +186,25 @@ describe('SensorList', () => {
         'sensor-list.no-sensor-message',
       );
       expect(getSensorRows()).toEqual([]);
+    });
+  });
+
+  describe('onboarding tour targets', () => {
+    beforeEach(() => {
+      showSensors([sensor]);
+    });
+
+    it.each`
+      column
+      ${TourTarget.SensorName}
+      ${TourTarget.SensorBattery}
+      ${TourTarget.SensorLastReading}
+      ${TourTarget.SensorTemperature}
+      ${TourTarget.SensorSignaling}
+      ${TourTarget.SensorTendency}
+      ${TourTarget.SensorActions}
+    `('should name the $column column for the tour', ({ column }) => {
+      expect(getPage().querySelector(`table thead th${tourTargetSelector(column)}`)).not.toBeNull();
     });
   });
 

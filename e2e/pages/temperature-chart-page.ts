@@ -15,7 +15,7 @@ export class TemperatureChartPage {
     this.dateField = main.getByRole('combobox', { name: 'Date' });
     this.previousDayButton = main.getByRole('button', { name: 'Previous Date' });
     this.nextDayButton = main.getByRole('button', { name: 'Next Date' });
-    this.chart = main.locator('#chart-canvas canvas').first();
+    this.chart = main.locator('.chart canvas').first();
     this.calendar = page.getByRole('listbox');
     this.todayButton = this.calendar.getByRole('button', { name: 'Today' });
   }

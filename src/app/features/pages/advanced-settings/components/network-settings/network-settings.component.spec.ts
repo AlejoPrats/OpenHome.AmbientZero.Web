@@ -1,3 +1,4 @@
+import { TourTarget, tourTargetSelector } from 'app/core/components/onboarding/models/tour-target';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { NetworkSettingsComponent } from './network-settings.component';
@@ -37,7 +38,19 @@ describe('NetworkSettingsComponent', () => {
 
   it('should mark the access point section for the onboarding tour', () => {
     expect(
-      fixture.nativeElement.querySelector('#advanced-settings-ap-section')?.textContent,
+      fixture.nativeElement.querySelector(tourTargetSelector(TourTarget.AdvancedSettingsApSection))
+        ?.textContent,
     ).toContain('pagesNetworkSettings.title');
+  });
+
+  it.each`
+    target
+    ${TourTarget.AccessPointName}
+    ${TourTarget.AccessPointPassword}
+    ${TourTarget.AccessPointChannel}
+    ${TourTarget.AccessPointNetworkScan}
+    ${TourTarget.AccessPointAuthentication}
+  `('should name the $target element for the tour', ({ target }) => {
+    expect(fixture.nativeElement.querySelector(tourTargetSelector(target))).not.toBeNull();
   });
 });
