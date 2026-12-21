@@ -22,7 +22,7 @@ import {
   timeout,
 } from 'rxjs';
 import { OnboardingStep } from '../models/onboarding-step';
-import { tourTargetSelector } from '../models/tour-target';
+import { TourTarget, tourTargetSelector } from '../models/tour-target';
 import { Router } from '@angular/router';
 import { LocalStorageService } from 'app/core/services/local-storage.service';
 import { TuiResponsiveDialogService } from '@taiga-ui/addon-mobile';
@@ -156,6 +156,12 @@ export class OnboardingService {
     };
   }
 
+  private openTab(tab?: TourTarget) {
+    if (tab) {
+      this.document.querySelector<HTMLElement>(tourTargetSelector(tab))?.click();
+    }
+  }
+
   private targetSelector(step?: OnboardingStep) {
     return step?.target ? tourTargetSelector(step.target) : undefined;
   }
@@ -185,9 +191,7 @@ export class OnboardingService {
 
     this.showAtElementOnceAdded(this.targetSelector(step));
 
-    if (step.shouldClick) {
-      this.tourDriver.clickActiveElement();
-    }
+    this.openTab(step.tab);
 
     const skipButton = this.localStorageService.getOnboaringSetupStatus()
       ? undefined

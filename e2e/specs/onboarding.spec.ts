@@ -1,5 +1,6 @@
 import { TourTarget } from 'app/core/components/onboarding/models/tour-target';
 import { ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS } from 'app/core/components/onboarding/steps/onboarding_advanced_settings_tour_steps';
+import { STORAGE_KEYS } from 'app/core/constants/storage-keys.constants';
 import { SensorInformationResponse } from 'app/shared/interfaces/sensor-information-response';
 
 import { ApiMocks } from 'mock-api/api-mocks';
@@ -183,6 +184,41 @@ test.describe('Onboarding tour', () => {
       await tour.finishButton.click();
 
       await expect(tour.popover).toBeHidden();
+    });
+  });
+
+  test.describe('when going back through the advanced settings', () => {
+    let previousTargets: TourTarget[];
+
+    test.beforeEach(async ({ api, page }) => {
+      const targets = ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS.map(({ target }) => target!);
+      previousTargets = targets
+        .slice(0, targets.indexOf(TourTarget.AdvancedSettingsSystemTab))
+        .reverse();
+      api.onboarding = ApiMocks.onboarding({ isApplicationTourPending: true });
+      await page.addInitScript(
+        ({ key, token }) => {
+          localStorage.setItem(key, token);
+          localStorage.setItem('onboarding_setup_pending', 'false');
+          localStorage.setItem('onboarding_step', '47');
+        },
+        { key: STORAGE_KEYS.TOKEN_STORAGE, token: ApiMocks.loginToken() },
+      );
+      await page.goto('/advancedSettings');
+    });
+
+    test('should open the tab of every step and point the step at its element', async ({
+      page,
+    }) => {
+      const tour = new Tour(page);
+      await expect(tour.element(TourTarget.AdvancedSettingsSystemTab)).toHaveClass(
+        /driver-active-element/,
+      );
+
+      for (const target of previousTargets) {
+        await tour.backButton.click();
+        await expect(tour.element(target)).toHaveClass(/driver-active-element/);
+      }
     });
   });
 

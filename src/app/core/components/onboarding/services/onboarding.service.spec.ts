@@ -39,7 +39,6 @@ describe('OnboardingService', () => {
     previous: ReturnType<typeof vi.fn>;
     stop: ReturnType<typeof vi.fn>;
     activeIndex: ReturnType<typeof vi.fn>;
-    clickActiveElement: ReturnType<typeof vi.fn>;
   };
   let popover: Pick<
     TourPopover,
@@ -54,6 +53,7 @@ describe('OnboardingService', () => {
   >;
   let host: HTMLElement;
   let firstStepTarget: HTMLElement;
+  let tab: HTMLButtonElement;
   let skipButton: HTMLButtonElement;
   let language: BehaviorSubject<string>;
 
@@ -81,7 +81,6 @@ describe('OnboardingService', () => {
       previous: vi.fn(),
       stop: vi.fn(),
       activeIndex: vi.fn(() => 2),
-      clickActiveElement: vi.fn(),
     };
     host = document.createElement('div');
     skipButton = document.createElement('button');
@@ -126,6 +125,7 @@ describe('OnboardingService', () => {
 
   afterEach(() => {
     firstStepTarget?.remove();
+    tab?.remove();
     vi.useRealTimers();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
@@ -154,7 +154,9 @@ describe('OnboardingService', () => {
     beforeEach(() => {
       firstStepTarget = document.createElement('a');
       firstStepTarget.dataset['tour'] = TourTarget.NavHelp;
-      document.body.append(firstStepTarget);
+      tab = document.createElement('button');
+      tab.dataset['tour'] = TourTarget.AdvancedSettingsNetworkTab;
+      document.body.append(firstStepTarget, tab);
       service.addStepCollection([
         {
           target: TourTarget.NavHelp,
@@ -162,7 +164,12 @@ describe('OnboardingService', () => {
           description: 'help-nav-desc',
           position: 'right',
         },
-        { title: 'chart', navigateTo: '/chart', data: { id: 1 }, shouldClick: true },
+        {
+          title: 'chart',
+          navigateTo: '/chart',
+          data: { id: 1 },
+          tab: TourTarget.AdvancedSettingsNetworkTab,
+        },
         { title: 'setup', component: StepComponent, canInteract: true },
       ]);
     });
@@ -330,10 +337,13 @@ describe('OnboardingService', () => {
         expect(localStorageService.getOnboardingTourData()).toEqual({ id: 1 });
       });
 
-      it('should click the element of a step that asks for it', () => {
+      it('should open the tab of a step', () => {
+        const openTab = vi.fn();
+        tab.addEventListener('click', openTab);
+
         renderStep(1);
 
-        expect(tourDriver.clickActiveElement).toHaveBeenCalledTimes(1);
+        expect(openTab).toHaveBeenCalledTimes(1);
       });
 
       it('should show the component of a step', () => {

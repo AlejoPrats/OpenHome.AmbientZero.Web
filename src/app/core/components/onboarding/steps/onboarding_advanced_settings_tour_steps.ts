@@ -13,6 +13,7 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   },
   {
     target: TourTarget.AdvancedSettingsGeneralTab,
+    tab: TourTarget.AdvancedSettingsGeneralTab,
     title: 'advanced-settings-general-tab',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-general-tab-desc',
@@ -20,6 +21,7 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   },
   {
     target: TourTarget.AdvancedSettingsUpdateSection,
+    tab: TourTarget.AdvancedSettingsGeneralTab,
     title: 'advanced-settings-update-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-update-section-desc',
@@ -27,6 +29,7 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   },
   {
     target: TourTarget.AdvancedSettingsBatterySection,
+    tab: TourTarget.AdvancedSettingsGeneralTab,
     title: 'advanced-settings-battery-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-battery-section-desc',
@@ -34,6 +37,7 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   },
   {
     target: TourTarget.AdvancedSettingsVersionSection,
+    tab: TourTarget.AdvancedSettingsGeneralTab,
     title: 'advanced-settings-version-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-version-section-desc',
@@ -41,6 +45,7 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   },
   {
     target: TourTarget.AdvancedSettingsBackupSection,
+    tab: TourTarget.AdvancedSettingsGeneralTab,
     title: 'advanced-settings-backup-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-backup-section-desc',
@@ -48,14 +53,15 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   },
   {
     target: TourTarget.AdvancedSettingsNetworkTab,
+    tab: TourTarget.AdvancedSettingsNetworkTab,
     title: 'advanced-settings-network-tab',
-    shouldClick: true,
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-network-tab-desc',
     position: 'right',
   },
   {
     target: TourTarget.AdvancedSettingsApSection,
+    tab: TourTarget.AdvancedSettingsNetworkTab,
     title: 'advanced-settings-ap-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-ap-section-desc',
@@ -63,6 +69,7 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   },
   {
     target: TourTarget.AccessPointName,
+    tab: TourTarget.AdvancedSettingsNetworkTab,
     title: 'advanced-settings-ap-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-ap-section-desc',
@@ -70,6 +77,7 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   },
   {
     target: TourTarget.AccessPointPassword,
+    tab: TourTarget.AdvancedSettingsNetworkTab,
     title: 'advanced-settings-ap-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-ap-section-desc',
@@ -77,6 +85,7 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   },
   {
     target: TourTarget.AccessPointChannel,
+    tab: TourTarget.AdvancedSettingsNetworkTab,
     title: 'advanced-settings-ap-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-ap-section-desc',
@@ -84,6 +93,7 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   },
   {
     target: TourTarget.AccessPointNetworkScan,
+    tab: TourTarget.AdvancedSettingsNetworkTab,
     title: 'advanced-settings-ap-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-ap-section-desc',
@@ -91,6 +101,7 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   },
   {
     target: TourTarget.AccessPointAuthentication,
+    tab: TourTarget.AdvancedSettingsNetworkTab,
     title: 'advanced-settings-ap-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-ap-section-desc',
@@ -98,14 +109,15 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   },
   {
     target: TourTarget.AdvancedSettingsSecurityTab,
+    tab: TourTarget.AdvancedSettingsSecurityTab,
     title: 'advanced-settings-security-tab',
-    shouldClick: true,
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-security-tab-desc',
     position: 'right',
   },
   {
     target: TourTarget.AdvancedSettingsSystemPasswordSection,
+    tab: TourTarget.AdvancedSettingsSecurityTab,
     title: 'advanced-settings-system-password-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-system-password-section-desc',
@@ -113,6 +125,7 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   },
   {
     target: TourTarget.AdvancedSettingsApplicationSecuritySection,
+    tab: TourTarget.AdvancedSettingsSecurityTab,
     title: 'advanced-settings-application-security-section',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-application-security-section-desc',
@@ -135,14 +148,15 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   },
   {
     target: TourTarget.AdvancedSettingsSystemTab,
+    tab: TourTarget.AdvancedSettingsSystemTab,
     title: 'advanced-settings-security-tab',
-    shouldClick: true,
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-security-tab-desc',
     position: 'right',
   },
   {
     target: TourTarget.AdvancedSettingsSystemSection,
+    tab: TourTarget.AdvancedSettingsSystemTab,
     title: 'advanced-settings-security-tab',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-security-tab-desc',
@@ -150,6 +164,7 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   },
   {
     target: TourTarget.SystemRamCard,
+    tab: TourTarget.AdvancedSettingsSystemTab,
     title: 'advanced-settings-security-tab',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-security-tab-desc',
@@ -157,6 +172,7 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   },
   {
     target: TourTarget.SystemSwapCard,
+    tab: TourTarget.AdvancedSettingsSystemTab,
     title: 'advanced-settings-security-tab',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-security-tab-desc',
@@ -164,6 +180,7 @@ export const ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   },
   {
     target: TourTarget.SystemTemperatureCard,
+    tab: TourTarget.AdvancedSettingsSystemTab,
     title: 'advanced-settings-security-tab',
     navigateTo: '/advancedSettings',
     description: 'advanced-settings-security-tab-desc',

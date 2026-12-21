@@ -7,7 +7,7 @@ export interface OnboardingStep {
   title: string;
   description?: string;
   component?: Type<unknown>;
-  shouldClick?: boolean;
+  tab?: TourTarget;
   canInteract?: boolean;
   data?: object;
   navigateTo?: string;
