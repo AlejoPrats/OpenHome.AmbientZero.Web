@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
+import { VersionResponse } from 'app/shared/interfaces/version-response';
 import { ProtectionLevel } from 'mock-api/api-mocks';
 import { MockRequest } from 'mock-api/mock-backend';
 import { DemoBackend, DemoScenario } from './demo-backend';
@@ -26,6 +27,11 @@ describe('DemoBackend', () => {
   const sensorIds = () =>
     (backend.handle(request('GET', '/Sensor/GetSensorData')).body as { id: number }[]).map(
       ({ id }) => id,
+    );
+
+  const outdatedModules = () =>
+    (backend.handle(request('GET', '/Versioning/GetVersions')).body as VersionResponse[]).filter(
+      ({ localVersion, remoteVersion }) => localVersion !== remoteVersion,
     );
 
   const scenarioWith = (changes: Partial<DemoScenario>): DemoScenario => ({
@@ -129,6 +135,14 @@ describe('DemoBackend', () => {
       expect(backend.handle(request('GET', '/Sensor/GetSensorData')).status).toBe(500);
     });
 
+    it('should load the sensors again when their server error is turned off', () => {
+      backend.applyScenario(scenarioWith({ failingRequests: ['GET /Sensor/GetSensorData'] }));
+
+      backend.applyScenario(scenarioWith({ failingRequests: [] }));
+
+      expect(backend.handle(request('GET', '/Sensor/GetSensorData')).status).toBe(200);
+    });
+
     it('should answer no sensors when the scenario has none', () => {
       backend.applyScenario(scenarioWith({ noSensors: true }));
 
@@ -146,21 +160,23 @@ describe('DemoBackend', () => {
     it('should show no module with a newer version when no update is available', () => {
       backend.applyScenario(scenarioWith({ updateAvailable: false }));
 
-      const versions = backend.handle(request('GET', '/Versioning/GetVersions')).body as {
-        localVersion: string;
-        remoteVersion: string;
-      }[];
-
-      expect(
-        versions.every(({ localVersion, remoteVersion }) => localVersion === remoteVersion),
-      ).toBe(true);
+      expect(outdatedModules()).toEqual([]);
     });
 
-    it('should show the onboarding again when it is run again', () => {
+    it('should show a module with a newer version when an update is available again', () => {
+      backend.applyScenario(scenarioWith({ updateAvailable: false }));
+
+      backend.applyScenario(scenarioWith({ updateAvailable: true }));
+
+      expect(outdatedModules().length).toBeGreaterThan(0);
+    });
+
+    it('should show the onboarding after the reload when "Run again" is chosen', () => {
       backend.handle(request('PATCH', '/Onboarding/FinishOnboardingSetup'));
       backend.handle(request('PATCH', '/Onboarding/FinishOnboardingTour'));
 
       backend.restartOnboarding();
+      backend = createBackend();
 
       expect(backend.handle(request('GET', '/Onboarding/ValidateOnboarding')).body).toEqual({
         isSetupPending: true,

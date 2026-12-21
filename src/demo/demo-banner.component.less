@@ -21,25 +21,25 @@
   transform: translateY(-50%);
   inline-size: max-content;
   max-inline-size: calc(100% - 2rem);
-}
 
-.demo-banner,
-.demo-banner ::ng-deep * {
-  pointer-events: auto;
-}
-
-.label-wide,
-.version {
-  display: none;
-}
-
-.desktop-layout({
-  .label-short {
-    display: none;
+  &,
+  button {
+    pointer-events: auto;
   }
 
   .label-wide,
   .version {
-    display: inline;
+    display: none;
   }
-});
+
+  .desktop-layout({
+    .label-short {
+      display: none;
+    }
+
+    .label-wide,
+    .version {
+      display: inline;
+    }
+  });
+}

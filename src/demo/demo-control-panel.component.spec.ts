@@ -113,9 +113,7 @@ describe('DemoControlPanelComponent', () => {
     `('should show the control $label checked as $checked', async ({ label, checked }) => {
       backend.scenario.mockReturnValue({ ...reflectingScenario });
 
-      buttonNamed('demo-control-open').click();
-      fixture.detectChanges();
-      await fixture.whenStable();
+      await press('demo-control-open');
 
       expect(control(label).checked).toBe(checked);
     });
@@ -174,16 +172,21 @@ describe('DemoControlPanelComponent', () => {
   });
 
   describe('applying', () => {
-    it('should apply the protection level picked on the protection control', async () => {
-      backend.scenario.mockReturnValue({ ...emptyScenario });
+    it.each`
+      option                                | current                     | picked
+      ${'demo-control-protection-open'}     | ${ProtectionLevel.All}      | ${ProtectionLevel.Open}
+      ${'demo-control-protection-settings'} | ${ProtectionLevel.Open}     | ${ProtectionLevel.Settings}
+      ${'demo-control-protection-all'}      | ${ProtectionLevel.Settings} | ${ProtectionLevel.All}
+    `('should apply the protection level of $option', async ({ option, current, picked }) => {
+      backend.scenario.mockReturnValue({ ...emptyScenario, protectionLevel: current });
       await press('demo-control-open');
-      await press('demo-control-protection-all');
+      await press(option);
 
       await press('demo-control-apply');
 
       expect(backend.applyScenario).toHaveBeenCalledWith({
         ...emptyScenario,
-        protectionLevel: ProtectionLevel.All,
+        protectionLevel: picked,
       });
     });
 
