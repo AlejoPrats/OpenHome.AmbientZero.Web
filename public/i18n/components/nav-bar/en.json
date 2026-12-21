@@ -1,0 +1,11 @@
+{
+    "update-from-server": "Update from Server",
+    "update-from-file": "Update from File",
+    "general": "General",
+    "network": "Network",
+    "security": "Security",
+    "users": "Users",
+    "dashboard": "Dashboard",
+    "system": "System",
+    "coming-soon": "Coming Soon"
+}

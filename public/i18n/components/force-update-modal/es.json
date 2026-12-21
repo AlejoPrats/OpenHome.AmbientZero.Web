@@ -1,0 +1,5 @@
+{
+    "server-description": "Esta opción obtendrá la última versión disponible en el servidor remoto de OpenHomeProject. La acción se ejecutará sin comprobar versiones, así que procede con precaución",
+    "cancel": "Cancelar",
+    "update": "Actualizar"
+}

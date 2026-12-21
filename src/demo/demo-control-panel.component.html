@@ -1,0 +1,113 @@
+<ng-container *transloco="let t">
+  <button class="open-panel" appearance="secondary" iconStart="@tui.settings" size="xs" tuiIconButton type="button" (click)="openPanel()">
+    {{ t('demo-control-open') }}
+  </button>
+
+  <ng-template [tuiDialogOptions]="{ label: t('demo-control-title') }" [(tuiDialog)]="open">
+    @if (draft(); as scenario) {
+      <div class="panel">
+        <p class="intro">{{ t('demo-control-intro') }}</p>
+
+        <section class="group" aria-labelledby="demo-behaviour-label">
+          <h3 class="group-label" id="demo-behaviour-label">{{ t('demo-control-behaviour') }}</h3>
+
+          <label class="control">
+            <input
+              tuiSwitch
+              type="checkbox"
+              size="m"
+              [ngModel]="scenario.rejectLogin"
+              (ngModelChange)="change('rejectLogin', $event)"
+            />
+            {{ t('demo-control-reject-login') }}
+          </label>
+
+          <label class="control">
+            <input
+              tuiSwitch
+              type="checkbox"
+              size="m"
+              [ngModel]="scenario.noSensors"
+              (ngModelChange)="change('noSensors', $event)"
+            />
+            {{ t('demo-control-no-sensors') }}
+          </label>
+
+          <label class="control">
+            <input
+              tuiSwitch
+              type="checkbox"
+              size="m"
+              [ngModel]="scenario.updateAvailable"
+              (ngModelChange)="change('updateAvailable', $event)"
+            />
+            {{ t('demo-control-update-available') }}
+          </label>
+
+          <label class="control">
+            <input
+              tuiSwitch
+              type="checkbox"
+              size="m"
+              [ngModel]="scenario.slowResponses"
+              (ngModelChange)="change('slowResponses', $event)"
+            />
+            {{ t('demo-control-slow-responses') }}
+          </label>
+        </section>
+
+        <section class="group" aria-labelledby="demo-protection-label">
+          <h3 class="group-label" id="demo-protection-label">{{ t('demo-control-protection') }}</h3>
+          <tui-segmented
+            class="segmented"
+            size="s"
+            role="group"
+            aria-labelledby="demo-protection-label"
+            [activeItemIndex]="protectionIndex(scenario)"
+            (activeItemIndexChange)="setProtection($event)"
+          >
+            @for (option of protectionOptions; track option.value) {
+              <button type="button">{{ t(option.label) }}</button>
+            }
+          </tui-segmented>
+        </section>
+
+        <fieldset class="group">
+          <legend class="group-label">{{ t('demo-control-server-errors') }}</legend>
+          @for (failure of failureOptions; track failure.request) {
+            <label class="control">
+              <input
+                #failing
+                type="checkbox"
+                [checked]="scenario.failingRequests.includes(failure.request)"
+                (change)="toggleFailure(failure.request, failing.checked)"
+              />
+              {{ t(failure.label) }}
+            </label>
+          }
+        </fieldset>
+
+        <section class="group" aria-labelledby="demo-onboarding-label">
+          <h3 class="group-label" id="demo-onboarding-label">{{ t('demo-control-onboarding') }}</h3>
+          <div class="onboarding-actions">
+            <button appearance="secondary" size="s" tuiButton type="button" (click)="restartOnboarding()">
+              {{ t('demo-control-restart-onboarding') }}
+            </button>
+            <button appearance="secondary" size="s" tuiButton type="button" (click)="skipOnboarding()">
+              {{ t('demo-control-skip-onboarding') }}
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <footer class="actions">
+        <button appearance="secondary" size="s" tuiButton type="button" (click)="open.set(false)">
+          {{ t('demo-control-cancel') }}
+        </button>
+        <button size="s" tuiButton type="button" (click)="apply(scenario)">
+          {{ t('demo-control-apply') }}
+        </button>
+      </footer>
+    }
+  </ng-template>
+</ng-container>

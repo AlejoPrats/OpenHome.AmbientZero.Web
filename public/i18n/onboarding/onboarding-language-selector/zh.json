@@ -1,0 +1,14 @@
+{
+    "back": "返回",
+    "next": "下一步",
+    "finish": "完成",
+    "select-your-language": "选择语言",
+    "success": "成功",
+    "error": "错误",
+    "language-saved": "语言已保存",
+    "language-not-saved": "无法保存语言",
+    "select-your-unit": "选择温度单位",
+    "setup-completed": "设备设置已成功完成。",
+    "change-values": "你可以使用刚刚设置的管理员用户和密码，在应用的设置部分修改这些值",
+    "quick-tour": "接下来将快速导览应用。你可以随时跳过导览，之后点击设置部分中的按钮重新开始"
+}

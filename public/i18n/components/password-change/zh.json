@@ -1,0 +1,6 @@
+{
+    "type-password": "输入密码",
+    "confirm-password": "确认密码",
+    "strength": "密码强度：",
+    "too-short": "请输入超过 {{min}} 个字符的密码"
+}

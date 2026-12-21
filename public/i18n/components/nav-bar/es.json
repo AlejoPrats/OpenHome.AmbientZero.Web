@@ -1,0 +1,11 @@
+{
+    "update-from-server": "Actualizar desde el Servidor",
+    "update-from-file": "Actualizar desde Archivo",
+    "general": "General",
+    "network": "Red",
+    "security": "Seguridad",
+    "users": "Usuarios",
+    "dashboard": "Panel",
+    "system": "Sistema",
+    "coming-soon": "Próximamente"
+}

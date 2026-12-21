@@ -1,0 +1,6 @@
+{
+    "resource-warning": "To import the information into the database, you must choose a backup file and click on \"Import\". Be aware that this is a resource-consuming process, you may lose sensor reports and the application will not be operational until the import is finished",
+    "duration-warning": "Please note that if you decide to import a backup, it may take some time depending on the amount of data it needs to import. You will have a progress bar on the screen. Even if you reload the page, the process will not stop; however, the application will not work correctly until the process is finished",
+    "import": "Import",
+    "cancel": "Cancel"
+}

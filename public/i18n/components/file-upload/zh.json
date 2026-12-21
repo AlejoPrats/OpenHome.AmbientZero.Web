@@ -1,0 +1,12 @@
+{
+    "filename": "文件名：",
+    "size": "大小：",
+    "remove": "移除",
+    "upload-successful": "文件上传成功",
+    "upload-failed": "文件上传失败",
+    "success": "成功",
+    "error": "错误",
+    "reference-required": "必须设置 referenceId 才能执行此功能",
+    "wrong-type": "⛔ 文件必须是“{{accepted}}”类型，你尝试上传的是“{{actual}}”文件",
+    "or": "或"
+}

@@ -1,0 +1,14 @@
+{
+    "basic-settings": "基本设置",
+    "timezone": "时区",
+    "display-unit": "显示单位",
+    "tour": "导览",
+    "take-the-tour": "开始导览",
+    "save": "保存",
+    "saved": "设置保存成功",
+    "select-timezone": "选择你的时区",
+    "select-display-unit": "选择你偏好的显示单位",
+    "not-saved": "设置保存失败",
+    "success": "成功",
+    "error": "错误"
+}

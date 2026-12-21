@@ -1,0 +1,14 @@
+{
+    "back": "Back",
+    "next": "Next",
+    "finish": "Finish",
+    "select-your-language": "Select your language",
+    "success": "Success",
+    "error": "Error",
+    "language-saved": "Language saved",
+    "language-not-saved": "We couldn't save the language",
+    "select-your-unit": "Select your temperature unit preference",
+    "setup-completed": "Device setup completed successfully",
+    "change-values": "You can change these values in Settings using your admin user and password you've just set",
+    "quick-tour": "Let's take a quick tour around the application. You can skip the tour at any time and take it again by clicking Settings"
+}

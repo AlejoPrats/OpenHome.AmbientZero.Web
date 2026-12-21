@@ -1,0 +1,45 @@
+@import (reference) '../app/shared/styles/responsive.less';
+
+.demo-banner {
+  --tui-text-action: var(--tui-text-primary);
+  --tui-text-action-hover: var(--tui-text-primary);
+
+  position: fixed;
+  inset-block-start: 1.5rem;
+  inset-inline-end: 5.75rem;
+  z-index: 1000000002;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 1rem;
+  background: var(--tui-status-warning);
+  color: var(--tui-text-primary);
+  box-shadow: var(--tui-shadow-medium);
+  font: var(--tui-typography-body-s);
+  white-space: nowrap;
+  transform: translateY(-50%);
+  inline-size: max-content;
+  max-inline-size: calc(100% - 2rem);
+
+  &,
+  button {
+    pointer-events: auto;
+  }
+
+  .label-wide,
+  .version {
+    display: none;
+  }
+
+  .desktop-layout({
+    .label-short {
+      display: none;
+    }
+
+    .label-wide,
+    .version {
+      display: inline;
+    }
+  });
+}

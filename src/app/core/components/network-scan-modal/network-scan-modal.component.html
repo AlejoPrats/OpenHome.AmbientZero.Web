@@ -1,0 +1,54 @@
+<ng-container *transloco="let t">
+    <div class="table-scroll">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th scope="col">
+                        {{ t('networkScanModal.channel') }}
+                    </th>
+                    <th scope="col">
+                        {{ t('networkScanModal.noise') }}
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (channel of wirelessScanResult.channels; track channel)
+                {
+                <tr>
+                    <td>
+                        <label>
+                            <input type="radio" name="channel" [checked]="selectedChannel() === channel.channel"
+                                (change)="selectChannel(channel.channel)" />
+                            {{channel.channel}}
+                        </label>
+                        @if(channel.channel === wirelessScanResult.recommendedChannel)
+                        {
+                        <span role="img" [attr.aria-label]="t('networkScanModal.recommended')">⭐</span>
+                        }
+                    </td>
+                    <td>
+                        {{channel.rawNoise}}
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        <div class="footer-buttons">
+            <button size="s" appearance="secondary" tuiButton type="button"
+                (click)="submitSelectedChannel()"
+                [disabled]="selectedChannelButton()">
+                {{ t('networkScanModal.set-selected') }}
+            </button>
+            <button size="s" appearance="secondary" tuiButton type="button" (click)="submitRecomendedChannel()"
+                [disabled]="recommendedChannelButton()">
+                {{ t('networkScanModal.set-recommended') }}
+            </button>
+            <button size="s" tuiButton type="button" (click)="close()">
+                {{ t('networkScanModal.close') }}
+            </button>
+        </div>
+    </footer>
+</ng-container>
