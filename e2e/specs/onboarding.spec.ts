@@ -5,6 +5,7 @@ import { SensorInformationResponse } from 'app/shared/interfaces/sensor-informat
 
 import { ApiMocks } from 'mock-api/api-mocks';
 import { expect, test } from '../support/test';
+import { LoginModal } from '../pages/login-modal';
 import { Tour } from '../pages/tour';
 import { SiteLayout } from '../pages/site-layout';
 import { SensorListPage } from '../pages/sensor-list-page';
@@ -123,12 +124,14 @@ test.describe('Onboarding tour', () => {
       await page.goto('/');
     });
 
-    test('should show the real sensors', async ({ page }) => {
+    test('should go to Home and show the real sensors afterwards', async ({ page }) => {
       const tour = new Tour(page);
       const sensorList = new SensorListPage(page);
       await expect(sensorList.row(sampleSensor.deviceVirtualName!)).toBeVisible();
 
       await tour.skip('Yes');
+      await expect(page).toHaveURL('/');
+      await new SiteLayout(page).goToSection('Sensors');
 
       await expect(sensorList.row(realSensor.deviceVirtualName!)).toBeVisible();
       await expect(sensorList.row(sampleSensor.deviceVirtualName!)).toBeHidden();
@@ -167,7 +170,7 @@ test.describe('Onboarding tour', () => {
       await page.goto('/');
     });
 
-    test('should point every step at its element, opening its tab, until the tour finishes', async ({
+    test('should point every step at its element, opening its tab, and finish at Home without asking for login', async ({
       page,
     }) => {
       const tour = new Tour(page);
@@ -184,6 +187,8 @@ test.describe('Onboarding tour', () => {
       await tour.finishButton.click();
 
       await expect(tour.popover).toBeHidden();
+      await expect(page).toHaveURL('/');
+      await expect(new LoginModal(page).dialog).toBeHidden();
     });
   });
 

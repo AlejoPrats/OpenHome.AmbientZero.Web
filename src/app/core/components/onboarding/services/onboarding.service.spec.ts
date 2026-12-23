@@ -449,12 +449,12 @@ describe('OnboardingService', () => {
           expect(setRunning).toHaveBeenLastCalledWith(false);
         });
 
-        it('should reload the page without the sample data when the answer is yes', () => {
+        it('should go to Home when the answer is yes', () => {
           openDialog.mockReturnValue(of(true));
 
           pressSkip();
 
-          expect(navigateByUrl).toHaveBeenCalledWith('/advancedSettings', {
+          expect(navigateByUrl).toHaveBeenCalledWith('/', {
             onSameUrlNavigation: 'reload',
           });
         });
@@ -476,8 +476,8 @@ describe('OnboardingService', () => {
           expect(localStorageService.getOnboardingTourDataMode()).toBe(false);
         });
 
-        it('should reload the page without the sample data', () => {
-          expect(navigateByUrl).toHaveBeenCalledWith('/advancedSettings', {
+        it('should go to Home', () => {
+          expect(navigateByUrl).toHaveBeenCalledWith('/', {
             onSameUrlNavigation: 'reload',
           });
         });

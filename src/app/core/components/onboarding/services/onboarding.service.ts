@@ -260,7 +260,7 @@ export class OnboardingService {
       .subscribe(() => {
         this.localStorageService.finishTourAndCleanStorage();
         this.onboardingSetupService.setRunning(false);
-        this.reloadPage();
+        this.goHome();
       });
   }
 
@@ -281,10 +281,10 @@ export class OnboardingService {
     this.onboardingSetupService.setRunning(false);
     this.onboardingSetupService.finishOnboardingTour().subscribe();
     this.tourDriver.stop();
-    this.reloadPage();
+    this.goHome();
   }
 
-  private reloadPage() {
-    this.route.navigateByUrl(this.route.url, { onSameUrlNavigation: 'reload' });
+  private goHome() {
+    this.route.navigateByUrl('/', { onSameUrlNavigation: 'reload' });
   }
 }
