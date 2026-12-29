@@ -165,28 +165,62 @@ test.describe('Onboarding tour', () => {
       api.onboarding = ApiMocks.onboarding({ isApplicationTourPending: true });
       await page.addInitScript(() => {
         localStorage.setItem('onboarding_setup_pending', 'false');
-        localStorage.setItem('onboarding_step', '25');
+        localStorage.setItem('onboarding_step', '24');
       });
       await page.goto('/');
     });
 
-    test('should explain the section and each of its settings', async ({ page }) => {
+    test('should point at the section link and explain each setting with sample values', async ({
+      page,
+    }) => {
       const tour = new Tour(page);
+      await expect(tour.title).toHaveText('Delete Sensor');
 
+      await tour.nextButton.click();
+      await expect(tour.element(TourTarget.NavBasicSettings)).toHaveClass(/driver-active-element/);
       await expect(tour.title).toHaveText('Basic Settings');
       await expect(tour.description).toContainText('basic features');
 
       await tour.nextButton.click();
       await expect(tour.title).toHaveText('Timezone');
       await expect(tour.description).toContainText('choose your timezone');
+      await expect(
+        tour.element(TourTarget.BasicSettingsTimeZone).getByRole('combobox'),
+      ).not.toHaveValue('');
 
       await tour.nextButton.click();
       await expect(tour.title).toHaveText('Display unit');
       await expect(tour.description).toContainText('unit used to show temperatures');
+      await expect(
+        tour.element(TourTarget.BasicSettingsDisplayUnit).getByRole('combobox'),
+      ).not.toHaveValue('');
 
       await tour.nextButton.click();
       await expect(tour.title).toHaveText('Tour');
       await expect(tour.description).toContainText('take this tour again');
+    });
+  });
+
+  test.describe('when going back from the advanced settings to the basic settings', () => {
+    test.beforeEach(async ({ api, page }) => {
+      api.onboarding = ApiMocks.onboarding({ isApplicationTourPending: true });
+      await page.addInitScript(() => {
+        localStorage.setItem('onboarding_setup_pending', 'false');
+        localStorage.setItem('onboarding_step', '29');
+      });
+      await page.goto('/');
+    });
+
+    test('should show the sample values again', async ({ page }) => {
+      const tour = new Tour(page);
+      await expect(tour.title).toHaveText('Advanced Settings');
+
+      await tour.backButton.click();
+
+      await expect(tour.title).toHaveText('Tour');
+      await expect(
+        tour.element(TourTarget.BasicSettingsTimeZone).getByRole('combobox'),
+      ).not.toHaveValue('');
     });
   });
 

@@ -4,8 +4,10 @@ import { OnboardingStep } from '../models/onboarding-step';
 
 export const ONBOARDING_BASIC_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   {
+    target: TourTarget.NavBasicSettings,
     title: 'basic-settings',
     navigateTo: '/settings',
+    data: APPLICATION_BASIC_SETTINGS_FIXTURE,
     description: 'basic-settings-desc',
     position: 'right',
   },
@@ -13,7 +15,6 @@ export const ONBOARDING_BASIC_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
     target: TourTarget.BasicSettingsTimeZone,
     title: 'timezone',
     navigateTo: '/settings',
-    data: APPLICATION_BASIC_SETTINGS_FIXTURE,
     description: 'timezone-desc',
     position: 'right',
   },
@@ -28,6 +29,7 @@ export const ONBOARDING_BASIC_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
     target: TourTarget.BasicSettingsTour,
     title: 'tour',
     navigateTo: '/settings',
+    data: APPLICATION_BASIC_SETTINGS_FIXTURE,
     description: 'tour-desc',
     position: 'right',
   },
