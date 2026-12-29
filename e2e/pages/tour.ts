@@ -4,6 +4,7 @@ import { TourTarget, tourTargetSelector } from 'app/core/components/onboarding/m
 export class Tour {
   readonly popover: Locator;
   readonly title: Locator;
+  readonly description: Locator;
   readonly nextButton: Locator;
   readonly backButton: Locator;
   readonly finishButton: Locator;
@@ -13,6 +14,7 @@ export class Tour {
   constructor(private readonly page: Page) {
     this.popover = page.locator('.driver-popover');
     this.title = this.popover.locator('.driver-popover-title');
+    this.description = this.popover.locator('.driver-popover-description');
     this.nextButton = this.popover.getByRole('button', { name: 'Next' });
     this.backButton = this.popover.getByRole('button', { name: 'Back' });
     this.finishButton = this.popover.getByRole('button', { name: 'Finish' });

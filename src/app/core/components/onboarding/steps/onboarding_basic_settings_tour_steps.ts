@@ -6,7 +6,7 @@ export const ONBOARDING_BASIC_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
   {
     title: 'basic-settings',
     navigateTo: '/settings',
-    description: 'advanced-settings-desc',
+    description: 'basic-settings-desc',
     position: 'right',
   },
   {
@@ -14,21 +14,21 @@ export const ONBOARDING_BASIC_SETTINGS_TOUR_STEPS: OnboardingStep[] = [
     title: 'timezone',
     navigateTo: '/settings',
     data: APPLICATION_BASIC_SETTINGS_FIXTURE,
-    description: 'temperature-chart-desc',
+    description: 'timezone-desc',
     position: 'right',
   },
   {
     target: TourTarget.BasicSettingsDisplayUnit,
     title: 'display-unit',
     navigateTo: '/settings',
-    description: 'sensors-desc',
+    description: 'display-unit-desc',
     position: 'right',
   },
   {
     target: TourTarget.BasicSettingsTour,
     title: 'tour',
     navigateTo: '/settings',
-    description: 'basic-settings-desc',
+    description: 'tour-desc',
     position: 'right',
   },
 ];

@@ -160,6 +160,36 @@ test.describe('Onboarding tour', () => {
     });
   });
 
+  test.describe('when the tour reaches the basic settings', () => {
+    test.beforeEach(async ({ api, page }) => {
+      api.onboarding = ApiMocks.onboarding({ isApplicationTourPending: true });
+      await page.addInitScript(() => {
+        localStorage.setItem('onboarding_setup_pending', 'false');
+        localStorage.setItem('onboarding_step', '25');
+      });
+      await page.goto('/');
+    });
+
+    test('should explain the section and each of its settings', async ({ page }) => {
+      const tour = new Tour(page);
+
+      await expect(tour.title).toHaveText('Basic Settings');
+      await expect(tour.description).toContainText('basic features');
+
+      await tour.nextButton.click();
+      await expect(tour.title).toHaveText('Timezone');
+      await expect(tour.description).toContainText('choose your timezone');
+
+      await tour.nextButton.click();
+      await expect(tour.title).toHaveText('Display unit');
+      await expect(tour.description).toContainText('unit used to show temperatures');
+
+      await tour.nextButton.click();
+      await expect(tour.title).toHaveText('Tour');
+      await expect(tour.description).toContainText('take this tour again');
+    });
+  });
+
   test.describe('when the tour reaches the advanced settings', () => {
     test.beforeEach(async ({ api, page }) => {
       api.onboarding = ApiMocks.onboarding({ isApplicationTourPending: true });
