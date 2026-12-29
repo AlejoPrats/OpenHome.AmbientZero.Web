@@ -165,12 +165,12 @@ describe('OnboardingService', () => {
           position: 'right',
         },
         {
-          title: 'chart',
+          title: 'temperature-chart',
           navigateTo: '/chart',
           data: { id: 1 },
           tab: TourTarget.AdvancedSettingsNetworkTab,
         },
-        { title: 'setup', component: StepComponent, canInteract: true },
+        { title: 'setup-welcome', component: StepComponent, canInteract: true },
       ]);
     });
 
