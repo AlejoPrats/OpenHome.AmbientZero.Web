@@ -10,6 +10,7 @@ import { SensorService } from 'app/shared/services/sensor.service';
 import { SensorDetailComponent } from './sensor-detail.component';
 import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
 import { SensorInformationResponse } from 'app/shared/interfaces/sensor-information-response';
+import { SensorRenameModalComponent } from 'app/shared/components/sensor-rename-modal/sensor-rename-modal.component';
 import { NameUpdateRequest } from 'app/shared/models/name-update-request';
 import { BatteryStatus } from 'app/shared/enums/battery-status.enum';
 import { NetworkStatus } from 'app/shared/enums/network-status.enum';
@@ -117,9 +118,9 @@ describe('SensorDetailComponent', () => {
       fixture.detectChanges();
     });
 
-    it('should ask for the new name of the sensor on the page', () => {
+    it('should open the rename dialog for the sensor on the page', () => {
       expect(openDialog).toHaveBeenCalledWith(
-        expect.anything(),
+        expect.objectContaining({ component: SensorRenameModalComponent }),
         expect.objectContaining({ data: expect.objectContaining({ deviceId: 'test-device' }) }),
       );
     });
