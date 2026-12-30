@@ -29,4 +29,17 @@ describe('SensorStatusComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it.each`
+    state          | status                   | highlight
+    ${'signaling'} | ${{ isSignaling: true }} | ${'.signaling'}
+    ${'imported'}  | ${{ isMigrated: true }}  | ${'.enabled'}
+  `('should highlight a sensor that is $state', ({ status, highlight }) => {
+    expect(fixture.nativeElement.querySelector(highlight)).toBeNull();
+
+    fixture.componentRef.setInput('sensorStatus', { ...sensorStatus, ...status });
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector(highlight)).not.toBeNull();
+  });
 });

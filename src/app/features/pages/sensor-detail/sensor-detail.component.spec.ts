@@ -2,7 +2,8 @@ import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { provideTaiga, TuiNotificationService, TuiRoot } from '@taiga-ui/core';
-import { of } from 'rxjs';
+import { TuiResponsiveDialogService } from '@taiga-ui/addon-mobile';
+import { Observable, of } from 'rxjs';
 import { Mock, vi } from 'vitest';
 
 import { SensorService } from 'app/shared/services/sensor.service';
@@ -20,28 +21,7 @@ class HostComponent {}
 describe('SensorDetailComponent', () => {
   let fixture: ComponentFixture<HostComponent>;
   let sensor: SensorInformationResponse;
-  let updateSensorName: Mock<
-    (request: NameUpdateRequest) => ReturnType<SensorService['updateSensorName']>
-  >;
-
-  // const buttonNamed = (name: string) =>
-  //   Array.from(document.querySelectorAll<HTMLButtonElement>('button')).find(
-  //     (button) => button.textContent?.trim() === name,
-  //   )!;
-
-  // const openRenameDialog = async () => {
-  //   buttonNamed('sensor.rename').click();
-  //   fixture.detectChanges();
-  //   await fixture.whenStable();
-  // };
-
-  // const typeName = async (name: string) => {
-  //   const input = document.querySelector<HTMLInputElement>('tui-dialog input')!;
-  //   input.value = name;
-  //   input.dispatchEvent(new Event('input'));
-  //   fixture.detectChanges();
-  //   await fixture.whenStable();
-  // };
+  let openDialog: Mock<() => Observable<unknown>>;
 
   beforeEach(async () => {
     vi.stubGlobal(
@@ -79,14 +59,15 @@ describe('SensorDetailComponent', () => {
         severity: 0,
       },
     };
-    updateSensorName = vi.fn(() => of(undefined));
+    openDialog = vi.fn(() => of(new NameUpdateRequest('test-device', 'Garage')));
 
     await TestBed.configureTestingModule({
       imports: [HostComponent, getTranslationModuleMock()],
       providers: [
         provideTaiga(),
         { provide: ActivatedRoute, useValue: { data: of({ sensorInformation: sensor }) } },
-        { provide: SensorService, useValue: { updateSensorName } },
+        { provide: SensorService, useValue: {} },
+        { provide: TuiResponsiveDialogService, useValue: { open: openDialog } },
         { provide: TuiNotificationService, useValue: { open: vi.fn(() => of(undefined)) } },
       ],
     }).compileComponents();
@@ -102,5 +83,23 @@ describe('SensorDetailComponent', () => {
 
   it('should create', () => {
     expect(fixture.nativeElement.querySelector('app-sensor-detail')).not.toBeNull();
+  });
+
+  describe('when renaming', () => {
+    beforeEach(() => {
+      fixture.nativeElement.querySelector('.sensor-name button').click();
+      fixture.detectChanges();
+    });
+
+    it('should ask for the new name of the sensor on the page', () => {
+      expect(openDialog).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.objectContaining({ data: expect.objectContaining({ deviceId: 'test-device' }) }),
+      );
+    });
+
+    it('should show the saved name as the title', () => {
+      expect(fixture.nativeElement.querySelector('h1').textContent.trim()).toBe('Garage');
+    });
   });
 });

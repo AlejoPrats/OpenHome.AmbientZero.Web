@@ -42,7 +42,7 @@ export class SensorListPage {
   }
 
   async edit(name: string): Promise<void> {
-    await this.main.getByRole('link', { name: `Edit ${name}`, exact: true }).click();
+    await this.main.getByRole('button', { name: `Edit ${name}`, exact: true }).click();
   }
 
   async delete(name: string): Promise<void> {

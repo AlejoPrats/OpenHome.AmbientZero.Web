@@ -26,7 +26,7 @@ describe('MergeSensorsModalComponent', () => {
                   isSignaling: false,
                   lastReadingTime: '2026-11-19T16:16:08.2075703',
                   lastReadingValue: 78.76399,
-                  temperatureTendency: 'Descending',
+                  temperatureTendency: 1,
                   isMigrated: null,
                   version: null,
                   sensorSetting: {
