@@ -12,8 +12,8 @@ describe('PrimaryStatusIconComponent', () => {
     isMigrated: false,
     isSignaling: false,
     network: 0,
-    severity: 0
-  }
+    severity: 0,
+  };
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({

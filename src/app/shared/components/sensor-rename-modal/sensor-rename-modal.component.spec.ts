@@ -2,7 +2,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SensorRenameModalComponent } from './sensor-rename-modal.component';
 import { POLYMORPHEUS_CONTEXT } from '@taiga-ui/polymorpheus';
-import { NameUpdateRequest } from 'app/shared/models/name-update-request';
 import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
 
 describe('SensorRenameModalComponent', () => {
@@ -17,11 +16,12 @@ describe('SensorRenameModalComponent', () => {
           useValue: {
             data: {
               deviceId: 'f0fefc86-79c3-466f-a319-5fc6b0a5e711',
-              virtualName: 'Sensor 1'
+              virtualName: 'Sensor 1',
             },
-            $implicit: { next: () => undefined, complete: () => undefined }
-          }
-        }],
+            $implicit: { next: () => undefined, complete: () => undefined },
+          },
+        },
+      ],
       imports: [SensorRenameModalComponent, getTranslationModuleMock()],
     }).compileComponents();
 

@@ -6,14 +6,14 @@ import { SensorStatusResponse } from 'app/shared/interfaces/sensor-status-respon
 describe('SensorStatusComponent', () => {
   let component: SensorStatusComponent;
   let fixture: ComponentFixture<SensorStatusComponent>;
-  
+
   const sensorStatus: SensorStatusResponse = {
     battery: 0,
     isMigrated: false,
     isSignaling: false,
     network: 0,
-    severity: 0
-  }
+    severity: 0,
+  };
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({

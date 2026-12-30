@@ -15,7 +15,7 @@ import { NameUpdateRequest } from 'app/shared/models/name-update-request';
   imports: [TuiRoot, SensorDetailComponent],
   template: '<tui-root><app-sensor-detail /></tui-root>',
 })
-class HostComponent { }
+class HostComponent {}
 
 describe('SensorDetailComponent', () => {
   let fixture: ComponentFixture<HostComponent>;
@@ -24,24 +24,24 @@ describe('SensorDetailComponent', () => {
     (request: NameUpdateRequest) => ReturnType<SensorService['updateSensorName']>
   >;
 
-  const buttonNamed = (name: string) =>
-    Array.from(document.querySelectorAll<HTMLButtonElement>('button')).find(
-      (button) => button.textContent?.trim() === name,
-    )!;
+  // const buttonNamed = (name: string) =>
+  //   Array.from(document.querySelectorAll<HTMLButtonElement>('button')).find(
+  //     (button) => button.textContent?.trim() === name,
+  //   )!;
 
-  const openRenameDialog = async () => {
-    buttonNamed('sensor.rename').click();
-    fixture.detectChanges();
-    await fixture.whenStable();
-  };
+  // const openRenameDialog = async () => {
+  //   buttonNamed('sensor.rename').click();
+  //   fixture.detectChanges();
+  //   await fixture.whenStable();
+  // };
 
-  const typeName = async (name: string) => {
-    const input = document.querySelector<HTMLInputElement>('tui-dialog input')!;
-    input.value = name;
-    input.dispatchEvent(new Event('input'));
-    fixture.detectChanges();
-    await fixture.whenStable();
-  };
+  // const typeName = async (name: string) => {
+  //   const input = document.querySelector<HTMLInputElement>('tui-dialog input')!;
+  //   input.value = name;
+  //   input.dispatchEvent(new Event('input'));
+  //   fixture.detectChanges();
+  //   await fixture.whenStable();
+  // };
 
   beforeEach(async () => {
     vi.stubGlobal(

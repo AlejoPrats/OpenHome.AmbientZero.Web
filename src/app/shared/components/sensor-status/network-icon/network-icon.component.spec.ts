@@ -5,7 +5,7 @@ import { NetworkIconComponent } from './network-icon.component';
 describe('NetworkIconComponent', () => {
   let component: NetworkIconComponent;
   let fixture: ComponentFixture<NetworkIconComponent>;
-  const networkStatus:number = 0;
+  const networkStatus: number = 0;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({

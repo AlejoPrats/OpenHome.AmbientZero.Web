@@ -5,7 +5,7 @@ import { BatteryIconComponent } from './battery-icon.component';
 describe('BatteryIconComponent', () => {
   let component: BatteryIconComponent;
   let fixture: ComponentFixture<BatteryIconComponent>;
-  const batteryStatus:number = 0; 
+  const batteryStatus: number = 0;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
