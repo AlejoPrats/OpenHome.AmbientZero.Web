@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TuiNotificationService } from '@taiga-ui/core';
 import { POLYMORPHEUS_CONTEXT } from '@taiga-ui/polymorpheus';
-import { of } from 'rxjs';
+import { config, of, throwError } from 'rxjs';
 import { Mock, vi } from 'vitest';
 
 import { SensorRenameModalComponent } from './sensor-rename-modal.component';
@@ -89,6 +89,29 @@ describe('SensorRenameModalComponent', () => {
 
     expect(updateSensorName).toHaveBeenCalledWith(new NameUpdateRequest('test-device', 'Garage'));
     expect(completeWith).toHaveBeenCalledWith(new NameUpdateRequest('test-device', 'Garage'));
+  });
+
+  describe('when the name cannot be saved', () => {
+    beforeEach(() => {
+      config.onUnhandledError = vi.fn();
+      updateSensorName.mockReturnValue(throwError(() => new Error('Request failed')));
+    });
+
+    afterEach(() => {
+      config.onUnhandledError = null;
+    });
+
+    it('should stay open with the entered name', async () => {
+      await typeName('Garage');
+
+      buttonNamed('sensor.save').click();
+      await vi.waitFor(() => expect(config.onUnhandledError).toHaveBeenCalled());
+
+      expect(updateSensorName).toHaveBeenCalledTimes(1);
+      expect(completeWith).not.toHaveBeenCalled();
+      expect(complete).not.toHaveBeenCalled();
+      expect(page().querySelector<HTMLInputElement>('#new-sensor-name')!.value).toBe('Garage');
+    });
   });
 
   it('should close without saving when cancelled', async () => {

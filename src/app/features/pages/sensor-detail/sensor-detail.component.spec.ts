@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { provideTaiga, TuiNotificationService, TuiRoot } from '@taiga-ui/core';
 import { TuiResponsiveDialogService } from '@taiga-ui/addon-mobile';
-import { Observable, of } from 'rxjs';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 import { Mock, vi } from 'vitest';
 
 import { SensorService } from 'app/shared/services/sensor.service';
@@ -11,6 +11,8 @@ import { SensorDetailComponent } from './sensor-detail.component';
 import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
 import { SensorInformationResponse } from 'app/shared/interfaces/sensor-information-response';
 import { NameUpdateRequest } from 'app/shared/models/name-update-request';
+import { BatteryStatus } from 'app/shared/enums/battery-status.enum';
+import { NetworkStatus } from 'app/shared/enums/network-status.enum';
 
 @Component({
   imports: [TuiRoot, SensorDetailComponent],
@@ -21,7 +23,13 @@ class HostComponent {}
 describe('SensorDetailComponent', () => {
   let fixture: ComponentFixture<HostComponent>;
   let sensor: SensorInformationResponse;
+  let routeData: BehaviorSubject<{ sensorInformation: SensorInformationResponse }>;
   let openDialog: Mock<() => Observable<unknown>>;
+
+  const cardRow = (label: string) =>
+    Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('.table-row-form')).find(
+      (row) => row.querySelector('.cell-title')?.textContent!.trim() === label,
+    )!;
 
   beforeEach(async () => {
     vi.stubGlobal(
@@ -59,13 +67,14 @@ describe('SensorDetailComponent', () => {
         severity: 0,
       },
     };
+    routeData = new BehaviorSubject({ sensorInformation: sensor });
     openDialog = vi.fn(() => of(new NameUpdateRequest('test-device', 'Garage')));
 
     await TestBed.configureTestingModule({
       imports: [HostComponent, getTranslationModuleMock()],
       providers: [
         provideTaiga(),
-        { provide: ActivatedRoute, useValue: { data: of({ sensorInformation: sensor }) } },
+        { provide: ActivatedRoute, useValue: { data: routeData } },
         { provide: SensorService, useValue: {} },
         { provide: TuiResponsiveDialogService, useValue: { open: openDialog } },
         { provide: TuiNotificationService, useValue: { open: vi.fn(() => of(undefined)) } },
@@ -83,6 +92,23 @@ describe('SensorDetailComponent', () => {
 
   it('should create', () => {
     expect(fixture.nativeElement.querySelector('app-sensor-detail')).not.toBeNull();
+  });
+
+  it.each`
+    state               | status                              | label                      | icon
+    ${'low on battery'} | ${{ battery: BatteryStatus.Low }}   | ${'sensor.battery-info'}   | ${'.battery-low'}
+    ${'not reporting'}  | ${{ network: NetworkStatus.Stale }} | ${'sensor.network-status'} | ${'.network-stale'}
+    ${'signaling'}      | ${{ isSignaling: true }}            | ${'sensor.signaling'}      | ${'.signaling'}
+    ${'imported'}       | ${{ isMigrated: true }}             | ${'sensor.imported'}       | ${'.enabled'}
+  `('should show in the status card that the sensor is $state', ({ status, label, icon }) => {
+    expect(cardRow(label).querySelector(icon)).toBeNull();
+
+    routeData.next({
+      sensorInformation: { ...sensor, sensorStatus: { ...sensor.sensorStatus, ...status } },
+    });
+    fixture.detectChanges();
+
+    expect(cardRow(label).querySelector(icon)).not.toBeNull();
   });
 
   describe('when renaming', () => {
