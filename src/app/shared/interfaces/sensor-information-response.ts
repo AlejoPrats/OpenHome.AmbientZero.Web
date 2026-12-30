@@ -1,4 +1,5 @@
 import { SensorSettingsResponse } from './sensor-settings-response';
+import { SensorStatusResponse } from './sensor-status-response';
 
 export interface SensorInformationResponse {
   id: number;
@@ -9,8 +10,9 @@ export interface SensorInformationResponse {
   isSignaling: boolean;
   lastReadingTime: Date;
   lastReadingValue: number;
-  temperatureTendency: string | null;
+  temperatureTendency: number;
   version: string;
   isMigrated: boolean;
+  sensorStatus: SensorStatusResponse;
   sensorSetting: SensorSettingsResponse;
 }

@@ -1,0 +1,16 @@
+<ng-container *transloco="let t">
+    <tui-textfield>
+        <label tuiLabel>{{t('sensor.virtual-name')}}</label>
+        <input id="new-sensor-name" tuiAutoFocus tuiInput [(ngModel)]="this.tempSensorVirtualName" />
+    </tui-textfield>
+    <tui-error id="sensor-name-required" class="name-required"
+        [error]="tempSensorVirtualName.trim() ? null : t('sensor.name-required')" />
+    <footer>
+        <button appearance="secondary" tuiButton type="button" (click)="context.$implicit.complete()">
+            {{t('sensor.cancel')}}
+        </button>
+        <button tuiButton type="submit" [disabled]="!tempSensorVirtualName.trim()" (click)="submit()">
+            {{t('sensor.save')}}
+        </button>
+    </footer>
+</ng-container>

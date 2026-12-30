@@ -18,17 +18,24 @@ import {
   TuiFilterByInputOptions,
   TuiFilterByInputPipe,
   TuiExpand,
-  TuiDialog,
   TuiError,
   TuiNotificationService,
 } from '@taiga-ui/core';
-import { TuiAutoFocus, TuiTime } from '@taiga-ui/cdk';
+import { TuiTime } from '@taiga-ui/cdk';
 import { SensorService } from '../../../shared/services/sensor.service';
 import { NameUpdateRequest } from '../../../shared/models/name-update-request';
 import { SensorUpdateRequest } from '../../../shared/models/sensor-update-request';
 import { BreadcrumbService } from '../../../core/services/breadcrumb.service';
 import { AdditionalPageInformationService } from '../../../core/services/additional-page-information.service';
 import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
+import { toTemperatureTendencyPipe } from '../../../shared/pipes/temperatureTendency.pipe';
+import { BatteryIconComponent } from 'app/shared/components/sensor-status/battery-icon/battery-icon.component';
+import { NetworkIconComponent } from 'app/shared/components/sensor-status/network-icon/network-icon.component';
+import { IconComponent } from 'app/shared/components/icon/icon.component';
+import { IconName } from 'app/shared/components/icon/icon-name.enum';
+import { TuiResponsiveDialogService } from '@taiga-ui/addon-mobile';
+import { PolymorpheusComponent } from '@taiga-ui/polymorpheus';
+import { SensorRenameModalComponent } from 'app/shared/components/sensor-rename-modal/sensor-rename-modal.component';
 
 @Component({
   selector: 'app-sensor-detail',
@@ -43,11 +50,13 @@ import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/tran
     TuiInputTime,
     TuiButton,
     TuiExpand,
-    TuiDialog,
     TuiError,
     RouterLinkWithHref,
-    TuiAutoFocus,
     TranslocoModule,
+    toTemperatureTendencyPipe,
+    BatteryIconComponent,
+    NetworkIconComponent,
+    IconComponent,
   ],
   providers: [provideTranslocoScope({ scope: 'pages/sensor-detail', alias: 'sensor' })],
   templateUrl: './sensor-detail.component.html',
@@ -61,6 +70,8 @@ export class SensorDetailComponent implements OnInit {
   protected readonly additionalPageInformationService = inject(AdditionalPageInformationService);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly notificationService = inject(TuiNotificationService);
+  private readonly dialog = inject(TuiResponsiveDialogService);
+  protected iconName = IconName;
   protected changeNameModalOpen = false;
   protected tempSensorVirtualName: string = '';
   protected disableStartTime: TuiTime | null = null;
@@ -89,31 +100,18 @@ export class SensorDetailComponent implements OnInit {
     items.filter((time) => time.toString('HH:MM').startsWith(query));
 
   protected showNameUpdateDialog() {
-    this.changeNameModalOpen = true;
-    this.tempSensorVirtualName = this.sensorInformation()?.deviceVirtualName ?? '';
-  }
-
-  protected hideNameUpdateDialog() {
-    this.changeNameModalOpen = false;
-  }
-
-  protected updateVirtualName() {
     const virtualName = this.tempSensorVirtualName.trim();
-    this.changeNameModalOpen = false;
-    this.sensorService
-      .updateSensorName(new NameUpdateRequest(this.sensorInformation()!.deviceId, virtualName))
+    this.dialog
+      .open<NameUpdateRequest>(new PolymorpheusComponent(SensorRenameModalComponent), {
+        label: translate('sensor-list.merge-sensors'),
+        closable: true,
+        dismissible: true,
+        size: 'm',
+        data: new NameUpdateRequest(this.sensorInformation()!.deviceId, virtualName),
+      })
       .subscribe({
-        next: () => {
-          this.sensorInformation()!.deviceVirtualName = virtualName;
-          this.notificationService
-            .open(translate('sensor.name-saved'), {
-              label: translate('sensor.notification'),
-              appearance: 'positive',
-              block: 'end',
-              inline: 'end',
-              autoClose: 5000,
-            })
-            .subscribe();
+        next: (result) => {
+          this.sensorInformation()!.deviceVirtualName = result.virtualName;
           this.cdr.detectChanges();
         },
       });

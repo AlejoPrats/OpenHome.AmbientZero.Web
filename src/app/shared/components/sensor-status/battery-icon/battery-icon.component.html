@@ -1,0 +1,16 @@
+@if(batteryStatus() === batteryStatusName.Ok)
+{
+    <app-icon [name]="iconName.BatteryFull" class="battery-ok"></app-icon>
+}
+@else if (batteryStatus() === batteryStatusName.Low) 
+{
+    <app-icon [name]="iconName.BatteryLow" class="battery-low"></app-icon>
+
+}
+@else if (batteryStatus() === batteryStatusName.Critical) 
+{
+    <app-icon [name]="iconName.BatteryCritical" class="battery-critical"></app-icon>
+}
+@else {
+    <app-icon [name]="iconName.BatteryUnknown" class="battery-unknown" ></app-icon>    
+}

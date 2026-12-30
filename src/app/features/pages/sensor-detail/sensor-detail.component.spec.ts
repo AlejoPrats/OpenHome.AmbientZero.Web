@@ -15,7 +15,7 @@ import { NameUpdateRequest } from 'app/shared/models/name-update-request';
   imports: [TuiRoot, SensorDetailComponent],
   template: '<tui-root><app-sensor-detail /></tui-root>',
 })
-class HostComponent {}
+class HostComponent { }
 
 describe('SensorDetailComponent', () => {
   let fixture: ComponentFixture<HostComponent>;
@@ -62,7 +62,7 @@ describe('SensorDetailComponent', () => {
       isSignaling: false,
       lastReadingTime: new Date('2026-01-01T00:00:00.000Z'),
       lastReadingValue: 20,
-      temperatureTendency: 'Stable',
+      temperatureTendency: 3,
       version: '1.0.0',
       isMigrated: false,
       sensorSetting: {
@@ -70,6 +70,13 @@ describe('SensorDetailComponent', () => {
         isScheduled: false,
         disableStartTime: '00:00:00',
         disableEndTime: '00:00:00',
+      },
+      sensorStatus: {
+        battery: 0,
+        isSignaling: false,
+        isMigrated: false,
+        network: 0,
+        severity: 0,
       },
     };
     updateSensorName = vi.fn(() => of(undefined));
@@ -95,39 +102,5 @@ describe('SensorDetailComponent', () => {
 
   it('should create', () => {
     expect(fixture.nativeElement.querySelector('app-sensor-detail')).not.toBeNull();
-  });
-
-  describe('when renaming', () => {
-    beforeEach(async () => {
-      await openRenameDialog();
-    });
-
-    it.each`
-      name
-      ${''}
-      ${'   '}
-    `('should not allow saving the blank name "$name"', async ({ name }) => {
-      await typeName(name);
-
-      expect(buttonNamed('sensor.save').disabled).toBe(true);
-      expect(document.querySelector('#sensor-name-required')?.textContent?.trim()).toBe(
-        'sensor.name-required',
-      );
-    });
-
-    it('should allow saving once a name is entered', async () => {
-      await typeName('Garage');
-
-      expect(buttonNamed('sensor.save').disabled).toBe(false);
-      expect(document.querySelector('#sensor-name-required')?.textContent?.trim()).toBe('');
-    });
-
-    it('should save the name without surrounding spaces', async () => {
-      await typeName('  Garage  ');
-
-      buttonNamed('sensor.save').click();
-
-      expect(updateSensorName).toHaveBeenCalledWith(new NameUpdateRequest('test-device', 'Garage'));
-    });
   });
 });

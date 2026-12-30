@@ -15,7 +15,7 @@ export class SensorDetailPage {
   }
 
   deviceName(name: string): Locator {
-    return this.page.getByRole('main').getByText(`Device name ${name}`);
+    return this.page.getByRole('main').getByText(name);
   }
 
   async rename(name: string): Promise<void> {

@@ -30,6 +30,10 @@ import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/tran
 import { PolymorpheusComponent } from '@taiga-ui/polymorpheus';
 import { MergeSensorsModalComponent } from 'app/shared/components/merge-sensors-modal/merge-sensors-modal.component';
 import { MergeSensors } from 'app/shared/models/merge-sensors';
+import { toTemperatureTendencyPipe } from '../../../shared/pipes/temperatureTendency.pipe';
+import { SensorStatusComponent } from 'app/shared/components/sensor-status/sensor-status.component';
+import { NameUpdateRequest } from 'app/shared/models/name-update-request';
+import { SensorRenameModalComponent } from 'app/shared/components/sensor-rename-modal/sensor-rename-modal.component';
 
 const AUTO_REFRESH_MS = 20 * 60 * 1000;
 
@@ -45,6 +49,8 @@ const AUTO_REFRESH_MS = 20 * 60 * 1000;
     TuiDataList,
     TuiDropdown,
     TranslocoModule,
+    toTemperatureTendencyPipe,
+    SensorStatusComponent,
   ],
   providers: [provideTranslocoScope({ scope: 'pages/sensor-list', alias: 'sensor-list' })],
   templateUrl: './sensor-list.component.html',
@@ -144,6 +150,30 @@ export class SensorListComponent implements OnInit {
         data: new MergeSensors(deviceId, deviceVirtualName, this.sensorList()!, this.forceMerge),
       })
       .subscribe();
+  }
+
+  openRenameDialog(deviceId: string, deviceVirtualName: string) {
+    this.dialog
+      .open<NameUpdateRequest>(new PolymorpheusComponent(SensorRenameModalComponent), {
+        label: translate('sensor-list.merge-sensors'),
+        closable: true,
+        dismissible: true,
+        size: 'm',
+        data: new NameUpdateRequest(deviceId, deviceVirtualName),
+      })
+      .subscribe({
+        next: (result) => {
+          this.sensorList.update((current) => {
+            const sensorIndex = current!.findIndex((sensor) => sensor.deviceId === result.deviceId);
+            const nextSensors = current!.slice();
+            nextSensors[sensorIndex!] = {
+              ...current![sensorIndex!],
+              deviceVirtualName: result.virtualName,
+            };
+            return nextSensors;
+          });
+        },
+      });
   }
 
   deleteDevice(id: number) {
