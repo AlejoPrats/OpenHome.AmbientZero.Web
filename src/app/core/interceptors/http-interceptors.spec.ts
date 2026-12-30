@@ -97,15 +97,16 @@ describe('httpInterceptors', () => {
   it('should resend the request with the new token only after logging in again', async () => {
     const storage = TestBed.inject(LocalStorageService);
     storage.setAuthenticationToken(ApiMocks.loginToken());
-    http.get(url).subscribe();
+    const response = firstValueFrom(http.get(url));
     await expireSession();
 
     storage.setAuthenticationToken('new-token');
     await logInAgain();
+    const resentRequest = httpTesting.expectOne(url);
+    resentRequest.flush([]);
+    await response;
 
-    expect(httpTesting.expectOne(url).request.headers.getAll('Authorization')).toEqual([
-      'bearer new-token',
-    ]);
+    expect(resentRequest.request.headers.getAll('Authorization')).toEqual(['bearer new-token']);
   });
 
   it('should fail the request without loading when the login is cancelled', async () => {
