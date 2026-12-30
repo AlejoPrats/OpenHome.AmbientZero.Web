@@ -28,7 +28,7 @@ export class OnboardingSetupEndComponent {
       .subscribe({
         next: () => {
           this.notificationService
-            .open(translate('language.language-saved'), {
+            .open(translate('language.setup-completed'), {
               label: translate('language.success'),
               appearance: 'positive',
               block: 'end',
@@ -42,7 +42,7 @@ export class OnboardingSetupEndComponent {
         },
         error: () => {
           this.notificationService
-            .open(translate('language.language-not-saved'), {
+            .open(translate('language.setup-not-completed'), {
               label: translate('language.error'),
               appearance: 'negative',
               block: 'end',

@@ -29,7 +29,7 @@ export class OnboardingTimezoneSelectorComponent {
       .subscribe({
         next: () => {
           this.notificationService
-            .open(translate('language.language-saved'), {
+            .open(translate('language.timezone-saved'), {
               label: translate('language.success'),
               appearance: 'positive',
               block: 'end',
@@ -41,7 +41,7 @@ export class OnboardingTimezoneSelectorComponent {
         },
         error: () => {
           this.notificationService
-            .open(translate('language.language-not-saved'), {
+            .open(translate('language.timezone-not-saved'), {
               label: translate('language.error'),
               appearance: 'negative',
               block: 'end',

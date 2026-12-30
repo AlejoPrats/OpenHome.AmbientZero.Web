@@ -29,7 +29,7 @@ export class OnboardingUnitSelectorComponent {
       .subscribe({
         next: () => {
           this.notificationService
-            .open(translate('language.language-saved'), {
+            .open(translate('language.unit-saved'), {
               label: translate('language.success'),
               appearance: 'positive',
               block: 'end',
@@ -41,7 +41,7 @@ export class OnboardingUnitSelectorComponent {
         },
         error: () => {
           this.notificationService
-            .open(translate('language.language-not-saved'), {
+            .open(translate('language.unit-not-saved'), {
               label: translate('language.error'),
               appearance: 'negative',
               block: 'end',

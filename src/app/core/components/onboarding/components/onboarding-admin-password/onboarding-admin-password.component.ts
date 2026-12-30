@@ -39,7 +39,7 @@ export class OnboardingAdminPasswordComponent {
       .subscribe({
         next: () => {
           this.notificationService
-            .open(translate('language.language-saved'), {
+            .open(translate('language.password-saved'), {
               label: translate('language.success'),
               appearance: 'positive',
               block: 'end',
@@ -51,7 +51,7 @@ export class OnboardingAdminPasswordComponent {
         },
         error: () => {
           this.notificationService
-            .open(translate('language.language-not-saved'), {
+            .open(translate('language.password-not-saved'), {
               label: translate('language.error'),
               appearance: 'negative',
               block: 'end',
