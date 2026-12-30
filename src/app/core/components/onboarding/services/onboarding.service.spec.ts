@@ -1,3 +1,4 @@
+import { TourTarget, tourTargetSelector } from 'app/core/components/onboarding/models/tour-target';
 import { Component, DestroyRef, inject } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
@@ -38,7 +39,6 @@ describe('OnboardingService', () => {
     previous: ReturnType<typeof vi.fn>;
     stop: ReturnType<typeof vi.fn>;
     activeIndex: ReturnType<typeof vi.fn>;
-    clickActiveElement: ReturnType<typeof vi.fn>;
   };
   let popover: Pick<
     TourPopover,
@@ -53,6 +53,7 @@ describe('OnboardingService', () => {
   >;
   let host: HTMLElement;
   let firstStepTarget: HTMLElement;
+  let tab: HTMLButtonElement;
   let skipButton: HTMLButtonElement;
   let language: BehaviorSubject<string>;
 
@@ -80,7 +81,6 @@ describe('OnboardingService', () => {
       previous: vi.fn(),
       stop: vi.fn(),
       activeIndex: vi.fn(() => 2),
-      clickActiveElement: vi.fn(),
     };
     host = document.createElement('div');
     skipButton = document.createElement('button');
@@ -125,6 +125,7 @@ describe('OnboardingService', () => {
 
   afterEach(() => {
     firstStepTarget?.remove();
+    tab?.remove();
     vi.useRealTimers();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
@@ -152,17 +153,24 @@ describe('OnboardingService', () => {
   describe('start', () => {
     beforeEach(() => {
       firstStepTarget = document.createElement('a');
-      firstStepTarget.id = 'nav-help';
-      document.body.append(firstStepTarget);
+      firstStepTarget.dataset['tour'] = TourTarget.NavHelp;
+      tab = document.createElement('button');
+      tab.dataset['tour'] = TourTarget.AdvancedSettingsNetworkTab;
+      document.body.append(firstStepTarget, tab);
       service.addStepCollection([
         {
-          element: '#nav-help',
+          target: TourTarget.NavHelp,
           title: 'help-nav',
           description: 'help-nav-desc',
           position: 'right',
         },
-        { title: 'chart', navigateTo: '/chart', data: { id: 1 }, shouldClick: true },
-        { title: 'setup', component: StepComponent, canInteract: true },
+        {
+          title: 'temperature-chart',
+          navigateTo: '/chart',
+          data: { id: 1 },
+          tab: TourTarget.AdvancedSettingsNetworkTab,
+        },
+        { title: 'setup-welcome', component: StepComponent, canInteract: true },
       ]);
     });
 
@@ -233,7 +241,12 @@ describe('OnboardingService', () => {
 
       it('should describe each step to the tour', () => {
         expect(startedOptions().steps).toMatchObject([
-          { element: '#nav-help', side: 'right', canInteract: false, keyboardControl: true },
+          {
+            element: tourTargetSelector(TourTarget.NavHelp),
+            side: 'right',
+            canInteract: false,
+            keyboardControl: true,
+          },
           { element: undefined, side: 'bottom', canInteract: false, keyboardControl: true },
           { element: undefined, side: 'bottom', canInteract: true, keyboardControl: false },
         ]);
@@ -324,10 +337,13 @@ describe('OnboardingService', () => {
         expect(localStorageService.getOnboardingTourData()).toEqual({ id: 1 });
       });
 
-      it('should click the element of a step that asks for it', () => {
+      it('should open the tab of a step', () => {
+        const openTab = vi.fn();
+        tab.addEventListener('click', openTab);
+
         renderStep(1);
 
-        expect(tourDriver.clickActiveElement).toHaveBeenCalledTimes(1);
+        expect(openTab).toHaveBeenCalledTimes(1);
       });
 
       it('should show the component of a step', () => {
@@ -433,12 +449,12 @@ describe('OnboardingService', () => {
           expect(setRunning).toHaveBeenLastCalledWith(false);
         });
 
-        it('should reload the page without the sample data when the answer is yes', () => {
+        it('should go to Home when the answer is yes', () => {
           openDialog.mockReturnValue(of(true));
 
           pressSkip();
 
-          expect(navigateByUrl).toHaveBeenCalledWith('/advancedSettings', {
+          expect(navigateByUrl).toHaveBeenCalledWith('/', {
             onSameUrlNavigation: 'reload',
           });
         });
@@ -460,8 +476,8 @@ describe('OnboardingService', () => {
           expect(localStorageService.getOnboardingTourDataMode()).toBe(false);
         });
 
-        it('should reload the page without the sample data', () => {
-          expect(navigateByUrl).toHaveBeenCalledWith('/advancedSettings', {
+        it('should go to Home', () => {
+          expect(navigateByUrl).toHaveBeenCalledWith('/', {
             onSameUrlNavigation: 'reload',
           });
         });

@@ -67,11 +67,6 @@ export class TourDriverService {
     return this.driver?.getActiveIndex() ?? 0;
   }
 
-  clickActiveElement(): void {
-    const element = this.driver?.getActiveElement();
-    if (element instanceof HTMLElement) element.click();
-  }
-
   private setKeyboardControl(allowKeyboardControl: boolean): void {
     this.driver?.setConfig({ ...this.driver.getConfig(), allowKeyboardControl });
   }

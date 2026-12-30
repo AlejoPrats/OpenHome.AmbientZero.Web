@@ -4,7 +4,7 @@
     <span style="left: 0;">
         <h1>{{t('settings.basic-settings')}}</h1>
     </span>
-    <div id="timezone-table" class="flex-table-form">
+    <div [attr.data-tour]="TourTarget.BasicSettingsTimeZone" class="flex-table-form">
         <div class="table-row-form header-form">
             <div>
                 {{t('settings.timezone')}}
@@ -20,7 +20,7 @@
             </div>
         </div>
     </div>
-    <div id="display-unit-table" class="flex-table-form">
+    <div [attr.data-tour]="TourTarget.BasicSettingsDisplayUnit" class="flex-table-form">
         <div class="table-row-form header-form">
             <div>
                 {{t('settings.display-unit')}}
@@ -36,7 +36,7 @@
             </div>
         </div>
     </div>
-    <div id="tour-table" class="flex-table-form">
+    <div [attr.data-tour]="TourTarget.BasicSettingsTour" class="flex-table-form">
         <div class="table-row-form header-form">
             <div>{{t('settings.tour')}}</div>
             <div class="table-top-controls">

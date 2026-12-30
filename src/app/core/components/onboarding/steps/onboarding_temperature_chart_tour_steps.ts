@@ -1,9 +1,10 @@
+import { TourTarget } from '../models/tour-target';
 import { TEMPERATURE_CHART_FIXTURE } from '../fixtures/temperature-chart-fixture';
 import { OnboardingStep } from '../models/onboarding-step';
 
 export const ONBOARDING_TEMPERATURE_CHART_TOUR_STEPS: OnboardingStep[] = [
   {
-    element: '#nav-temperature-chart',
+    target: TourTarget.NavTemperatureChart,
     title: 'temperature-chart',
     description: 'temperature-chart-desc',
     navigateTo: '/chart',
@@ -11,7 +12,7 @@ export const ONBOARDING_TEMPERATURE_CHART_TOUR_STEPS: OnboardingStep[] = [
     position: 'right',
   },
   {
-    element: '#chart-canvas',
+    target: TourTarget.ChartCanvas,
     title: 'temperature-chart-canvas',
     description: 'temperature-chart-canvas-desc',
     navigateTo: '/chart',
@@ -19,28 +20,28 @@ export const ONBOARDING_TEMPERATURE_CHART_TOUR_STEPS: OnboardingStep[] = [
     position: 'right',
   },
   {
-    element: '#chart-controls',
+    target: TourTarget.ChartControls,
     title: 'temperature-chart-controls',
     description: 'temperature-chart-controls-desc',
     navigateTo: '/chart',
     position: 'right',
   },
   {
-    element: '#chart-previous-day',
+    target: TourTarget.ChartPreviousDay,
     title: 'temperature-chart-previous-day',
     description: 'temperature-chart-previous-day-desc',
     navigateTo: '/chart',
     position: 'right',
   },
   {
-    element: '#chart-next-day',
+    target: TourTarget.ChartNextDay,
     title: 'temperature-chart-next-day',
     description: 'temperature-chart-next-day-desc',
     navigateTo: '/chart',
     position: 'right',
   },
   {
-    element: '#chart-date-picker',
+    target: TourTarget.ChartDatePicker,
     title: 'temperature-chart-date-picker',
     description: 'temperature-chart-date-picker-desc',
     data: TEMPERATURE_CHART_FIXTURE,

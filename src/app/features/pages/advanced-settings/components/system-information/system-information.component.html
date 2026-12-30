@@ -1,11 +1,11 @@
 <ng-container *transloco="let t">
-    <span id="advanced-settings-system-section">
+    <span [attr.data-tour]="TourTarget.AdvancedSettingsSystemSection">
         <div class="flex-table-form">
             <div class="table-row-form header-form">
                 <div>{{ t('systemInformation.system-status') }}</div>
             </div>
             <div id="system-cards" class="table-row-form status-cards">
-                <section id="system-ram-card" class="card" tuiCardLarge="compact" [tuiCardCollapsed]="ramCollapsed()">
+                <section [attr.data-tour]="TourTarget.SystemRamCard" class="card" tuiCardLarge="compact" [tuiCardCollapsed]="ramCollapsed()">
                     <header tuiHeader="body-m">
                         <hgroup tuiTitle>
                             <h2>{{ t('systemInformation.ram-status') }}</h2>
@@ -46,7 +46,7 @@
                         </dl>
                     </tui-expand>
                 </section>
-                <section id="system-swap-card" class="card" tuiCardLarge="compact" [tuiCardCollapsed]="swapCollapsed()">
+                <section [attr.data-tour]="TourTarget.SystemSwapCard" class="card" tuiCardLarge="compact" [tuiCardCollapsed]="swapCollapsed()">
                     <header tuiHeader="body-m">
                         <hgroup tuiTitle>
                             <h2>{{ t('systemInformation.swap-status') }}</h2>
@@ -78,7 +78,7 @@
                         </dl>
                     </tui-expand>
                 </section>
-                <section id="system-temperature-card" class="card" tuiCardLarge="compact" [tuiCardCollapsed]="cpuCollapsed()">
+                <section [attr.data-tour]="TourTarget.SystemTemperatureCard" class="card" tuiCardLarge="compact" [tuiCardCollapsed]="cpuCollapsed()">
                     <header tuiHeader="body-m">
                         <hgroup tuiTitle>
                             <h2>{{ t('systemInformation.cpu-status') }}</h2>

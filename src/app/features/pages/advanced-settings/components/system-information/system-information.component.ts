@@ -1,3 +1,4 @@
+import { TourTarget } from 'app/core/components/onboarding/models/tour-target';
 import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { provideTranslocoScope, translate, TranslocoModule } from '@jsverse/transloco';
 import { TuiTable } from '@taiga-ui/addon-table';
@@ -40,6 +41,7 @@ const parseMebibytes = (value: string | undefined): number | null => {
   styleUrl: './system-information.component.less',
 })
 export class SystemInformationComponent {
+  protected readonly TourTarget = TourTarget;
   protected data = input.required<DeviceStatusResult | null>();
   protected readonly systemStatus = linkedSignal(() => this.data());
   private readonly systemService = inject(SystemService);

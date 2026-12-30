@@ -22,6 +22,7 @@ import {
   timeout,
 } from 'rxjs';
 import { OnboardingStep } from '../models/onboarding-step';
+import { TourTarget, tourTargetSelector } from '../models/tour-target';
 import { Router } from '@angular/router';
 import { LocalStorageService } from 'app/core/services/local-storage.service';
 import { TuiResponsiveDialogService } from '@taiga-ui/addon-mobile';
@@ -109,7 +110,7 @@ export class OnboardingService {
   }
 
   private elementShown(step?: OnboardingStep): Observable<unknown> {
-    const selector = step?.element;
+    const selector = this.targetSelector(step);
 
     if (!selector || this.document.querySelector(selector)) {
       return of(undefined);
@@ -145,7 +146,7 @@ export class OnboardingService {
 
   private toTourStep(step: OnboardingStep): TourDriverStep {
     return {
-      element: step.element,
+      element: this.targetSelector(step),
       title: this.t(step.title),
       description: step.description ? this.t(step.description) : 'placeholder',
       side: step.position ?? 'bottom',
@@ -153,6 +154,16 @@ export class OnboardingService {
       keyboardControl: !step.component,
       onRender: (popover) => this.renderStep(step, popover),
     };
+  }
+
+  private openTab(tab?: TourTarget) {
+    if (tab) {
+      this.document.querySelector<HTMLElement>(tourTargetSelector(tab))?.click();
+    }
+  }
+
+  private targetSelector(step?: OnboardingStep) {
+    return step?.target ? tourTargetSelector(step.target) : undefined;
   }
 
   private t(key: string) {
@@ -178,11 +189,9 @@ export class OnboardingService {
       this.route.navigate([step.navigateTo]);
     }
 
-    this.showAtElementOnceAdded(step.element);
+    this.showAtElementOnceAdded(this.targetSelector(step));
 
-    if (step.shouldClick) {
-      this.tourDriver.clickActiveElement();
-    }
+    this.openTab(step.tab);
 
     const skipButton = this.localStorageService.getOnboaringSetupStatus()
       ? undefined
@@ -251,7 +260,7 @@ export class OnboardingService {
       .subscribe(() => {
         this.localStorageService.finishTourAndCleanStorage();
         this.onboardingSetupService.setRunning(false);
-        this.reloadPage();
+        this.goHome();
       });
   }
 
@@ -272,10 +281,10 @@ export class OnboardingService {
     this.onboardingSetupService.setRunning(false);
     this.onboardingSetupService.finishOnboardingTour().subscribe();
     this.tourDriver.stop();
-    this.reloadPage();
+    this.goHome();
   }
 
-  private reloadPage() {
-    this.route.navigateByUrl(this.route.url, { onSameUrlNavigation: 'reload' });
+  private goHome() {
+    this.route.navigateByUrl('/', { onSameUrlNavigation: 'reload' });
   }
 }

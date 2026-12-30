@@ -1,3 +1,4 @@
+import { TourTarget, tourTargetSelector } from 'app/core/components/onboarding/models/tour-target';
 import { TestBed } from '@angular/core/testing';
 import { Config, Driver, PopoverDOM } from 'driver.js';
 
@@ -44,7 +45,7 @@ describe('TourDriverService', () => {
     options = {
       steps: [
         {
-          element: '#nav-help',
+          element: tourTargetSelector(TourTarget.NavHelp),
           title: 'Title',
           description: 'Description',
           side: 'right',
@@ -68,12 +69,11 @@ describe('TourDriverService', () => {
 
   describe('before the tour starts', () => {
     it.each`
-      action                    | run
-      ${'move forward'}         | ${(tour: TourDriverService) => tour.next()}
-      ${'move back'}            | ${(tour: TourDriverService) => tour.previous()}
-      ${'resume'}               | ${(tour: TourDriverService) => tour.resume(1)}
-      ${'stop'}                 | ${(tour: TourDriverService) => tour.stop()}
-      ${'click the active one'} | ${(tour: TourDriverService) => tour.clickActiveElement()}
+      action            | run
+      ${'move forward'} | ${(tour: TourDriverService) => tour.next()}
+      ${'move back'}    | ${(tour: TourDriverService) => tour.previous()}
+      ${'resume'}       | ${(tour: TourDriverService) => tour.resume(1)}
+      ${'stop'}         | ${(tour: TourDriverService) => tour.stop()}
     `(
       'should ignore the request to $action',
       ({ run }: { run: (tour: TourDriverService) => void }) => {
@@ -115,7 +115,7 @@ describe('TourDriverService', () => {
     it('should place each step next to its element', () => {
       expect(config().steps).toMatchObject([
         {
-          element: '#nav-help',
+          element: tourTargetSelector(TourTarget.NavHelp),
           disableActiveInteraction: true,
           popover: { title: 'Title', description: 'Description', side: 'right' },
         },
@@ -209,21 +209,6 @@ describe('TourDriverService', () => {
       service.stop();
 
       expect(driver.destroy).toHaveBeenCalledTimes(1);
-    });
-
-    it('should click the highlighted element', () => {
-      const button = document.createElement('button');
-      const onClick = vi.fn();
-      button.onclick = onClick;
-      vi.mocked(driver.getActiveElement).mockReturnValue(button);
-
-      service.clickActiveElement();
-
-      expect(onClick).toHaveBeenCalledTimes(1);
-    });
-
-    it('should not fail when the step has no element to highlight', () => {
-      expect(() => service.clickActiveElement()).not.toThrow();
     });
   });
 

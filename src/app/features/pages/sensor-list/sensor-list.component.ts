@@ -1,3 +1,4 @@
+import { TourTarget } from 'app/core/components/onboarding/models/tour-target';
 import { Component, DestroyRef, DOCUMENT, inject, signal, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink, RouterModule } from '@angular/router';
 import {
@@ -51,6 +52,7 @@ const AUTO_REFRESH_MS = 20 * 60 * 1000;
   styleUrl: './sensor-list.component.less',
 })
 export class SensorListComponent implements OnInit {
+  protected readonly TourTarget = TourTarget;
   private readonly route = inject(ActivatedRoute);
   private readonly dialog = inject(TuiResponsiveDialogService);
   protected readonly additionalPageInformationService = inject(AdditionalPageInformationService);

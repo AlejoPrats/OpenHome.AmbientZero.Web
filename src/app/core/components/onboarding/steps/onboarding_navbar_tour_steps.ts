@@ -1,36 +1,37 @@
+import { TourTarget } from '../models/tour-target';
 import { OnboardingStep } from '../models/onboarding-step';
 
 export const ONBOARDING_NAVBAR_TOUR_STEPS: OnboardingStep[] = [
   {
-    element: '#nav-temperature-chart',
+    target: TourTarget.NavTemperatureChart,
     title: 'temperature-chart-nav',
     navigateTo: '/',
     description: 'temperature-chart-nav-desc',
     position: 'right',
   },
   {
-    element: '#nav-sensors',
+    target: TourTarget.NavSensors,
     title: 'sensors-nav',
     navigateTo: '/',
     description: 'sensors-nav-desc',
     position: 'right',
   },
   {
-    element: '#nav-basic-settings',
+    target: TourTarget.NavBasicSettings,
     title: 'basic-settings-nav',
     navigateTo: '/',
     description: 'basic-settings-nav-desc',
     position: 'right',
   },
   {
-    element: '#nav-advanced-settings',
+    target: TourTarget.NavAdvancedSettings,
     title: 'advanced-settings-nav',
     navigateTo: '/',
     description: 'advanced-settings-nav-desc',
     position: 'right',
   },
   {
-    element: '#nav-help',
+    target: TourTarget.NavHelp,
     title: 'help-nav',
     navigateTo: '/',
     description: 'help-nav-desc',

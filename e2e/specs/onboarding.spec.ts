@@ -1,7 +1,12 @@
+import { TourTarget } from 'app/core/components/onboarding/models/tour-target';
+import { ONBOARDING_COMPLETE_TOUR_STEPS } from 'app/core/components/onboarding/steps/onboarding_complete_tour_steps';
+import { ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS } from 'app/core/components/onboarding/steps/onboarding_advanced_settings_tour_steps';
+import { STORAGE_KEYS } from 'app/core/constants/storage-keys.constants';
 import { SensorInformationResponse } from 'app/shared/interfaces/sensor-information-response';
 
 import { ApiMocks } from 'mock-api/api-mocks';
 import { expect, test } from '../support/test';
+import { LoginModal } from '../pages/login-modal';
 import { Tour } from '../pages/tour';
 import { SiteLayout } from '../pages/site-layout';
 import { SensorListPage } from '../pages/sensor-list-page';
@@ -22,40 +27,25 @@ test.describe('Onboarding tour', () => {
       await page.goto('/');
     });
 
-    test('should start the tour on the first visit', async ({ page }) => {
+    test('should point every step at its element and finish at Home without asking for login', async ({
+      page,
+    }) => {
+      test.slow();
       const tour = new Tour(page);
-      await expect(tour.popover).toBeVisible();
-    });
+      const [firstStep, ...nextSteps] = ONBOARDING_COMPLETE_TOUR_STEPS;
+      await expect(tour.element(firstStep.target!)).toHaveClass(/driver-active-element/);
 
-    test('should point the first step at its sidebar link', async ({ page }) => {
-      const layout = new SiteLayout(page);
-
-      await expect(layout.sectionLink('Temperature Chart')).toHaveClass(/driver-active-element/);
-    });
-
-    test('should show readable step titles', async ({ page }) => {
-      const tour = new Tour(page);
-
-      await expect(tour.title).toHaveText('Temperature Chart');
-    });
-
-    test('should move to the next step', async ({ page }) => {
-      const tour = new Tour(page);
-      const firstTitle = await tour.title.innerText();
-
-      await tour.nextButton.click();
-
-      await expect(tour.title).not.toHaveText(firstTitle);
-    });
-
-    test('should end the tour after confirming skip', async ({ api, page }) => {
-      const tour = new Tour(page);
-      await tour.skip('Yes');
+      for (const { target } of nextSteps) {
+        const element = tour.element(target!);
+        await expect(element).toBeVisible();
+        await tour.nextButton.click();
+        await expect(element).toHaveClass(/driver-active-element/);
+      }
+      await tour.finishButton.click();
 
       await expect(tour.popover).toBeHidden();
-      await expect
-        .poll(() => api.callsTo('PATCH', '/Onboarding/FinishOnboardingTour').length)
-        .toBe(1);
+      await expect(page).toHaveURL('/');
+      await expect(new LoginModal(page).dialog).toBeHidden();
     });
 
     test('should keep the tour on the same step when skip is cancelled', async ({ page }) => {
@@ -120,37 +110,97 @@ test.describe('Onboarding tour', () => {
       await page.goto('/');
     });
 
-    test('should show the real sensors', async ({ page }) => {
+    test('should go to Home and show the real sensors afterwards', async ({ page }) => {
       const tour = new Tour(page);
       const sensorList = new SensorListPage(page);
       await expect(sensorList.row(sampleSensor.deviceVirtualName!)).toBeVisible();
 
       await tour.skip('Yes');
+      await expect(page).toHaveURL('/');
+      await new SiteLayout(page).goToSection('Sensors');
 
       await expect(sensorList.row(realSensor.deviceVirtualName!)).toBeVisible();
       await expect(sensorList.row(sampleSensor.deviceVirtualName!)).toBeHidden();
     });
   });
 
-  test.describe('when going back to a step on another page', () => {
+  test.describe('when moving from the sensors to the basic settings', () => {
     test.beforeEach(async ({ api, page }) => {
       api.onboarding = ApiMocks.onboarding({ isApplicationTourPending: true });
       await page.addInitScript(() => {
         localStorage.setItem('onboarding_setup_pending', 'false');
-        localStorage.setItem('onboarding_step', '25');
+        localStorage.setItem('onboarding_step', '24');
       });
       await page.goto('/');
     });
 
-    test('should point the step at its element', async ({ page }) => {
+    test('should fill the settings with sample values', async ({ page }) => {
       const tour = new Tour(page);
-      await expect(tour.backButton).toBeVisible();
+      await expect(tour.title).toHaveText('Delete Sensor');
+
+      await tour.nextButton.click();
+
+      await expect(
+        tour.element(TourTarget.BasicSettingsTimeZone).getByRole('combobox'),
+      ).not.toHaveValue('');
+    });
+  });
+
+  test.describe('when going back from the advanced settings to the basic settings', () => {
+    test.beforeEach(async ({ api, page }) => {
+      api.onboarding = ApiMocks.onboarding({ isApplicationTourPending: true });
+      await page.addInitScript(() => {
+        localStorage.setItem('onboarding_setup_pending', 'false');
+        localStorage.setItem('onboarding_step', '29');
+      });
+      await page.goto('/');
+    });
+
+    test('should point the step at its element and keep the sample values', async ({ page }) => {
+      const tour = new Tour(page);
+      await expect(tour.title).toHaveText('Advanced Settings');
 
       await tour.backButton.click();
 
-      await expect(page.locator('[data-tour="sensor-delete"]').first()).toHaveClass(
+      await expect(tour.element(TourTarget.BasicSettingsTour)).toHaveClass(/driver-active-element/);
+      await expect(
+        tour.element(TourTarget.BasicSettingsTimeZone).getByRole('combobox'),
+      ).not.toHaveValue('');
+    });
+  });
+
+  test.describe('when going back through the advanced settings', () => {
+    let previousTargets: TourTarget[];
+
+    test.beforeEach(async ({ api, page }) => {
+      const targets = ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS.map(({ target }) => target!);
+      previousTargets = targets
+        .slice(0, targets.indexOf(TourTarget.AdvancedSettingsSystemTab))
+        .reverse();
+      api.onboarding = ApiMocks.onboarding({ isApplicationTourPending: true });
+      await page.addInitScript(
+        ({ key, token }) => {
+          localStorage.setItem(key, token);
+          localStorage.setItem('onboarding_setup_pending', 'false');
+          localStorage.setItem('onboarding_step', '47');
+        },
+        { key: STORAGE_KEYS.TOKEN_STORAGE, token: ApiMocks.loginToken() },
+      );
+      await page.goto('/advancedSettings');
+    });
+
+    test('should open the tab of every step and point the step at its element', async ({
+      page,
+    }) => {
+      const tour = new Tour(page);
+      await expect(tour.element(TourTarget.AdvancedSettingsSystemTab)).toHaveClass(
         /driver-active-element/,
       );
+
+      for (const target of previousTargets) {
+        await tour.backButton.click();
+        await expect(tour.element(target)).toHaveClass(/driver-active-element/);
+      }
     });
   });
 
