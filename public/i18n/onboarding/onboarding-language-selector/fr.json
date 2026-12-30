@@ -15,6 +15,7 @@
     "password-not-saved": "Impossible d'enregistrer le mot de passe",
     "select-your-unit": "Choisissez votre unité de température",
     "setup-completed": "Configuration de l'appareil terminée avec succès.",
+    "setup-not-completed": "Impossible de terminer la configuration",
     "change-values": "Vous pouvez modifier ces valeurs depuis la section des paramètres de l'application, avec l'utilisateur administrateur et le mot de passe que vous venez de définir",
     "quick-tour": "Nous allons maintenant faire une visite rapide de l'application. Vous pouvez la passer à tout moment et la refaire en cliquant sur le bouton de la section des paramètres"
 }

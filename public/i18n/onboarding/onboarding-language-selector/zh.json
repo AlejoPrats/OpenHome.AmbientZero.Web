@@ -15,6 +15,7 @@
     "password-not-saved": "无法保存密码",
     "select-your-unit": "选择温度单位",
     "setup-completed": "设备设置已成功完成。",
+    "setup-not-completed": "无法完成设置",
     "change-values": "你可以使用刚刚设置的管理员用户和密码，在应用的设置部分修改这些值",
     "quick-tour": "接下来将快速导览应用。你可以随时跳过导览，之后点击设置部分中的按钮重新开始"
 }

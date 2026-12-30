@@ -15,6 +15,7 @@
     "password-not-saved": "No se ha podido guardar la contraseña",
     "select-your-unit": "Elige tu unidad de temperatura",
     "setup-completed": "El dispositivo se ha configurado correctamente.",
+    "setup-not-completed": "No se ha podido finalizar la configuración",
     "change-values": "Puedes cambiar estos valores desde la sección de configuración de la aplicación con tu usuario administrador y la contraseña que acabas de definir",
     "quick-tour": "Ahora haremos un recorrido rápido por la aplicación. Puedes omitirlo en cualquier momento y volver a hacerlo con el botón de la sección de configuración"
 }
