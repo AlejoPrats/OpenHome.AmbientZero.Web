@@ -27,7 +27,7 @@
     "access-point-settings": "接入点设置",
     "application-security": "应用安全",
     "users-management": "用户管理",
-    "dashboard-settings": "仪表板设置",
+    "dashboard-settings": "仪表盘设置",
     "system-information": "系统信息",
     "edit-sensor": "编辑传感器",
     "last-updated": "最近更新：{{time}}"
