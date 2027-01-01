@@ -1,0 +1,14 @@
+{
+    "back": "Retour",
+    "next": "Suivant",
+    "finish": "Terminer",
+    "select-your-language": "Choisissez votre langue",
+    "success": "Succès",
+    "error": "Erreur",
+    "language-saved": "Langue enregistrée",
+    "language-not-saved": "Impossible d'enregistrer la langue",
+    "select-your-unit": "Choisissez votre unité de température",
+    "setup-completed": "Configuration de l'appareil terminée avec succès.",
+    "change-values": "Vous pouvez modifier ces valeurs depuis la section des paramètres de l'application, avec l'utilisateur administrateur et le mot de passe que vous venez de définir",
+    "quick-tour": "Nous allons maintenant faire une visite rapide de l'application. Vous pouvez la passer à tout moment et la refaire en cliquant sur le bouton de la section des paramètres"
+}

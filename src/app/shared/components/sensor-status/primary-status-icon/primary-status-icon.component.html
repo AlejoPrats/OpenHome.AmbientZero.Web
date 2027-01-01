@@ -1,0 +1,33 @@
+@if(sensorStatus().severity === sensorPrimaryStatus.Unknown)
+{
+<app-icon [tuiHint]="tooltip" tuiHintAppearance="floating" [name]="iconName.CircleDashed"></app-icon>
+}
+@else if (sensorStatus().severity === sensorPrimaryStatus.Reporting)
+{
+<app-icon [tuiHint]="tooltip" tuiHintAppearance="floating" class="positive" [name]="iconName.CircleCheck"></app-icon>
+}
+@else if (sensorStatus().severity === sensorPrimaryStatus.Stale)
+{
+<app-icon [tuiHint]="tooltip" tuiHintAppearance="floating" class="warning"
+    [name]="iconName.ClockExclamationPoint"></app-icon>
+}
+@else if (sensorStatus().severity === sensorPrimaryStatus.LowBattery)
+{
+<app-icon [tuiHint]="tooltip" tuiHintAppearance="floating" class="warning" [name]="iconName.BatteryLow"></app-icon>
+}
+@else if (sensorStatus().severity === sensorPrimaryStatus.NoBattery)
+{
+<app-icon [tuiHint]="tooltip" tuiHintAppearance="floating" class="negative"
+    [name]="iconName.BatteryCritical"></app-icon>
+}
+
+
+<ng-template #tooltip>
+    <h3 style="text-align: center;">{{getHintTitle()}}</h3>
+    <div class="" style="display: flex; flex-direction: column;">
+        <div style="display: flex; gap: 5px">Battery: <app-battery-icon [batteryStatus]="sensorStatus().battery"></app-battery-icon></div>
+        <div style="display: flex; gap: 5px">Network: <app-network-icon [networkStatus]="sensorStatus().network"></app-network-icon></div>
+        <div style="border-top: 3px solid var(--tui-text-primary); margin: 0 25px; margin-top: 15px; padding: 5px 0;"></div>
+        <div>{{getHintDescription()}}</div>
+    </div>
+</ng-template>

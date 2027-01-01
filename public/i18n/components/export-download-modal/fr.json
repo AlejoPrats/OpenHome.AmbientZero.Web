@@ -1,0 +1,7 @@
+{
+    "resource-warning": "Pour exporter les informations de la base de données, vous devez cliquer sur le bouton « Générer ». Sachez que ce processus consomme beaucoup de ressources : vous pourriez perdre des relevés de capteurs et l'application ne sera pas opérationnelle tant qu'il n'est pas terminé",
+    "duration-warning": "Si vous décidez de générer la sauvegarde, cela peut prendre un certain temps selon la quantité de données à exporter. Une barre de progression s'affichera à l'écran. Si vous rechargez la page, le processus ne s'arrêtera pas, mais l'application ne fonctionnera pas correctement tant qu'il n'est pas terminé",
+    "download": "Télécharger",
+    "generate": "Générer",
+    "cancel": "Annuler"
+}

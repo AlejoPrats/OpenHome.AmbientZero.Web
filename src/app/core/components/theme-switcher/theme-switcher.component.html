@@ -1,0 +1,7 @@
+<tui-segmented *transloco="let t" size="s" [activeItemIndex]="activeIndex()" (activeItemIndexChange)="onSelect($event)">
+    @for (opt of options; track opt.value) {
+    <button type="button" [title]="t(opt.label)" [attr.aria-label]="t('themeSwitcher.theme', { name: t(opt.label) })">
+        <tui-icon [icon]="opt.icon" />
+    </button>
+    }
+</tui-segmented>

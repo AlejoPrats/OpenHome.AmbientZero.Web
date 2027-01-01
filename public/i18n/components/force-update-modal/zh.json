@@ -1,0 +1,5 @@
+{
+    "server-description": "此选项将从 OpenHomeProject 远程服务器获取最新可用版本，且不会检查先前版本，请谨慎操作",
+    "cancel": "取消",
+    "update": "更新"
+}

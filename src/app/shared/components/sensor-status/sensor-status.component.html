@@ -1,0 +1,13 @@
+<span style="display: flex;gap: 5px;">
+    <app-primary-status-icon [sensorStatus]="sensorStatus()" ></app-primary-status-icon>
+    <app-icon [tuiHint]="signalHint" tuiHintAppearance="floating" [name]="iconName.Radio" class="{{sensorStatus().isSignaling ? 'signaling' : 'disabled'}}"></app-icon>
+    <app-icon [name]="iconName.ArrowRightLeft" class="{{sensorStatus().isMigrated ? 'enabled' : 'disabled'}}"></app-icon>
+</span>
+
+<ng-template #signalHint>
+Sensor Is @if(!sensorStatus().isSignaling){ Not } Signaling
+</ng-template>
+
+<ng-template #migrationHint>
+
+</ng-template>

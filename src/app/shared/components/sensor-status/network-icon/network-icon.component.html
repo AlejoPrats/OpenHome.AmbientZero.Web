@@ -1,0 +1,13 @@
+@if(networkStatus() === networkStatusName.Unknown)
+{
+    <app-icon [name]="iconName.Cloud" class="network-unknown"></app-icon>
+}
+@else if (networkStatus() === networkStatusName.Stale) 
+{
+    <app-icon [name]="iconName.CloudOff" class="network-stale"></app-icon>
+
+}
+@else if (networkStatus() === networkStatusName.Reporting) 
+{
+    <app-icon [name]="iconName.CloudCheck" class="network-ok"></app-icon>
+}

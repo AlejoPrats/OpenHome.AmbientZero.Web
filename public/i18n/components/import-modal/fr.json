@@ -1,0 +1,6 @@
+{
+    "resource-warning": "Pour importer les informations dans la base de données, vous devez choisir un fichier de sauvegarde et cliquer sur le bouton « Importer ». Sachez que ce processus consomme beaucoup de ressources : vous pourriez perdre des relevés de capteurs et l'application ne sera pas opérationnelle tant qu'il n'est pas terminé",
+    "duration-warning": "Si vous décidez d'importer la sauvegarde, cela peut prendre un certain temps selon la quantité de données à importer. Une barre de progression s'affichera à l'écran. Si vous rechargez la page, le processus ne s'arrêtera pas, mais l'application ne fonctionnera pas correctement tant qu'il n'est pas terminé",
+    "import": "Importer",
+    "cancel": "Annuler"
+}

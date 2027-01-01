@@ -1,0 +1,12 @@
+{
+    "filename": "Filename",
+    "size": "Size",
+    "remove": "Remove",
+    "upload-successful": "File uploaded successfully",
+    "upload-failed": "Failed to upload file",
+    "success": "Success",
+    "error": "Error",
+    "reference-required": "You must set a referenceId to run this function",
+    "wrong-type": "⛔ File must be a \"{{accepted}}\". You tried to upload a \"{{actual}}\" file",
+    "or": "or"
+}

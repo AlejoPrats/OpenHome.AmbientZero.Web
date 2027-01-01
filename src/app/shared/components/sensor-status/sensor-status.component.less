@@ -1,0 +1,27 @@
+.disabled {
+    color: var(--tui-status-neutral);
+    opacity: 25%;
+}
+
+.enabled {
+    color: var(--tui-text-primary);
+}
+
+.signaling {
+    color: #6366f1;
+    /* indigo fallback when motion is reduced */
+    animation: signal-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes signal-pulse {
+    0%,
+    100% {
+        opacity: 25%;
+        color: var(--tui-status-neutral);
+    }
+
+    50% {
+        color:var(--tui-text-action);
+        opacity: 100%;
+    }
+}

@@ -1,0 +1,164 @@
+@if(sensorInformation(); as sensor)
+{
+@let name = sensor.deviceVirtualName ?? sensor.deviceId;
+<div *transloco="let t">
+    <span class="sensor-name">
+        <h1>{{name}}</h1><button appearance="secondary" iconStart="@tui.pencil" size="s" tuiIconButton type="button"
+            aria-label="Rename" (click)="showNameUpdateDialog()"></button>
+    </span>
+    <div style="display: flex; flex-direction: row;gap: 55px;">
+
+        <div class="flex-table-form">
+            <div class="table-row-form header-form">
+                <div>
+                    {{ t('sensor.sensor-status') }}
+                </div>
+            </div>
+            <div class="table-row-form">
+                <div class="cell-title">
+                    {{ t('sensor.battery-info') }}
+                </div>
+                <div class="cell-field">
+                    <app-battery-icon [batteryStatus]="sensor.sensorStatus.battery" />
+                </div>
+            </div>
+            <div class="table-row-form">
+                <div class="cell-title">
+                    {{ t('sensor.network-status') }}
+                </div>
+                <div class="cell-field">
+                    <app-network-icon [networkStatus]="sensor.sensorStatus.network" />
+                </div>
+            </div>
+            <div class="table-row-form">
+                <div class="cell-title">
+                    {{ t('sensor.signaling') }}
+                </div>
+                <div class="cell-field">
+                    <app-icon tuiHintAppearance="floating" [name]="iconName.Radio"
+                        class="{{sensor.sensorStatus.isSignaling ? 'signaling' : 'disabled'}}"></app-icon>
+
+                </div>
+            </div>
+            <div class="table-row-form">
+                <div class="cell-title">
+                    {{ t('sensor.imported') }}
+                </div>
+                <div class="cell-field">
+                    <app-icon [name]="iconName.ArrowRightLeft"
+                        class="{{sensor.sensorStatus.isMigrated ? 'enabled' : 'disabled'}}"></app-icon>
+                </div>
+            </div>
+        </div>
+        <div class="flex-table-form">
+            <div class="table-row-form header-form">
+                <div>
+                    {{ t('sensor.sensor-information') }}
+                </div>
+            </div>
+            <div class="table-row-form">
+                <div class="cell-title">
+                    {{t('sensor.battery')}}
+                </div>
+                <div class="cell-field">
+                    {{sensor.batteryPercentage}}%
+                </div>
+            </div>
+            <div class="table-row-form">
+                <div class="cell-title">
+                    {{t('sensor.last-temperature-reading')}}
+                </div>
+                <div class="cell-field">
+                    {{ sensor.lastReadingValue | number:'1.1-1' }}
+                </div>
+            </div>
+            <div class="table-row-form">
+                <div class="cell-title">
+                    {{t('sensor.last-reading-time')}}
+                </div>
+                <div class="cell-field">
+                    {{ sensor.lastReadingTime | date:'dd-MM-yyyy HH:mm' }}
+                </div>
+            </div>
+            <div class="table-row-form">
+                <div class="cell-title">
+                    {{t('sensor.temperature-tendency') || t}}
+                </div>
+                <div class="cell-field">
+                    {{t(`sensor.${sensor.temperatureTendency | toTemperatureTendency}`)}}
+                </div>
+            </div>
+            <div class="table-row-form">
+                <div class="cell-title">
+                    {{t('sensor.firmware-version')}}
+                </div>
+                <div class="cell-field">
+                    {{sensor.version}}
+                </div>
+            </div>
+        </div>
+        <div class="flex-table-form">
+            <div class="table-row-form header-form">
+                <div>
+                    {{ t('sensor.sensor-configuration') }}
+                </div>
+            </div>
+            <div class="table-row-form">
+                <div class="cell-title">
+                    {{t('sensor.notification-light-setting')}}
+                </div>
+                <div class="cell-field">
+                    <input tuiSwitch type="checkbox" [(ngModel)]="sensor.sensorSetting.isLightEnabled"
+                        [showIcons]="true" size="m" />
+                </div>
+            </div>
+            <div class="table-row-form">
+                <div class="cell-title">
+                    {{t('sensor.notification-light-schedule')}}
+                </div>
+                <div class="cell-field">
+                    <input tuiSwitch type="checkbox" [(ngModel)]="sensor.sensorSetting.isScheduled" [showIcons]="true"
+                        size="m" />
+                </div>
+            </div>
+            <tui-expand [expanded]="sensor.sensorSetting.isScheduled">
+                <div class="table-row-form table-row-anim">
+                    <div class="cell-title">
+                        {{t('sensor.notification-light-schedule-disable-start')}}
+                    </div>
+                    <div class="cell-field">
+                        <tui-textfield>
+                            <input [placeholder]="t('sensor.choose-time')" tuiInputTime
+                                [(ngModel)]="disableStartTime" />
+                            <tui-data-list-wrapper *tuiDropdown [items]="items | tuiFilterByInput: filter" />
+                        </tui-textfield>
+                    </div>
+                </div>
+            </tui-expand>
+            <tui-expand [expanded]="sensor.sensorSetting.isScheduled">
+                <div class="table-row-form table-row-anim">
+                    <div class="cell-title">
+                        {{t('sensor.notification-light-schedule-disable-end')}}
+                    </div>
+                    <div class="cell-field">
+                        <tui-textfield>
+                            <input [placeholder]="t('sensor.choose-time')" tuiInputTime [(ngModel)]="disableEndTime" />
+                            <tui-data-list-wrapper *tuiDropdown [items]="items | tuiFilterByInput: filter" />
+                        </tui-textfield>
+                    </div>
+                </div>
+            </tui-expand>
+        </div>
+    </div>
+
+    <footer class="sensor-detail-footer">
+        <button size="m" tuiButton iconStart="@tui.x" type="button" [routerLink]="['/list']">
+            {{t('sensor.cancel')}}
+        </button>
+        <button size="m" tuiButton iconStart="@tui.save" type="button" (click)="saveSensorSettings()">
+            {{t('sensor.apply')}}
+        </button>
+    </footer>
+</div>
+
+}

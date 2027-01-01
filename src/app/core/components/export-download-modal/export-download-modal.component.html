@@ -1,0 +1,17 @@
+<ng-container *transloco="let t">
+    <p>{{ t('exportModal.resource-warning') }}</p>
+    <p>{{ t('exportModal.duration-warning') }}</p>
+    <footer>
+        <div class="footer-buttons">
+            <button tuiButton (click)="downloadBackup()" [disabled]="!backupExists">
+                {{ t('exportModal.download') }}
+            </button>        
+            <button tuiButton (click)="generateBackup()" [disabled]="isProcessRunning()">
+                {{ t('exportModal.generate') }}
+            </button>
+            <button appearance="secondary" tuiButton type="button" (click)="context.$implicit.complete()">
+                {{ t('exportModal.cancel') }}
+            </button>
+        </div>
+    </footer>
+</ng-container>

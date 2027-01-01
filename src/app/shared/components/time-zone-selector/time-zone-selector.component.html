@@ -1,0 +1,10 @@
+<ng-container *transloco="let t">
+    @if(showTitle())
+    {
+        <p>{{ t('timeZoneSelector.select-your-timezone') }}</p>
+    }
+    <tui-textfield class="tui-textfield-override" tuiChevron tuiDropdownMobile [stringify]="stringifyTimezone">
+        <input #tzInput [placeholder]="t('timeZoneSelector.timezone')" class="selected-timezone" tuiComboBox [ngModel]="value()" (ngModelChange)="timezoneChanged($event)" />
+        <tui-data-list-wrapper class="tui-textfield-override" *tuiDropdown [items]="timeZones() | tuiFilterByInput" />
+    </tui-textfield>
+</ng-container>

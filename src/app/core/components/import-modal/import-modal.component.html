@@ -1,0 +1,20 @@
+<ng-container *transloco="let t">
+    <div class="force-update-container">
+        <p>{{ t('importModal.resource-warning') }}</p>
+        <p>{{ t('importModal.duration-warning') }}</p>
+        <div>
+            <app-file-upload #fileUpload [acceptedFiles]="['sql']" uploadType="Import"
+                (fileChanged)="fileChanged($event)" />
+        </div>
+    </div>
+    <footer>
+        <div class="footer-buttons">
+            <button appearance="secondary" tuiButton type="button" (click)="context.$implicit.complete()">
+                {{ t('importModal.cancel') }}
+            </button>
+            <button tuiButton (click)="importBackup()" [disabled]="!hasFile()">
+                {{ t('importModal.import') }}
+            </button>
+        </div>
+    </footer>
+</ng-container>

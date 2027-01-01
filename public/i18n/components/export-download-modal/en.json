@@ -1,0 +1,7 @@
+{
+    "resource-warning": "To export the information from the database, you must click on \"Generate\". Be aware that this is a resource-consuming process, you may lose sensor reports and the application will not be operational until the export is finished",
+    "duration-warning": "If you decide to generate a backup, it may take some time depending on the amount of data it needs to export. You will have a progress bar on the screen. Even if you reload the page, the process will not stop; however, the application will not work correctly until the process is finished",
+    "download": "Download",
+    "generate": "Generate",
+    "cancel": "Cancel"
+}
