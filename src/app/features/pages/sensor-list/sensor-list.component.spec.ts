@@ -1,13 +1,15 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, provideRouter } from '@angular/router';
+import { ActivatedRoute, provideRouter, Router } from '@angular/router';
 import { TuiResponsiveDialogService } from '@taiga-ui/addon-mobile';
 import { POLYMORPHEUS_CONTEXT } from '@taiga-ui/polymorpheus';
-import { BehaviorSubject, of, throwError } from 'rxjs';
+import { BehaviorSubject, EMPTY, Observable, of, throwError } from 'rxjs';
 import { Mock, vi } from 'vitest';
 import { SensorListComponent } from './sensor-list.component';
 import { getTranslationModuleMock } from 'app/shared/mocks/translation-module.mock';
 import { SensorService } from '../../../shared/services/sensor.service';
 import { SensorInformationResponse } from '../../../shared/interfaces/sensor-information-response';
+import { TemperatureTendency } from '../../../shared/enums/temperature-tendency.enum';
+import { NameUpdateRequest } from '../../../shared/models/name-update-request';
 
 const MINUTE = 60_000;
 
@@ -18,7 +20,7 @@ describe('SensorList', () => {
   let visibility: DocumentVisibilityState;
   let online: boolean;
   let sensor: SensorInformationResponse;
-  let confirmDelete: Mock<() => ReturnType<TuiResponsiveDialogService['open']>>;
+  let openDialog: Mock<() => Observable<unknown>>;
   let routeData: BehaviorSubject<{ sensors: SensorInformationResponse[] }>;
   let deleteSensor: Mock<(sensorId: number) => ReturnType<SensorService['deleteSensor']>>;
 
@@ -89,7 +91,7 @@ describe('SensorList', () => {
       },
     };
     routeData = new BehaviorSubject({ sensors: [sensor] });
-    confirmDelete = vi.fn(() => of(false));
+    openDialog = vi.fn(() => of(false));
     deleteSensor = vi.fn(() => of(undefined));
 
     await TestBed.configureTestingModule({
@@ -97,6 +99,7 @@ describe('SensorList', () => {
         SensorListComponent,
         getTranslationModuleMock({
           'sensor-list': {
+            'rename-sensor': 'Rename {{name}}',
             'edit-sensor': 'Edit {{name}}',
             'hide-sensor': 'Hide {{name}}',
             'merge-sensor': 'Merge {{name}}',
@@ -114,7 +117,7 @@ describe('SensorList', () => {
         },
         provideRouter([]),
         { provide: ActivatedRoute, useValue: { data: routeData } },
-        { provide: TuiResponsiveDialogService, useValue: { open: confirmDelete } },
+        { provide: TuiResponsiveDialogService, useValue: { open: openDialog } },
         { provide: SensorService, useValue: { getAllSensors, deleteSensor } },
       ],
     }).compileComponents();
@@ -137,6 +140,7 @@ describe('SensorList', () => {
 
     it('should show the sensors loaded again for the page', () => {
       showSensors([{ ...sensor, deviceVirtualName: 'Kitchen' }]);
+
       expect(getSensorNames()).toEqual(['Kitchen']);
     });
 
@@ -171,15 +175,16 @@ describe('SensorList', () => {
   });
 
   describe('tendency', () => {
-    it('should label a sensor whose temperature held steady as stable', () => {
-      getAllSensors.mockReturnValue(of([{ ...sensor, temperatureTendency: 0 }]));
+    it.each`
+      trend           | temperatureTendency               | label
+      ${'no data'}    | ${TemperatureTendency.NoData}     | ${'sensor-list.no-data'}
+      ${'descending'} | ${TemperatureTendency.Descending} | ${'sensor-list.descending'}
+      ${'rising'}     | ${TemperatureTendency.Rising}     | ${'sensor-list.rising'}
+      ${'stable'}     | ${TemperatureTendency.Stable}     | ${'sensor-list.stable'}
+    `('should label a sensor whose trend is $trend', ({ temperatureTendency, label }) => {
+      showSensors([{ ...sensor, temperatureTendency }]);
 
-      vi.advanceTimersByTime(20 * MINUTE);
-      fixture.detectChanges();
-
-      expect(getPage().querySelector('table tbody .tendency')!.textContent).toContain(
-        'sensor-list.no-data',
-      );
+      expect(getPage().querySelector('table tbody .tendency')!.textContent!.trim()).toBe(label);
     });
   });
 
@@ -197,11 +202,12 @@ describe('SensorList', () => {
   describe('row actions', () => {
     it.each`
       label
+      ${'Rename Test Sensor 1'}
       ${'Edit Test Sensor 1'}
       ${'Hide Test Sensor 1'}
       ${'Delete Test Sensor 1'}
     `('should offer "$label" as a keyboard reachable action', ({ label }) => {
-      expect(getAction(label)).toBeDefined();
+      expect(getAction(label)!.matches('a[href], button:enabled')).toBe(true);
     });
 
     it('should offer merging a migrated sensor', () => {
@@ -210,8 +216,12 @@ describe('SensorList', () => {
       expect(getAction('Merge Test Sensor 1')).toBeDefined();
     });
 
-    it('should link the edit action to the sensor detail', () => {
-      expect(getAction('Edit Test Sensor 1')).toBeDefined();
+    it('should open the sensor detail from the edit action', () => {
+      const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+
+      getAction('Edit Test Sensor 1')!.click();
+
+      expect(String(navigate.mock.calls[0][0])).toBe('/sensorDetail/1');
     });
 
     it('should remove the sensor from the list when hidden', () => {
@@ -270,15 +280,42 @@ describe('SensorList', () => {
     });
   });
 
+  describe('when renaming a sensor', () => {
+    beforeEach(() => {
+      showSensors([
+        sensor,
+        { ...sensor, id: 2, deviceId: 'test-device-2', deviceVirtualName: 'Test Sensor 2' },
+      ]);
+    });
+
+    it('should show the new name only on the renamed sensor', () => {
+      openDialog.mockReturnValue(of(new NameUpdateRequest('test-device-2', 'Garage')));
+
+      getAction('Rename Test Sensor 2')!.click();
+      fixture.detectChanges();
+
+      expect(getSensorNames()).toEqual(['Test Sensor 1', 'Garage']);
+    });
+
+    it('should keep the names when cancelled', () => {
+      openDialog.mockReturnValue(EMPTY);
+
+      getAction('Rename Test Sensor 2')!.click();
+      fixture.detectChanges();
+
+      expect(getSensorNames()).toEqual(['Test Sensor 1', 'Test Sensor 2']);
+    });
+  });
+
   describe('when deleting a sensor', () => {
     it('should ask for confirmation', () => {
       clickDelete();
 
-      expect(confirmDelete).toHaveBeenCalledTimes(1);
+      expect(openDialog).toHaveBeenCalledTimes(1);
     });
 
     it('should delete the sensor when confirmed', () => {
-      confirmDelete.mockReturnValue(of(true));
+      openDialog.mockReturnValue(of(true));
 
       clickDelete();
 
@@ -286,7 +323,7 @@ describe('SensorList', () => {
     });
 
     it('should remove the sensor from the list when confirmed', () => {
-      confirmDelete.mockReturnValue(of(true));
+      openDialog.mockReturnValue(of(true));
 
       clickDelete();
       fixture.detectChanges();

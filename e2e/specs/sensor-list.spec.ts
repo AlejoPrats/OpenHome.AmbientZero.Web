@@ -100,6 +100,19 @@ test.describe('Sensor list', () => {
     await expect(sensorDetail.deviceName(sensor.deviceVirtualName!)).toBeVisible();
   });
 
+  test('should show the new name of a renamed sensor', async ({ api, page }) => {
+    const sensorList = new SensorListPage(page);
+
+    await sensorList.rename(sensor.deviceVirtualName!, 'Renamed Sensor');
+
+    await expect(sensorList.row('Renamed Sensor')).toBeVisible();
+    await expect(sensorList.row(sensor.deviceVirtualName!)).toBeHidden();
+    expect(api.lastBodyOf('PATCH', '/Sensor/UpdateSensorName')).toMatchObject({
+      deviceId: sensor.deviceId,
+      virtualName: 'Renamed Sensor',
+    });
+  });
+
   test.describe('when deleting a sensor', () => {
     test.beforeEach(async ({ page }) => {
       const sensorList = new SensorListPage(page);

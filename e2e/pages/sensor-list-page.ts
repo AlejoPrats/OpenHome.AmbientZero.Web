@@ -7,6 +7,7 @@ export class SensorListPage {
   readonly displayOptionsButton: Locator;
   readonly rawBatteryOption: Locator;
   readonly hiddenSensorsOption: Locator;
+  readonly renameDialog: Locator;
   readonly deleteConfirmation: Locator;
   private readonly main: Locator;
 
@@ -19,6 +20,7 @@ export class SensorListPage {
     this.displayOptionsButton = main.getByRole('button', { name: 'Sensor Display Options' });
     this.rawBatteryOption = page.getByRole('option', { name: 'Show Raw Battery Readings' }).first();
     this.hiddenSensorsOption = page.getByRole('option', { name: 'Show Hidden Sensors' });
+    this.renameDialog = page.getByRole('dialog');
     this.deleteConfirmation = page
       .getByRole('dialog')
       .filter({ hasText: 'Are you sure you want to delete this sensor?' });
@@ -42,7 +44,13 @@ export class SensorListPage {
   }
 
   async edit(name: string): Promise<void> {
-    await this.main.getByRole('link', { name: `Edit ${name}`, exact: true }).click();
+    await this.main.getByRole('button', { name: `Edit ${name}`, exact: true }).click();
+  }
+
+  async rename(name: string, newName: string): Promise<void> {
+    await this.row(name).locator('[data-tour="sensor-edit"]').click();
+    await this.renameDialog.getByRole('textbox').fill(newName);
+    await this.renameDialog.getByRole('button', { name: 'Save' }).click();
   }
 
   async delete(name: string): Promise<void> {
